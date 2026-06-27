@@ -19,7 +19,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 dayjs.extend(customParseFormat);
 
-const API_BASE = (process.env.REACT_APP_API_BASE || "https://api.test.hachion.co").replace(/\/+$/, "");
+const API_BASE = (process.env.REACT_APP_API_BASE || "https://api.hachion.co").replace(/\/+$/, "");
 const resolveImageUrl = (img) => {
   if (!img) return "";
   if (/^https?:\/\//i.test(img)) return img;
@@ -212,7 +212,7 @@ const UserProfile = () => {
         form.append('profileImage', profileImage);
       }
       const resp = await axios.post(
-        'https://api.test.hachion.co/api/v1/user/profile/update',
+        'https://api.hachion.co/api/v1/user/profile/update',
         form
       );
 
@@ -237,7 +237,7 @@ const UserProfile = () => {
       if (r.profileImageUrl) {
         const fullUrl = r.profileImageUrl.startsWith('http')
           ? r.profileImageUrl
-          : `https://api.test.hachion.co${r.profileImageUrl}`;
+          : `https://api.hachion.co${r.profileImageUrl}`;
         setProfileImage(fullUrl);
       }
       setName(
@@ -268,7 +268,7 @@ const UserProfile = () => {
         dob: dob,
         profileImage:
           r.profileImage
-            ? `https://api.test.hachion.co/api/v1/user/profile/${r.profileImage}`
+            ? `https://api.hachion.co/api/v1/user/profile/${r.profileImage}`
             : profileImage,
       });
 
@@ -288,7 +288,7 @@ const UserProfile = () => {
       const parsedUser = JSON.parse(storedUser);
       const parsedEmail = parsedUser.email;
 
-      axios.get(`https://api.test.hachion.co/api/v1/user/myprofile`, {
+      axios.get(`https://api.hachion.co/api/v1/user/myprofile`, {
         params: { email: parsedEmail }
       })
         .then((response) => {
@@ -312,7 +312,7 @@ const UserProfile = () => {
             bio: data.bio || '',
             dob: parseDobFromApi(data.dob),
             profileImage: data.profileImage
-              ? `https://api.test.hachion.co/api/v1/user/profile/${data.profileImage}`
+              ? `https://api.hachion.co/api/v1/user/profile/${data.profileImage}`
               : null,
           });
 
@@ -348,7 +348,7 @@ const UserProfile = () => {
           }
 
           if (data.profileImage) {
-            const fullImageUrl = `https://api.test.hachion.co/api/v1/user/profile/${data.profileImage}`;
+            const fullImageUrl = `https://api.hachion.co/api/v1/user/profile/${data.profileImage}`;
             setProfileImage(fullImageUrl);
           }
         })
@@ -426,7 +426,7 @@ const UserProfile = () => {
 
     try {
       await axios.patch(
-        'https://api.test.hachion.co/api/v1/user/social-links',
+        'https://api.hachion.co/api/v1/user/social-links',
         payload,
         { params: { email: emailVal } }
       );
@@ -458,7 +458,7 @@ const UserProfile = () => {
 
     try {
       const encodedMobile = encodeURIComponent(value);
-      await axios.get(`https://api.test.hachion.co/check-mobile?mobile=${encodedMobile}`);
+      await axios.get(`https://api.hachion.co/check-mobile?mobile=${encodedMobile}`);
       setMobileError('');
     } catch (error) {
       if (error.response && error.response.status === 409) {
@@ -528,7 +528,7 @@ const UserProfile = () => {
 
     try {
       const response = await axios.post(
-        'https://api.test.hachion.co/api/v1/user/reset-password',
+        'https://api.hachion.co/api/v1/user/reset-password',
         formData,
         { headers: { "Content-Type": "multipart/form-data" } }
       );

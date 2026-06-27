@@ -9,7 +9,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import AdminPagination from '../AdminPagination';
 import dayjs from 'dayjs';
 
-const API_BASE = "https://api.test.hachion.co";
+const API_BASE = "https://api.hachion.co";
 
 const AutomationRules = () => {
 
@@ -60,7 +60,7 @@ const [editFrequencyDays, setEditFrequencyDays] = useState("");
   // =====================================================
 
   useEffect(() => {
-    fetch("https://api.test.hachion.co/register-leadtag")
+    fetch("https://api.hachion.co/register-leadtag")
       .then(res => res.json())
       .then(data => setLeadStatuses(data || []))
       .catch(error =>

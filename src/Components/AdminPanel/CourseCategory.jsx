@@ -98,7 +98,7 @@ const CourseCategory = ({
     currentPage * rowsPerPage
   );
 
-  const API_URL = 'https://api.test.hachion.co/course-categories/all';
+  const API_URL = 'https://api.hachion.co/course-categories/all';
 
   useEffect(() => {
     fetchCourses();
@@ -130,12 +130,12 @@ const CourseCategory = ({
   const handleClickOpen = (course) => {
     setEditedRow({
       ...course,
-      date: course.date ? dayjs(course.date).format('MM-DD-YYYY') : null,
+      date: course.date ? dayjs(course.date).format('MMM-DD-YYYY').toUpperCase() : null,
     });
     setOpen(true);
   };
 
-  const formattedDate = courseData.date ? dayjs(courseData.date).format('MM-DD-YYYY') : null;
+  const formattedDate = courseData.date ? dayjs(courseData.date).format('MMM-DD-YYYY').toUpperCase() : null;
 
   useEffect(() => {
     const filtered = categories.filter((course) =>
@@ -163,7 +163,7 @@ const CourseCategory = ({
   const handleSubmit = async () => {
     try {
       const response = await axios.post(
-        "https://api.test.hachion.co/course-categories/add",
+        "https://api.hachion.co/course-categories/add",
         {
           name: courseData.category_name,
           date: dayjs(courseData.date).format("YYYY-MM-DD"),
@@ -213,7 +213,7 @@ const CourseCategory = ({
       };
 
       await axios.put(
-        `https://api.test.hachion.co/course-categories/update/${editedRow.id}`,
+        `https://api.hachion.co/course-categories/update/${editedRow.id}`,
         payload
       );
 
@@ -250,7 +250,7 @@ const CourseCategory = ({
   const handleDelete = async (id) => {
     try {
       await axios.delete(
-        `https://api.test.hachion.co/course-categories/delete/${id}`
+        `https://api.hachion.co/course-categories/delete/${id}`
       );
 
       setCategories((prev) => prev.filter((item) => item.id !== id));
@@ -328,7 +328,7 @@ const CourseCategory = ({
         // Delete all selected categories
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/course-categories/delete/${id}`)
+            axios.delete(`https://api.hachion.co/course-categories/delete/${id}`)
           )
         );
 
@@ -527,7 +527,7 @@ const CourseCategory = ({
                       </StyledTableCell>
                       <StyledTableCell sx={{ fontSize: '16px' }} align="left">{course.name}</StyledTableCell>
                       <StyledTableCell sx={{ width: 220, fontSize: '16px' }} align="center">
-                        {course.date ? dayjs(course.date).format('MM-DD-YYYY') : 'N/A'}</StyledTableCell>
+                        {course.date ? dayjs(course.date).format('MMM-DD-YYYY').toUpperCase() : 'N/A'}</StyledTableCell>
                       <StyledTableCell align="center" style={{ width: 220, }}>
                         <div style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'center' }}>
                           <FaEdit className="edit" onClick={() => handleClickOpen(course)} style={{ cursor: 'pointer' }} />

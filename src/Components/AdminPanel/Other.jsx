@@ -183,7 +183,7 @@ export default function Other() {
   useEffect(() => {
     const fetchBanner = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/banner");
+        const response = await axios.get("https://api.hachion.co/banner");
         console.log(response.data);
         setBanner(response.data);
         setFilteredBanner(response.data);
@@ -209,7 +209,7 @@ export default function Other() {
       try {
         // Delete all selected banners
         const deletePromises = selectedIds.map(banner_id =>
-          axios.delete(`https://api.test.hachion.co/banner/delete/${banner_id}`)
+          axios.delete(`https://api.hachion.co/banner/delete/${banner_id}`)
         );
 
         await Promise.all(deletePromises);
@@ -267,7 +267,7 @@ export default function Other() {
   const handleDelete = async (ids) => {
     try {
       const deletePromises = ids.map(banner_id =>
-        axios.delete(`https://api.test.hachion.co/banner/delete/${banner_id}`)
+        axios.delete(`https://api.hachion.co/banner/delete/${banner_id}`)
       );
 
       await Promise.all(deletePromises);
@@ -337,7 +337,7 @@ export default function Other() {
       }
 
       const response = await axios.put(
-        `https://api.test.hachion.co/banner/update/${editedData.banner_id}`,
+        `https://api.hachion.co/banner/update/${editedData.banner_id}`,
         formDataToSend,
         {
           headers: {
@@ -386,7 +386,7 @@ export default function Other() {
 
   const fetchBanners = async () => {
     try {
-      const response = await axios.get("https://api.test.hachion.co/banner");
+      const response = await axios.get("https://api.hachion.co/banner");
       setFilteredBanner(response.data);
       setSelectedIds([]); // Reset selection when refreshing
       setSelectAll(false);
@@ -445,7 +445,7 @@ export default function Other() {
 
     try {
       const response = await axios.post(
-        "https://api.test.hachion.co/banner/add",
+        "https://api.hachion.co/banner/add",
         formDataToSend
       );
       console.log(response.data);
@@ -734,7 +734,7 @@ export default function Other() {
                       <StyledTableCell align="center">
                         {curr.banner_image ? (
                           <img
-                            src={`https://api.test.hachion.co/uploads/test/banner_images/${curr.banner_image}`}
+                            src={`https://api.hachion.co/uploads/test/banner_images/${curr.banner_image}`}
                             alt={`Banner ${index + 1}`}
                             style={{ width: "100px", height: "auto" }}
                           />
@@ -750,7 +750,7 @@ export default function Other() {
                       <StyledTableCell align="center">
                         {curr.home_banner_image ? (
                           <img
-                            src={`https://api.test.hachion.co/uploads/test/banner_images/${curr.home_banner_image}`}
+                            src={`https://api.hachion.co/uploads/test/banner_images/${curr.home_banner_image}`}
                             alt={`Banner ${index + 1}`}
                             style={{ width: "100px", height: "auto" }}
                           />

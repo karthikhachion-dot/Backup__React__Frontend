@@ -62,7 +62,7 @@ export default function OnlineEnroll() {
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
   useEffect(() => {
-    axios.get("https://api.test.hachion.co/enroll")
+    axios.get("https://api.hachion.co/enroll")
       .then((response) => {
         setEnrollData(response.data);
         setFilteredData(response.data);
@@ -171,7 +171,7 @@ export default function OnlineEnroll() {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`https://api.test.hachion.co/enroll/delete/${id}`);
+      await axios.delete(`https://api.hachion.co/enroll/delete/${id}`);
       setEnrollData((prev) => prev.filter((item) => item.id !== id));
       setFilteredData((prev) => prev.filter((item) => item.id !== id));
 
@@ -275,7 +275,7 @@ export default function OnlineEnroll() {
         // Delete all selected enrollments
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/enroll/delete/${id}`)
+            axios.delete(`https://api.hachion.co/enroll/delete/${id}`)
           )
         );
 
@@ -504,7 +504,7 @@ export default function OnlineEnroll() {
   if (confirmed) {
     try {
       // ✅ CALL BACKEND API
-      await axios.put("https://api.test.hachion.co/enroll/update-status", null, {
+      await axios.put("https://api.hachion.co/enroll/update-status", null, {
         params: {
           studentId: row.studentId,
           batchId: row.batchId,
@@ -552,7 +552,7 @@ export default function OnlineEnroll() {
   if (confirmed) {
     try {
       // ✅ CALL BACKEND API (ADD THIS)
-      await axios.put("https://api.test.hachion.co/enroll/update-status", null, {
+      await axios.put("https://api.hachion.co/enroll/update-status", null, {
         params: {
           studentId: row.studentId,
           batchId: row.batchId,

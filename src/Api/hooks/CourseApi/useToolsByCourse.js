@@ -7,7 +7,7 @@ export function useToolsByCourse(courseName) {
     enabled: !!courseName,
     queryFn: async () => {
       const res = await axios.get(
-        "https://api.test.hachion.co/api/tools/by-course",
+        "https://api.hachion.co/api/tools/by-course",
         {
           params: { courseName },
         }

@@ -65,7 +65,7 @@ const [loadingFormCheck, setLoadingFormCheck] = useState(true);
 useEffect(() => {
   const fetchValidForms = async () => {
     try {
-      const res = await fetch("https://api.test.hachion.co/employees/google-form-urls");
+      const res = await fetch("https://api.hachion.co/employees/google-form-urls");
       const data = await res.json();      
       const formNames = data.map(url =>
         url.split("enquiryform/")[1]
@@ -208,7 +208,7 @@ const handleSubmit = async (e) => {
       
     };
 
-    const res = await fetch("https://api.test.hachion.co/enquiryformcreate", {
+    const res = await fetch("https://api.hachion.co/enquiryformcreate", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -39,7 +39,7 @@ const courseName = normalize(
       queryKey: ["enrollCount", t.trainerName, t.courseName],
       queryFn: async () => {
         const res = await axios.get(
-          "https://api.test.hachion.co/enroll/count",
+          "https://api.hachion.co/enroll/count",
           {
             params: {
               trainerName: t.trainerName,

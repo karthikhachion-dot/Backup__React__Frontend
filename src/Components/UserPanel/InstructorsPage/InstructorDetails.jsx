@@ -69,7 +69,7 @@ const InstructorDetails = () => {
     // const fetchTrainer = async () => {
     try {
       if (!trainer) {
-        // const res = await axios.get("https://api.test.hachion.co/trainers");
+        // const res = await axios.get("https://api.hachion.co/trainers");
         const foundTrainer = trainersData.find(t => t.trainer_name.toLowerCase() === trainer_name.toLowerCase());
         setTrainer(foundTrainer || null);
       }
@@ -112,7 +112,7 @@ const InstructorDetails = () => {
   //   const fetchReviewsByCourse = async () => {
   //     if (!trainer?.course_name) return;
   //     try {
-  //       const url = `https://api.test.hachion.co/userreview/instructor/${encodeURIComponent(trainer.course_name)}`;
+  //       const url = `https://api.hachion.co/userreview/instructor/${encodeURIComponent(trainer.course_name)}`;
   //       const res = await axios.get(url);
   //       setReviews(Array.isArray(res.data) ? res.data : []);
   //     } catch (err) {
@@ -126,7 +126,7 @@ const InstructorDetails = () => {
   //   const fetchReviewsByTrainerAndCourse = async () => {
   //     if (!trainer?.trainer_name || !trainer?.course_name) return;
   //     try {
-  //       const url = `https://api.test.hachion.co/userreview/instructor/${encodeURIComponent(
+  //       const url = `https://api.hachion.co/userreview/instructor/${encodeURIComponent(
   //         trainer.trainer_name
   //       )}/${encodeURIComponent(trainer.course_name)}`;
   //       const res = await axios.get(url);
@@ -212,7 +212,7 @@ const InstructorDetails = () => {
             alt={trainer.trainer_name}
             src={
               trainer.trainerImage
-                ? `https://api.test.hachion.co/${trainer.trainerImage}`
+                ? `https://api.hachion.co/${trainer.trainerImage}`
                 : ""
             }
             className={styles.avatar}
@@ -290,7 +290,7 @@ const InstructorDetails = () => {
               heading={course.courseName}
               courseCategory={course.courseCategory}
               month={course.numberOfClasses || course.duration || 0}
-              image={`https://api.test.hachion.co/${course.courseImage || course.image}`}
+              image={`https://api.hachion.co/${course.courseImage || course.image}`}
               trainer_name={trainer.trainer_name}
               discountPercentage={
                 country === 'IN'
@@ -338,7 +338,7 @@ const InstructorDetails = () => {
               location={fb.location}
               content={fb.review}
               rating={fb.rating}
-              profileImage={fb.user_image ? `https://api.test.hachion.co/userreview/${fb.user_image}` : ""}
+              profileImage={fb.user_image ? `https://api.hachion.co/userreview/${fb.user_image}` : ""}
             />
           )) : <p>No reviews available.</p>}
         </div>

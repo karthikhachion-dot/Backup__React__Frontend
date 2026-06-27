@@ -68,7 +68,7 @@ if (confirmedEmail !== email) {
 
   try {
     const statusResponse = await axios.get(
-      `https://api.test.hachion.co/get-status?email=${email}`
+      `https://api.hachion.co/get-status?email=${email}`
     );
 
     // If API returns string
@@ -122,7 +122,7 @@ if (confirmedEmail !== email) {
     setIsLoading(false);
     return;
   }
-      const response = await axios.post('https://api.test.hachion.co/api/v1/user/login', loginData);
+      const response = await axios.post('https://api.hachion.co/api/v1/user/login', loginData);
 
       console.log('Response Data:', response.data);
 
@@ -284,13 +284,13 @@ if (confirmedEmail !== email) {
     localStorage.setItem("pendingOAuth", "login");
 
     try {
-      await fetch("https://api.test.hachion.co/logout", {
+      await fetch("https://api.hachion.co/logout", {
         method: "POST",
         credentials: "include"
       });
     } catch { }
 
-    let url = "https://api.test.hachion.co/oauth2/authorization/google";
+    let url = "https://api.hachion.co/oauth2/authorization/google";
 
     if (window.location.hostname === "localhost") {
       url += `?redirect_uri=${encodeURIComponent("http://localhost:3000/login/oauth2/code/google")}`;
@@ -328,7 +328,7 @@ if (confirmedEmail !== email) {
       const raw = localStorage.getItem('loginuserData');
       if (raw) return;
 
-      fetch('https://api.test.hachion.co/api/me', { credentials: 'include' })
+      fetch('https://api.hachion.co/api/me', { credentials: 'include' })
         .then(r => {
           if (!r.ok) return null;
           return r.json();

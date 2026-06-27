@@ -8,7 +8,7 @@ export const useTrainerCourseReviews = (trainerName, courseName) => {
     queryFn: async () => {
       if (!trainerName || !courseName) return [];
 
-      const url = `https://api.test.hachion.co/userreview/instructor/${encodeURIComponent(
+      const url = `https://api.hachion.co/userreview/instructor/${encodeURIComponent(
         trainerName
       )}/${encodeURIComponent(courseName)}`;
 

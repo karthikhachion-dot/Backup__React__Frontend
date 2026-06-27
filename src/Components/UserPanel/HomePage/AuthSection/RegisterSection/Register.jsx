@@ -73,7 +73,7 @@ const handleClick = async () => {
   // 🔥 STEP 1: Call get-status API before create account
   try {
     const statusRes = await fetch(
-      `https://api.test.hachion.co/get-status?email=${email}`
+      `https://api.hachion.co/get-status?email=${email}`
     );
 
     const data = await statusRes.text();
@@ -147,7 +147,7 @@ const handleClick = async () => {
     console.log("doc.cookie now:", document.cookie);
 
     setTimeout(() => {
-      window.location.href = "https://api.test.hachion.co/oauth2/authorization/google";
+      window.location.href = "https://api.hachion.co/oauth2/authorization/google";
     }, 50);
   };
 

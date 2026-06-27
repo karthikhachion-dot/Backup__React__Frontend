@@ -205,7 +205,7 @@ const filteredTrainers = useMemo(() => {
 
           try {
             const res = await axios.get(
-              "https://api.test.hachion.co/enroll/count",
+              "https://api.hachion.co/enroll/count",
               {
                 params: {
                   trainerName: trainer.trainer_name,
@@ -407,7 +407,7 @@ const courseCount = trainer.courses
                           alt={trainer.trainer_name}
                           src={
                             trainer.trainerImage
-                              ? `https://api.test.hachion.co/${trainer.trainerImage}`
+                              ? `https://api.hachion.co/${trainer.trainerImage}`
                               : "defaulttrainer.jpg"
                           }
                           className="instructor-image-single"

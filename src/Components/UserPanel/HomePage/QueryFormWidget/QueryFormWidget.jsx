@@ -92,7 +92,7 @@ const QueryFormWidget = () => {
     const fetchUserProfile = async () => {
       try {
         const response = await fetch(
-          `https://api.test.hachion.co/api/v1/user/myprofile?email=${userEmail}`
+          `https://api.hachion.co/api/v1/user/myprofile?email=${userEmail}`
         );
 
         if (!response.ok) {
@@ -295,7 +295,7 @@ const QueryFormWidget = () => {
       console.log('Query submitted:', submitData);
 
       const response = await fetch(
-        'https://api.test.hachion.co/ask-query/send-to-webhook',
+        'https://api.hachion.co/ask-query/send-to-webhook',
         {
           method: 'POST',
           headers: {

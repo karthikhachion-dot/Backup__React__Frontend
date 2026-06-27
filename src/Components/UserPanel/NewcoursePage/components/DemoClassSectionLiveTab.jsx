@@ -138,7 +138,7 @@ What's Included:
     });
 
     const res = await axios.get(
-      "https://api.test.hachion.co/razorpay/checkInstallment",
+      "https://api.hachion.co/razorpay/checkInstallment",
       {
         params: {
           studentId: userProfile.studentId,

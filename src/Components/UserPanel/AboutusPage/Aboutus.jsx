@@ -25,7 +25,7 @@ import FeatureCard from "./components/FeatureCard";
 import Founder from "./components/Founder";
 import Team from "./components/Team";
 
-const API_BASE = "https://api.test.hachion.co";
+const API_BASE = "https://api.hachion.co";
 
 const statistics = [
   {
@@ -143,7 +143,7 @@ const Aboutus = () => {
       ? companyImage.substring(1)
       : companyImage;
 
-    return `https://api.test.hachion.co/uploads/test/employee_company_logo/${clean}`;
+    return `https://api.hachion.co/uploads/test/employee_company_logo/${clean}`;
   };
 
   return (

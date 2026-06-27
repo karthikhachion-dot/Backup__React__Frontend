@@ -28,7 +28,7 @@ const ImportLead = () => {
     try {
       setLoading(true);
       const response = await axios.post(
-        "https://api.test.hachion.co/register-student/import",
+        "https://api.hachion.co/register-student/import",
         formData,
         {
           headers: {

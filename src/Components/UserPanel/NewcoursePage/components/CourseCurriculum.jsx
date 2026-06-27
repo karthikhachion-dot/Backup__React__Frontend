@@ -129,7 +129,7 @@ export default function CourseCurriculum({ onViewDemoClass }) {
 
   useEffect(() => {
     if (accessData?.canDownload) {
-      const fileUrl = `https://api.test.hachion.co/curriculum/assessments/${checkParams.assessmentFileName}`;
+      const fileUrl = `https://api.hachion.co/curriculum/assessments/${checkParams.assessmentFileName}`;
       window.open(fileUrl, "_blank", "noopener,noreferrer");
 
       setCheckParams((prev) => ({ ...prev, enabled: false }));
@@ -201,7 +201,7 @@ export default function CourseCurriculum({ onViewDemoClass }) {
 
     if (brochureItem) {
       const filename = brochureItem.brochure_pdf.split("/").pop();
-      const url = `https://api.test.hachion.co/uploads/test/curriculum/pdfs/brochurepdf/${filename}`;
+      const url = `https://api.hachion.co/uploads/test/curriculum/pdfs/brochurepdf/${filename}`;
       window.open(url, "_blank");
       return;
     }
@@ -213,7 +213,7 @@ export default function CourseCurriculum({ onViewDemoClass }) {
 
     if (curriculumItem) {
       const filename = curriculumItem.curriculum_pdf.split("/").pop();
-      const url = `https://api.test.hachion.co/uploads/test/curriculum/pdfs/${filename}`;
+      const url = `https://api.hachion.co/uploads/test/curriculum/pdfs/${filename}`;
       window.open(url, "_blank");
       return;
     }

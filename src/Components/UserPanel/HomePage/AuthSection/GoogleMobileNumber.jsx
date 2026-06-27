@@ -79,7 +79,7 @@ const handleClick = async () => {
   };
 
   try {
-    const res = await fetch("https://api.test.hachion.co/api/v1/user/complete-signup", {
+    const res = await fetch("https://api.hachion.co/api/v1/user/complete-signup", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

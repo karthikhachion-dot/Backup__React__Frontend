@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 
-const API_URL = "https://api.test.hachion.co/api/tools/item";
+const API_URL = "https://api.hachion.co/api/tools/item";
 
 export function useUpdateToolItem() {
   const queryClient = useQueryClient();

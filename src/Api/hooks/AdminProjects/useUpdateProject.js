@@ -7,7 +7,7 @@ export function useUpdateProject() {
   return useMutation({
     mutationFn: async ({ id, payload }) => {
       const res = await axios.put(
-        `https://api.test.hachion.co/projects/${id}`,
+        `https://api.hachion.co/projects/${id}`,
         payload
       );
       return res.data; // updated project

@@ -43,10 +43,10 @@ const ExploreDeals = () => {
       setLoading(true);
       try {
         const allCoursesResponse = await axios.get(
-          'https://api.test.hachion.co/courses/all'
+          'https://api.hachion.co/courses/all'
         );
         const trainersResponse = await axios.get(
-          'https://api.test.hachion.co/trainers'
+          'https://api.hachion.co/trainers'
         );
 
         const courses = allCoursesResponse.data || [];
@@ -123,7 +123,7 @@ const ExploreDeals = () => {
     (async () => {
       try {
         const { data } = await axios.get(
-          'https://api.test.hachion.co/discounts-courses'
+          'https://api.hachion.co/discounts-courses'
         );
         setDiscountRules(Array.isArray(data) ? data : []);
       } catch (e) {
@@ -453,7 +453,7 @@ const handleCardClick = (course) => {
                 heading={course.courseName}
                 courseCategory={course.courseCategory}
                 month={course.numberOfClasses}
-                image={`https://api.test.hachion.co/${course.courseImage}`}
+                image={`https://api.hachion.co/${course.courseImage}`}
                 course_id={course.id}
                 trainer_name={course.trainerName}
                 discountPercentage={(() => {

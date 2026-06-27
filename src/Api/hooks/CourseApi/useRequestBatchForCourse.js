@@ -5,7 +5,7 @@ export function useRequestBatchForCourse() {
   return useMutation({
     mutationFn: async (payload) => {
       const res = await axios.post(
-        "https://api.test.hachion.co/requestbatch/course/add",
+        "https://api.hachion.co/requestbatch/course/add",
         payload,
         {
           headers: {

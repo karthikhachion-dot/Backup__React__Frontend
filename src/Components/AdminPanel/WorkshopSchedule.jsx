@@ -132,7 +132,7 @@ export default function WorkshopSchedule() {
   useEffect(() => {
     const fetchCategory = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/course-categories/all");
+        const response = await axios.get("https://api.hachion.co/course-categories/all");
         setCategory(response.data); // Assuming the data contains an array of trainer objects
       } catch (error) {
         console.error("Error fetching categories:", error.message);
@@ -143,7 +143,7 @@ export default function WorkshopSchedule() {
   useEffect(() => {
     const fetchCourseCategory = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/courses/all");
+        const response = await axios.get("https://api.hachion.co/courses/all");
         setCourseCategory(response.data); // Assuming the data contains an array of trainer objects
       } catch (error) {
         console.error("Error fetching categories:", error.message);
@@ -229,7 +229,7 @@ export default function WorkshopSchedule() {
 
     try {
       const response = await axios.post(
-        "https://api.test.hachion.co/workshopschedule/add",
+        "https://api.hachion.co/workshopschedule/add",
         formDataToSend,
         {
           headers: {
@@ -265,7 +265,7 @@ export default function WorkshopSchedule() {
   useEffect(() => {
     const fetchCourse = async () => {
       try {
-        const response = await axios.get('https://api.test.hachion.co/workshopschedule');
+        const response = await axios.get('https://api.hachion.co/workshopschedule');
         setCourses(response.data);
         setFilteredCourses(response.data);
         //   setFilteredTrainers(response.data); // Set initial filtered categories to all data
@@ -337,7 +337,7 @@ export default function WorkshopSchedule() {
         return;
       }
 
-      const response = await axios.delete(`https://api.test.hachion.co/workshopschedule/delete/${id}`);
+      const response = await axios.delete(`https://api.hachion.co/workshopschedule/delete/${id}`);
       console.log("Workshop deleted successfully:", response.data);
 
       // Update state
@@ -377,7 +377,7 @@ export default function WorkshopSchedule() {
         // Delete all selected workshops
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/workshopschedule/delete/${id}`)
+            axios.delete(`https://api.hachion.co/workshopschedule/delete/${id}`)
           )
         );
 
@@ -432,7 +432,7 @@ export default function WorkshopSchedule() {
       }
 
       const response = await axios.put(
-        `https://api.test.hachion.co/workshopschedule/update/${selectedRow.id}`,
+        `https://api.hachion.co/workshopschedule/update/${selectedRow.id}`,
         formDataToSend,
         {
           headers: {
@@ -859,7 +859,7 @@ export default function WorkshopSchedule() {
                       <StyledTableCell align="center">{index + 1 + (currentPage - 1) * rowsPerPage}</StyledTableCell>
                       <StyledTableCell align="center">
                         {course.banner_image ? <img
-                          src={`https://api.test.hachion.co/${course.banner_image}`}
+                          src={`https://api.hachion.co/${course.banner_image}`}
                           alt={`Banner`}
                           style={{ width: "100px", height: "50px" }}
                         /> : 'No Banner'}

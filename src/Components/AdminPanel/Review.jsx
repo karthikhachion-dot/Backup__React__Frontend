@@ -208,7 +208,7 @@ export default function Review() {
     }
     try {
       setLoadingTrainers(true);
-      const response = await axios.get("https://api.test.hachion.co/trainernames", {
+      const response = await axios.get("https://api.hachion.co/trainernames", {
         params: { categoryName, courseName },
       });
       setTrainerOptions(Array.isArray(response.data) ? response.data : []);
@@ -292,7 +292,7 @@ export default function Review() {
       }
 
       try {
-        const response = await axios.get("https://api.test.hachion.co/courses/coursenames-by-category", {
+        const response = await axios.get("https://api.hachion.co/courses/coursenames-by-category", {
           params: { categoryName: editedData.categoryName },
         });
         setCourseCategory(Array.isArray(response.data) ? response.data : []);
@@ -320,7 +320,7 @@ export default function Review() {
 
   const fetchReview = async () => {
     try {
-      const response = await axios.get('https://api.test.hachion.co/userreview');
+      const response = await axios.get('https://api.hachion.co/userreview');
       const filteredReviews = response.data.filter(review => review.type === true);
       setReview(filteredReviews);
       setFilteredReview(filteredReviews);
@@ -397,7 +397,7 @@ export default function Review() {
       }
 
       const response = await axios.put(
-        `https://api.test.hachion.co/userreview/update/${editedData.review_id}`,
+        `https://api.hachion.co/userreview/update/${editedData.review_id}`,
         formData,
         {
           headers: {
@@ -428,7 +428,7 @@ export default function Review() {
 
   const handleDelete = async (review_id) => {
     try {
-      const response = await axios.delete(`https://api.test.hachion.co/userreview/delete/${review_id}`);
+      const response = await axios.delete(`https://api.hachion.co/userreview/delete/${review_id}`);
       console.log("Review deleted successfully:", response.data);
 
       await fetchReview();
@@ -558,7 +558,7 @@ export default function Review() {
 
     try {
       const response = await axios.post(
-        "https://api.test.hachion.co/userreview/add",
+        "https://api.hachion.co/userreview/add",
         formData,
         {
           headers: {
@@ -600,7 +600,7 @@ export default function Review() {
   useEffect(() => {
     const fetchCategory = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/course-categories/all");
+        const response = await axios.get("https://api.hachion.co/course-categories/all");
         setCourse(response.data);
       } catch (error) {
         console.error("Error fetching categories:", error.message);
@@ -619,7 +619,7 @@ export default function Review() {
       }
 
       try {
-        const response = await axios.get("https://api.test.hachion.co/courses/coursenames-by-category", {
+        const response = await axios.get("https://api.hachion.co/courses/coursenames-by-category", {
           params: { categoryName: reviewData.categoryName },
         });
         setFilterCourse(Array.isArray(response.data) ? response.data : []);
@@ -698,7 +698,7 @@ export default function Review() {
         // Delete all selected reviews
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/userreview/delete/${id}`)
+            axios.delete(`https://api.hachion.co/userreview/delete/${id}`)
           )
         );
 
@@ -1087,7 +1087,7 @@ export default function Review() {
                     <StyledTableCell align="center">
                       {curr.user_image ? (
                         <img
-                          src={`https://api.test.hachion.co/userreview/${curr.user_image}`}
+                          src={`https://api.hachion.co/userreview/${curr.user_image}`}
                           alt="User"
                           width="50"
                           height="50"

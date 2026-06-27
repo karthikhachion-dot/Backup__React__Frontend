@@ -361,7 +361,7 @@ const DiscountCards = () => {
               heading={course.courseName}
               courseCategory={course.courseCategory}
               month={course.numberOfClasses}
-              image={`https://api.test.hachion.co/${course.courseImage}`}
+              image={`https://api.hachion.co/${course.courseImage}`}
               course_id={course.id}
               discountPercentage={
                 (() => {

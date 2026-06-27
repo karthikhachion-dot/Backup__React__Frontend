@@ -82,7 +82,7 @@ const AdminDiscount = ({ onChange }) => {
 
   useEffect(() => {
     axios
-      .get("https://api.test.hachion.co/courses/all")
+      .get("https://api.hachion.co/courses/all")
       .then((res) => {
         setCourses(res.data);
       })
@@ -129,7 +129,7 @@ const AdminDiscount = ({ onChange }) => {
   };
 
   useEffect(() => {
-    axios.get("https://api.test.hachion.co/discounts-courses")
+    axios.get("https://api.hachion.co/discounts-courses")
       .then(res => {
         setCoupon(res.data);
         setAllCoupon(res.data);
@@ -210,7 +210,7 @@ const AdminDiscount = ({ onChange }) => {
 
       if (formMode === "Add") {
         const { data: created } = await axios.post(
-          "https://api.test.hachion.co/discounts-courses",
+          "https://api.hachion.co/discounts-courses",
           payload
         );
         setCoupon(prev => [created, ...prev]);
@@ -226,7 +226,7 @@ const AdminDiscount = ({ onChange }) => {
 
       } else if (formMode === "Edit") {
         const { data: updated } = await axios.put(
-          "https://api.test.hachion.co/discounts-courses",
+          "https://api.hachion.co/discounts-courses",
           payload
         );
         setCoupon(prev => prev.map(c => c.discountId === updated.discountId ? updated : c));
@@ -336,7 +336,7 @@ const AdminDiscount = ({ onChange }) => {
       try {
         // Delete all selected discounts
         const deletePromises = selectedIds.map(discountId =>
-          axios.delete(`https://api.test.hachion.co/discounts-courses/${discountId}`)
+          axios.delete(`https://api.hachion.co/discounts-courses/${discountId}`)
         );
 
         await Promise.all(deletePromises);
@@ -372,7 +372,7 @@ const AdminDiscount = ({ onChange }) => {
     if (!window.confirm("Are you sure you want to delete this coupon?")) return;
 
     try {
-      const resp = await axios.delete(`https://api.test.hachion.co/discounts-courses/${discountId}`);
+      const resp = await axios.delete(`https://api.hachion.co/discounts-courses/${discountId}`);
       const serverMsg = resp?.data ? String(resp.data) : "";
 
       const updatedCoupon = coupon.filter(c => c.discountId !== discountId);

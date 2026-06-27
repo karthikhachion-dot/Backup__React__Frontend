@@ -93,7 +93,7 @@ export default function TrendingCourseTable() {
 
   const fetchCourseNamesByCategory = async (categoryName) => {
     if (!categoryName) return [];
-    const url = `https://api.test.hachion.co/courses/coursenames-by-category?categoryName=${encodeURIComponent(categoryName)}`;
+    const url = `https://api.hachion.co/courses/coursenames-by-category?categoryName=${encodeURIComponent(categoryName)}`;
     try {
       const { data } = await axios.get(url);
 
@@ -177,7 +177,7 @@ export default function TrendingCourseTable() {
   useEffect(() => {
     const fetchCourse = async () => {
       try {
-        const response = await axios.get('https://api.test.hachion.co/trendingcourse');
+        const response = await axios.get('https://api.hachion.co/trendingcourse');
         setTrendingCourse(response.data);
         setFilteredCourse(response.data || []);
       } catch (error) {
@@ -207,7 +207,7 @@ export default function TrendingCourseTable() {
   const handleSave = async () => {
     try {
       const response = await axios.put(
-        `https://api.test.hachion.co/trendingcourse/update/${editedData.trendingcourse_id}`, editedData
+        `https://api.hachion.co/trendingcourse/update/${editedData.trendingcourse_id}`, editedData
       );
       setTrendingCourse((prev) =>
         prev.map(curr =>
@@ -242,7 +242,7 @@ export default function TrendingCourseTable() {
     try {
 
       await axios.delete(
-        `https://api.test.hachion.co/trendingcourse/delete/${trendingcourse_id}`
+        `https://api.hachion.co/trendingcourse/delete/${trendingcourse_id}`
       );
 
       // Remove from selectedIds if present
@@ -321,7 +321,7 @@ export default function TrendingCourseTable() {
 
     try {
       const response = await axios.post(
-        "https://api.test.hachion.co/trendingcourse/add",
+        "https://api.hachion.co/trendingcourse/add",
         dataToSubmit
       );
 
@@ -362,7 +362,7 @@ export default function TrendingCourseTable() {
   useEffect(() => {
     const fetchCategory = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/course-categories/all");
+        const response = await axios.get("https://api.hachion.co/course-categories/all");
         setCategory(response.data);
       } catch (error) {
         console.error("Error fetching categories:", error.message);
@@ -437,7 +437,7 @@ export default function TrendingCourseTable() {
         // Delete all selected courses
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/trendingcourse/delete/${id}`)
+            axios.delete(`https://api.hachion.co/trendingcourse/delete/${id}`)
           )
         );
 

@@ -129,7 +129,7 @@ export default function Support() {
   useEffect(() => {
     const fetchSupport = async () => {
       try {
-        const response = await axios.get('https://api.test.hachion.co/support');
+        const response = await axios.get('https://api.hachion.co/support');
         setSupport(response.data);
         setFilteredSupport(response.data);
       } catch (error) {
@@ -189,7 +189,7 @@ export default function Support() {
       try {
         // Delete all selected supports
         const deletePromises = selectedIds.map(support_id =>
-          axios.delete(`https://api.test.hachion.co/support/delete/${support_id}`)
+          axios.delete(`https://api.hachion.co/support/delete/${support_id}`)
         );
 
         await Promise.all(deletePromises);
@@ -247,7 +247,7 @@ export default function Support() {
   const handleDelete = async (ids) => {
     try {
       const deletePromises = ids.map(support_id =>
-        axios.delete(`https://api.test.hachion.co/support/delete/${support_id}`)
+        axios.delete(`https://api.hachion.co/support/delete/${support_id}`)
       );
 
       await Promise.all(deletePromises);
@@ -305,7 +305,7 @@ export default function Support() {
   const handleSave = async () => {
     try {
       const response = await axios.put(
-        `https://api.test.hachion.co/support/update/${editedData.support_id}`, editedData
+        `https://api.hachion.co/support/update/${editedData.support_id}`, editedData
       );
       setSupport((prev) =>
         prev.map(curr =>
@@ -368,7 +368,7 @@ export default function Support() {
     };
 
     try {
-      const response = await axios.post("https://api.test.hachion.co/support/add", dataToSubmit);
+      const response = await axios.post("https://api.hachion.co/support/add", dataToSubmit);
       if (response.status === 200) {
         setSuccessMessage("Support added successfully");
         setErrorMessage("");

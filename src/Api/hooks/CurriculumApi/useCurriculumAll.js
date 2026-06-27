@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 
-const API = "https://api.test.hachion.co";
+const API = "https://api.hachion.co";
 
 export function useCurriculumAll(courseName) {
   const normalizedCourse = decodeURIComponent(courseName || "")

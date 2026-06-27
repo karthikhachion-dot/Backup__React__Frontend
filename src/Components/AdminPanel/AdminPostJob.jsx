@@ -103,7 +103,7 @@ export default function AdminPostJob() {
     useEffect(() => {
         const fetchJobs = async () => {
             try {
-                const response = await axios.get("https://api.test.hachion.co/hire-from-us");
+                const response = await axios.get("https://api.hachion.co/hire-from-us");
                 const data = response.data || [];
                 console.log("Fetched job data:", data);
                 setJobData(data);
@@ -126,7 +126,7 @@ export default function AdminPostJob() {
         };
 
         try {
-            await axios.put("https://api.test.hachion.co/hire-from-us", payload);
+            await axios.put("https://api.hachion.co/hire-from-us", payload);
             const updatedJobs = jobData.map(job =>
                 job.jobId === jobId ? { ...job, status: newStatus } : job
             );
@@ -199,7 +199,7 @@ export default function AdminPostJob() {
                     selectedIds.map(id => {
                         const jobToDelete = jobData.find(job => job.jobId === id);
                         if (jobToDelete) {
-                            return axios.put("https://api.test.hachion.co/hire-from-us", {
+                            return axios.put("https://api.hachion.co/hire-from-us", {
                                 ...jobToDelete,
                                 status: 'rejected'
                             });
@@ -364,7 +364,7 @@ export default function AdminPostJob() {
                                     <StyledTableCell align="left">{row.email}</StyledTableCell>
                                     <StyledTableCell align="center">{row.mobileNumber}</StyledTableCell>
                                     <StyledTableCell align="center">{row.companyLogo
-                                        ? <img src={`https://api.test.hachion.co/hire-from-us/${row.companyLogo}`} alt="logo" width="50" />
+                                        ? <img src={`https://api.hachion.co/hire-from-us/${row.companyLogo}`} alt="logo" width="50" />
                                         : 'No Image'}
                                     </StyledTableCell>
                                     <StyledTableCell align="left">{row.company}</StyledTableCell>

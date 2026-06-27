@@ -7,7 +7,7 @@ export const useGeoKeywordsByCourse = (courseName) => {
     queryFn: async () => {
       if (!courseName) return [];
       const res = await axios.get(
-        'https://api.test.hachion.co/api/admin/geo-keywords/by-course',
+        'https://api.hachion.co/api/admin/geo-keywords/by-course',
         { params: { courseName } }
       );
       return res.data?.geoKeywords || [];

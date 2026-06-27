@@ -227,7 +227,7 @@ const [isSubmitting, setIsSubmitting] = useState(false);
     const fetchCategory = async () => {
       try {
         const response = await axios.get(
-          "https://api.test.hachion.co/course-categories/all"
+          "https://api.hachion.co/course-categories/all"
         );
         setCategory(response.data);
       } catch (error) {
@@ -240,7 +240,7 @@ const [isSubmitting, setIsSubmitting] = useState(false);
   const fetchCoordinators = async () => {
     try {
       const response = await axios.get(
-        "https://api.test.hachion.co/employees/by-departments"
+        "https://api.hachion.co/employees/by-departments"
       );
       setCoordinators(response.data);
     } catch (error) {
@@ -254,7 +254,7 @@ const [isSubmitting, setIsSubmitting] = useState(false);
   useEffect(() => {
     const fetchCourseCategory = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/courses/all");
+        const response = await axios.get("https://api.hachion.co/courses/all");
         setCourseCategory(response.data);
       } catch (error) {
       }
@@ -275,7 +275,7 @@ const [isSubmitting, setIsSubmitting] = useState(false);
   useEffect(() => {
     const fetchTrainerNames = async (categoryName, courseName) => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/trainernames", {
+        const response = await axios.get("https://api.hachion.co/trainernames", {
           params: { categoryName, courseName }
         });
         setTrainer(response.data);
@@ -320,7 +320,7 @@ const [isSubmitting, setIsSubmitting] = useState(false);
   if (name === "coordinator" && value) {
     try {
       const response = await axios.get(
-        `https://api.test.hachion.co/employees/recording-folder`,
+        `https://api.hachion.co/employees/recording-folder`,
         { params: { name: value } }
       );
 
@@ -455,7 +455,7 @@ for (const row of rows) {
 
       try {
         const response = await axios.post(
-          "https://api.test.hachion.co/schedulecourse/add",
+          "https://api.hachion.co/schedulecourse/add",
           formattedCourseData
         );
         return response.status === 201 || response.status === 200;
@@ -517,7 +517,7 @@ for (const row of rows) {
 
     
     const response = await axios.get(
-      "https://api.test.hachion.co/schedulecourse?userType=admin"
+      "https://api.hachion.co/schedulecourse?userType=admin"
     );
 
     setCourses(response.data);
@@ -599,7 +599,7 @@ setTimeout(() => {
     const fetchCourse = async () => {
       try {
         const response = await axios.get(
-          "https://api.test.hachion.co/schedulecourse?userType=admin"
+          "https://api.hachion.co/schedulecourse?userType=admin"
         );
         setCourses(response.data);
         setFilteredCourses(response.data);
@@ -631,7 +631,7 @@ setTimeout(() => {
   const handleDelete = async (course_schedule_id) => {
     try {
       await axios.delete(
-        `https://api.test.hachion.co/schedulecourse/delete/${course_schedule_id}`
+        `https://api.hachion.co/schedulecourse/delete/${course_schedule_id}`
       );
       setCourses((prevCourses) =>
         prevCourses.filter(
@@ -665,7 +665,7 @@ setTimeout(() => {
         schedule_date: formattedDateForBackend,
       };
       const response = await axios.put(
-        `https://api.test.hachion.co/schedulecourse/update/${selectedRow.course_schedule_id}`,
+        `https://api.hachion.co/schedulecourse/update/${selectedRow.course_schedule_id}`,
         updatedEditedRow
       );
 
@@ -809,7 +809,7 @@ setTimeout(() => {
         
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/schedulecourse/delete/${id}`)
+            axios.delete(`https://api.hachion.co/schedulecourse/delete/${id}`)
           )
         );
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
 import "./Blogs.css";
@@ -21,7 +21,73 @@ import ReadingProgress from "./BlogDetailComponents/ReadingProgress";
 import processBlogContent from "./BlogDetailComponents/processBlogContent";
 import MobileShareButton from "./BlogDetailComponents/MobileShareButton";
 import BlogInquiryForm from "./BlogInquiryForm";
-import { useFaqsByCourse } from "../../Api/hooks/CourseApi/useFaqsByCourse";
+
+const FAQ_HEADING_RE = /faq|frequently\s*asked\s*questions/i;
+const QUESTION_PREFIX_RE = /^(?:Q\s*)?\d+\s*[.):]\s*/i;
+const ANSWER_PREFIX_RE = /^(?:answer|ans|a)\s*[:.]\s*/i;
+const QUESTION_ENDS_WITH_RE = /\?\s*["')]*$/;
+const QUESTION_NUM_PREFIX_RE = /^Q\s*\d+\s*[.):]/i;
+
+const looksLikeQuestion = (text) =>
+  QUESTION_ENDS_WITH_RE.test(text) || QUESTION_NUM_PREFIX_RE.test(text);
+
+const extractFaqsFromContent = (html) => {
+  if (!html) return [];
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, "text/html");
+
+  const headings = Array.from(doc.querySelectorAll("h1, h2, h3, h4, h5, h6"));
+  const faqHeading = headings.find((heading) =>
+    FAQ_HEADING_RE.test(heading.textContent || "")
+  );
+  if (!faqHeading) return [];
+
+  // FAQ content is a flat run of <p>/<li> elements between the FAQ heading and
+  // the next heading. A line ending in "?" (or numbered "Q1:") starts a new
+  // question; everything after it (including bullet lists) is that answer,
+  // until the next question-looking line appears.
+  const paragraphs = [];
+  const collectText = (el) => {
+    const text = (el.textContent || "").trim();
+    if (text) paragraphs.push(text);
+  };
+
+  let node = faqHeading.nextElementSibling;
+  while (node && !/^H[1-6]$/.test(node.tagName)) {
+    if (node.tagName === "P" || node.tagName === "LI") {
+      collectText(node);
+    } else {
+      node.querySelectorAll?.("p, li").forEach(collectText);
+    }
+    node = node.nextElementSibling;
+  }
+
+  const faqs = [];
+  let currentQuestion = null;
+  let currentAnswerParts = [];
+  const pushCurrentFaq = () => {
+    if (currentQuestion && currentAnswerParts.length) {
+      faqs.push({
+        question: currentQuestion,
+        answer: currentAnswerParts.join(" ").trim(),
+      });
+    }
+  };
+
+  for (const text of paragraphs) {
+    if (looksLikeQuestion(text)) {
+      pushCurrentFaq();
+      currentQuestion = text.replace(QUESTION_PREFIX_RE, "").trim();
+      currentAnswerParts = [];
+    } else if (currentQuestion) {
+      currentAnswerParts.push(text.replace(ANSWER_PREFIX_RE, "").trim());
+    }
+  }
+  pushCurrentFaq();
+
+  return faqs;
+};
 
 
 const BlogDetails = () => {
@@ -36,7 +102,6 @@ const id = /^\d+$/.test(lastPart) ? lastPart : null;
 // const { title } = useParams(); // this will now be short_title
 const navigate = useNavigate();
 const shortTitle = decodeURIComponent(title)?.replace(/-/g, " ");
-const courseNameForApi = shortTitle || "";
 
   const [blogs, setBlogs] = useState([]);
   const [selectedBlog, setSelectedBlog] = useState(null);
@@ -58,12 +123,12 @@ const courseNameForApi = shortTitle || "";
       if (id) {
         // ✅ ID based API
         response = await axios.get(
-          `https://api.test.hachion.co/blog/${id}`
+          `https://api.hachion.co/blog/${id}`
         );
       } else if (shortTitle) {
         // ✅ short_title API
         response = await axios.get(
-          `https://api.test.hachion.co/blog/check/${encodeURIComponent(shortTitle)}`
+          `https://api.hachion.co/blog/check/${encodeURIComponent(shortTitle)}`
         );
       }
 
@@ -84,11 +149,11 @@ const courseNameForApi = shortTitle || "";
     const fetchAllBlogs = async () => {
       setRecentLoading(true);
       try {
-        const response = await axios.get("https://api.test.hachion.co/blog");
+        const response = await axios.get("https://api.hachion.co/blog");
         const mappedBlogs = response.data.map((blog) => ({
           ...blog,
           blog_image: blog.blog_image
-            ? `https://api.test.hachion.co/uploads/test/blogs/${blog.blog_image}`
+            ? `https://api.hachion.co/uploads/test/blogs/${blog.blog_image}`
             : Blogimageplaceholder,
         }));
         const sortedBlogs = mappedBlogs.sort(
@@ -103,7 +168,10 @@ const courseNameForApi = shortTitle || "";
     };
     fetchAllBlogs();
   }, []);
-const { data: faqs = [] } = useFaqsByCourse(courseNameForApi);
+const faqs = useMemo(
+  () => extractFaqsFromContent(selectedBlog?.description),
+  [selectedBlog]
+);
   const filteredBlogs = searchQuery.trim()
     ? blogs.filter(
       (blog) =>
@@ -179,26 +247,21 @@ const categorySlug = category_name;
 const categoryUrl = `https://www.hachion.co/blogs/${categorySlug}`;
 
 const blogImage = selectedBlog?.blog_image
-  ? `https://api.test.hachion.co/blogs/${selectedBlog.blog_image}`
+  ? `https://api.hachion.co/blogs/${selectedBlog.blog_image}`
   : "https://www.hachion.co/static/media/logo.01fbce12140022ec183e.webp";
 
 const authorName = "Hachion";
 
-const stripHtml = (html) => {
-  if (!html) return "";
-  return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-};
-
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": `${blogUrl}#faq`,
+  "@id": `${blogUrl}/#faq`,
   "mainEntity": faqs.map((faq) => ({
     "@type": "Question",
-    "name": faq.faqTitle || "",
+    "name": faq.question || "",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": stripHtml(faq.description || "")
+      "text": faq.answer || ""
     }
   }))
 };
@@ -230,7 +293,7 @@ const faqSchema = {
           property="og:image"
           content={
             selectedBlog?.blog_image
-              ? `https://api.test.hachion.co/blogs/${selectedBlog.blog_image}`
+              ? `https://api.hachion.co/blogs/${selectedBlog.blog_image}`
               : "https://hachion.co/images/course-banner.jpg"
           }
         />
@@ -413,7 +476,7 @@ const faqSchema = {
               <>
                 <div className="detail-middle">
                   <img
-                    src={`https://api.test.hachion.co/blogs/${selectedBlog.blog_image}`}
+                    src={`https://api.hachion.co/blogs/${selectedBlog.blog_image}`}
                     alt={selectedBlog.title}
                     onError={handleImageError}
                     loading="lazy"
@@ -428,6 +491,7 @@ const faqSchema = {
                             day: "2-digit",
                             month: "long",
                             year: "numeric",
+                            timeZone: "UTC",
                           });
                         })()}
                       </div>
@@ -669,6 +733,7 @@ if (hasShortTitle) {
                               day: "2-digit",
                               month: "long",
                               year: "numeric",
+                              timeZone: "UTC",
                             });
                           })()}
                         </p>

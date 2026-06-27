@@ -20,14 +20,14 @@ const MoreBlogs = ({ scrollToTop = false }) => {
     const fetchBlogs = async () => {
       setLoading(true);
       try {
-        const response = await axios.get("https://api.test.hachion.co/blog");
+        const response = await axios.get("https://api.hachion.co/blog");
         const mappedBlogs = response.data.map((blog) => ({
           ...blog,
           avatar: blog.authorImage
-            ? `https://api.test.hachion.co/uploads/test/blogs/${blog.authorImage}`
+            ? `https://api.hachion.co/uploads/test/blogs/${blog.authorImage}`
             : "",
           blog_image: blog.blog_image
-            ? `https://api.test.hachion.co/uploads/test/blogs/${blog.blog_image}`
+            ? `https://api.hachion.co/uploads/test/blogs/${blog.blog_image}`
             : "",
         }));
 

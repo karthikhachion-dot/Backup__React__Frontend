@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 
 const fetchAllStudents = async () => {
-  const response = await axios.get('https://api.test.hachion.co/api/v1/user/students');
+  const response = await axios.get('https://api.hachion.co/api/v1/user/students');
   return response.data;
 };
 

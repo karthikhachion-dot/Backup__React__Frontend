@@ -73,12 +73,12 @@ const Trending = () => {
   //   const fetchTrendingCourses = async () => {
   //     setLoading(true);
   //     try {
-  //       const trendingResponse = await axios.get('https://api.test.hachion.co/trendingcourse');
+  //       const trendingResponse = await axios.get('https://api.hachion.co/trendingcourse');
   //       const trendingData = trendingResponse.data || [];
 
   //       const activeTrendingCourses = trendingData.filter(course => course.status);
 
-  //       const allCoursesResponse = await axios.get('https://api.test.hachion.co/courses/summary');
+  //       const allCoursesResponse = await axios.get('https://api.hachion.co/courses/summary');
   //       const rawCourses = allCoursesResponse.data || [];
   //       const allCourses = rawCourses.map(row => ({
   //         id: row[0],
@@ -94,7 +94,7 @@ const Trending = () => {
   //         itotal: row[10],
   //         courseCategory: row[11],
   //       }));
-  //       const trainersResponse = await axios.get('https://api.test.hachion.co/trainers');
+  //       const trainersResponse = await axios.get('https://api.hachion.co/trainers');
   //       const allTrainers = trainersResponse.data || [];
 
 
@@ -135,7 +135,7 @@ useEffect(() => {
     setLoading(true);
     try {
       const trendingResponse = await axios.get(
-        "https://api.test.hachion.co/trendingcourse"
+        "https://api.hachion.co/trendingcourse"
       );
       const trendingData = trendingResponse.data || [];
 
@@ -146,7 +146,7 @@ useEffect(() => {
       console.log("✅ Active Trending Courses:", activeTrendingCourses);
 
       const allCoursesResponse = await axios.get(
-        "https://api.test.hachion.co/courses/summary"
+        "https://api.hachion.co/courses/summary"
       );
       const rawCourses = allCoursesResponse.data || [];
 
@@ -178,7 +178,7 @@ useEffect(() => {
       console.log("📚 All Courses (Mapped):", allCourses);
 
       const trainersResponse = await axios.get(
-        "https://api.test.hachion.co/trainers"
+        "https://api.hachion.co/trainers"
       );
       const allTrainers = trainersResponse.data || [];
 
@@ -316,7 +316,7 @@ useEffect(() => {
   useEffect(() => {
     (async () => {
       try {
-        const { data } = await axios.get("https://api.test.hachion.co/discounts-courses");
+        const { data } = await axios.get("https://api.hachion.co/discounts-courses");
         setDiscountRules(Array.isArray(data) ? data : []);
       } catch (e) {
         console.error("Failed to load discount rules", e);
@@ -556,7 +556,7 @@ useEffect(() => {
                     heading={course.courseName}
                     courseCategory={course.courseCategory}
                     month={course.numberOfClasses}
-                    image={`https://api.test.hachion.co/${course.courseImage}`}
+                    image={`https://api.hachion.co/${course.courseImage}`}
                     trainer_name={trainerName}
                     discountPercentage={discountPercentage}
                     amount={`${currency} ${fmt(finalPrice)}`}
@@ -615,7 +615,7 @@ useEffect(() => {
               course_id={course.id}
               heading={course.courseName}
               month={course.numberOfClasses}
-              image={`https://api.test.hachion.co/${course.courseImage}`}
+              image={`https://api.hachion.co/${course.courseImage}`}
               trainer_name={trainerName}
               discountPercentage={discountPercentage}
               amount={`${currency} ${fmt(finalPrice)}`}

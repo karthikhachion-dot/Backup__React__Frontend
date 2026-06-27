@@ -183,7 +183,7 @@ export default function Faq() {
   useEffect(() => {
     const fetchCategory = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/course-categories/all");
+        const response = await axios.get("https://api.hachion.co/course-categories/all");
         setCourse(response.data);
       } catch (error) {
         console.error("Error fetching categories:", error.message);
@@ -217,7 +217,7 @@ export default function Faq() {
   useEffect(() => {
     const fetchCourseCategory = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/courses/all");
+        const response = await axios.get("https://api.hachion.co/courses/all");
         setCourseCategory(response.data);
       } catch (error) {
         console.error("Error fetching categories:", error.message);
@@ -294,7 +294,7 @@ export default function Faq() {
       }
 
       const response = await axios.put(
-        `https://api.test.hachion.co/faq/update/${editedRow.faq_id}`,
+        `https://api.hachion.co/faq/update/${editedRow.faq_id}`,
         formData,
         {
           headers: {
@@ -351,7 +351,7 @@ export default function Faq() {
 
   const fetchData = async () => {
     try {
-      const response = await axios.get("https://api.test.hachion.co/faq");
+      const response = await axios.get("https://api.hachion.co/faq");
       setAllData(response.data);
       setFilteredCurriculum(response.data);
     } catch (error) {
@@ -452,7 +452,7 @@ export default function Faq() {
       }
 
       try {
-        const response = await axios.post("https://api.test.hachion.co/faq/add", formData, {
+        const response = await axios.post("https://api.hachion.co/faq/add", formData, {
           headers: {
             "Content-Type": "multipart/form-data",
           },
@@ -532,7 +532,7 @@ export default function Faq() {
     if (window.confirm(confirmMessage)) {
       try {
         // Delete all selected FAQs
-        await axios.post("https://api.test.hachion.co/faq/delete", selectedIds);
+        await axios.post("https://api.hachion.co/faq/delete", selectedIds);
 
         // Update state
         setAllData(prev => prev.filter(item => !selectedIds.includes(item.faq_id)));
@@ -568,7 +568,7 @@ export default function Faq() {
   const handleDelete = async (faq_id) => {
     try {
       const response = await axios.delete(
-        `https://api.test.hachion.co/faq/delete/${faq_id}`
+        `https://api.hachion.co/faq/delete/${faq_id}`
       );
 
       console.log("FAQ deleted successfully:", response.data);

@@ -14,7 +14,7 @@ export function useAssessmentAccess({
 
     queryFn: async () => {
       const res = await axios.get(
-        "https://api.test.hachion.co/enroll/course/check",
+        "https://api.hachion.co/enroll/course/check",
         {
           params: {
             studentId,

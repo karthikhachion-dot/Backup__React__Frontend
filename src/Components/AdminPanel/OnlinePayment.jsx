@@ -108,7 +108,7 @@ export default function OnlinePayment() {
   useEffect(() => {
     const fetchOnlinePayments = async () => {
       try {
-        const res = await axios.get("https://api.test.hachion.co/razorpay/payments");
+        const res = await axios.get("https://api.hachion.co/razorpay/payments");
         if (res.data) {
           // Map backend response to match your existing table field names
           const mappedData = res.data.map((item, index) => ({
@@ -193,7 +193,7 @@ export default function OnlinePayment() {
         // Delete all selected payments
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/razorpay/payments/${id}`)
+            axios.delete(`https://api.hachion.co/razorpay/payments/${id}`)
           )
         );
 
@@ -229,7 +229,7 @@ export default function OnlinePayment() {
 
     try {
       // Note: This assumes there's a delete endpoint. If not, you may need to adjust this.
-      await axios.delete(`https://api.test.hachion.co/razorpay/payments/${id}`);
+      await axios.delete(`https://api.hachion.co/razorpay/payments/${id}`);
       
       const updatedPayments = onlinePayment.filter(item => item.id !== id);
       setOnlinePayment(updatedPayments);

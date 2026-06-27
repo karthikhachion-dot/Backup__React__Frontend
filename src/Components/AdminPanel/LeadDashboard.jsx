@@ -198,7 +198,7 @@ useEffect(() => {
 
   const fetchStudent = async () => {
     try {
-      const response = await axios.get('https://api.test.hachion.co/lead-dashboard');
+      const response = await axios.get('https://api.hachion.co/lead-dashboard');
       setRegisterStudent(response.data);
     } catch (error) {
       console.error("Error fetching student list:", error.message);
@@ -208,8 +208,8 @@ useEffect(() => {
   const fetchDropdownData = async () => {
     try {
       const [tagRes, statusRes] = await Promise.all([
-        axios.get('https://api.test.hachion.co/register-leadtag'),
-        axios.get('https://api.test.hachion.co/register-leadstatus')
+        axios.get('https://api.hachion.co/register-leadtag'),
+        axios.get('https://api.hachion.co/register-leadstatus')
       ]);
 
       setLeadTags(tagRes.data || []);
@@ -328,7 +328,7 @@ const sortByFollowUp = (order) => {
         // Delete all selected students
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/registerstudent/delete/${id}`)
+            axios.delete(`https://api.hachion.co/registerstudent/delete/${id}`)
           )
         );
 

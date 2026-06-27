@@ -96,7 +96,7 @@ export default function AdminSummerEvents() {
 
   const fetchCourseNamesByCategory = async (categoryName) => {
     if (!categoryName) return [];
-    const url = `https://api.test.hachion.co/courses/coursenames-by-category?categoryName=${encodeURIComponent(categoryName)}`;
+    const url = `https://api.hachion.co/courses/coursenames-by-category?categoryName=${encodeURIComponent(categoryName)}`;
     try {
       const { data } = await axios.get(url);
 
@@ -184,7 +184,7 @@ export default function AdminSummerEvents() {
   useEffect(() => {
     const fetchCourse = async () => {
       try {
-        const response = await axios.get('https://api.test.hachion.co/summerevents');
+        const response = await axios.get('https://api.hachion.co/summerevents');
         setSummerCourse(response.data);
         setFilteredCourse(response.data || []);
       } catch (error) {
@@ -219,7 +219,7 @@ export default function AdminSummerEvents() {
   const handleSave = async () => {
     try {
       const response = await axios.put(
-        `https://api.test.hachion.co/summerevents/update/${editedData.summerevents_id}`, editedData
+        `https://api.hachion.co/summerevents/update/${editedData.summerevents_id}`, editedData
       );
       setSummerCourse((prev) =>
         prev.map(curr =>
@@ -237,10 +237,10 @@ export default function AdminSummerEvents() {
 
   const handleDelete = async (summerevents_id) => {
     try {
-      const response = await axios.delete(`https://api.test.hachion.co/summerevents/delete/${summerevents_id}`);
+      const response = await axios.delete(`https://api.hachion.co/summerevents/delete/${summerevents_id}`);
       console.log("Summer Courses deleted successfully:", response.data);
       // Refresh the course list
-      const updatedResponse = await axios.get('https://api.test.hachion.co/summerevents');
+      const updatedResponse = await axios.get('https://api.hachion.co/summerevents');
       setSummerCourse(updatedResponse.data);
       setFilteredCourse(updatedResponse.data || []);
       
@@ -310,7 +310,7 @@ export default function AdminSummerEvents() {
     };
 
     try {
-      const response = await axios.post("https://api.test.hachion.co/summerevents/add", dataToSubmit);
+      const response = await axios.post("https://api.hachion.co/summerevents/add", dataToSubmit);
       if (response.status === 201) {
         alert(response.data);
         setCourseData([...courseData, dataToSubmit]);
@@ -326,7 +326,7 @@ export default function AdminSummerEvents() {
   useEffect(() => {
     const fetchCategory = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/course-categories/all");
+        const response = await axios.get("https://api.hachion.co/course-categories/all");
         setCategory(response.data);
       } catch (error) {
         console.error("Error fetching categories:", error.message);
@@ -401,12 +401,12 @@ export default function AdminSummerEvents() {
         // Delete all selected courses
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/summerevents/delete/${id}`)
+            axios.delete(`https://api.hachion.co/summerevents/delete/${id}`)
           )
         );
 
         // Update state
-        const updatedResponse = await axios.get('https://api.test.hachion.co/summerevents');
+        const updatedResponse = await axios.get('https://api.hachion.co/summerevents');
         setSummerCourse(updatedResponse.data);
         setFilteredCourse(updatedResponse.data || []);
         

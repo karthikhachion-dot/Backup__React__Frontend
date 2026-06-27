@@ -78,7 +78,7 @@ export default function BatchTracking() {
   const [selectAll, setSelectAll] = useState(false);
 
   useEffect(() => {
-    axios.get('https://api.test.hachion.co/course-categories/all')
+    axios.get('https://api.hachion.co/course-categories/all')
       .then((response) => {
         setFilterCategory(response.data);
       })
@@ -91,7 +91,7 @@ export default function BatchTracking() {
     if (studentData.category_name) {
       axios
         .get(
-          `https://api.test.hachion.co/courses/coursenames-by-category?categoryName=${encodeURIComponent(
+          `https://api.hachion.co/courses/coursenames-by-category?categoryName=${encodeURIComponent(
             studentData.category_name
           )}`
         )
@@ -168,7 +168,7 @@ export default function BatchTracking() {
         // Extract studentId and batchId from selected keys
         const deletePromises = selectedItems.map(key => {
           const [studentId, batchId] = key.split('-');
-          return axios.delete(`https://api.test.hachion.co/studentsTracking/delete`, {
+          return axios.delete(`https://api.hachion.co/studentsTracking/delete`, {
             params: {
               studentId: studentId,
               batchId: batchId
@@ -227,7 +227,7 @@ export default function BatchTracking() {
     ) {
       const fetchBatchIds = async () => {
         try {
-          const response = await axios.get('https://api.test.hachion.co/studentsTracking/batch-ids', {
+          const response = await axios.get('https://api.hachion.co/studentsTracking/batch-ids', {
             params: {
               categoryName: studentData.category_name,
               courseName: studentData.course_name,
@@ -256,7 +256,7 @@ export default function BatchTracking() {
         ...(data.batchId ? { batchId: data.batchId } : {}),
         ...(data.batchType ? { batchType: data.batchType } : {})
       };
-      const response = await axios.post('https://api.test.hachion.co/studentsTracking/filter', payload);
+      const response = await axios.post('https://api.hachion.co/studentsTracking/filter', payload);
 
       const mappedData = response.data.map(item => ({
         student_id: item.studentId,
@@ -294,7 +294,7 @@ export default function BatchTracking() {
         remark
       } = editableRow;
 
-      await axios.put(`https://api.test.hachion.co/studentsTracking/update-fields`, null, {
+      await axios.put(`https://api.hachion.co/studentsTracking/update-fields`, null, {
         params: {
           studentId: studentId,
           batchId: batch_id,

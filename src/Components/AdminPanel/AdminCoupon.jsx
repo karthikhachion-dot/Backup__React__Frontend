@@ -126,7 +126,7 @@ const AdminCoupon = ({ onChange }) => {
 
   useEffect(() => {
     axios
-      .get("https://api.test.hachion.co/courses/all")
+      .get("https://api.hachion.co/courses/all")
       .then((res) => {
         setCourses(res.data);
       })
@@ -173,7 +173,7 @@ const AdminCoupon = ({ onChange }) => {
   };
 
   useEffect(() => {
-    axios.get("https://api.test.hachion.co/coupon-code/all")
+    axios.get("https://api.hachion.co/coupon-code/all")
       .then(res => {
         setCoupon(res.data);
         setAllCoupon(res.data);
@@ -278,7 +278,7 @@ useEffect(() => {
       };
 
     if (formMode === "Add") {
-  await axios.post("https://api.test.hachion.co/coupon-code/create", payload);
+  await axios.post("https://api.hachion.co/coupon-code/create", payload);
   setSuccessMessage("✅ Coupon created successfully.");
   setErrorMessage("");
 
@@ -287,7 +287,7 @@ useEffect(() => {
   setEndDate(null);
 
 } else if (formMode === "Edit") {
-  await axios.put("https://api.test.hachion.co/coupon-code/update", payload);
+  await axios.put("https://api.hachion.co/coupon-code/update", payload);
   setSuccessMessage("✅ Coupon updated successfully.");
   setErrorMessage("");
 
@@ -338,7 +338,7 @@ useEffect(() => {
   const handleDelete = async (couponId) => {
     if (window.confirm("Are you sure you want to delete this coupon?")) {
       try {
-        await axios.delete(`https://api.test.hachion.co/coupon-code/delete/${couponId}`);
+        await axios.delete(`https://api.hachion.co/coupon-code/delete/${couponId}`);
 
         setCoupon((prev) => prev.filter((c) => c.couponId !== couponId));
         setAllCoupon((prev) => prev.filter((c) => c.couponId !== couponId));
@@ -505,7 +505,7 @@ useEffect(() => {
         
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/coupon-code/delete/${id}`)
+            axios.delete(`https://api.hachion.co/coupon-code/delete/${id}`)
           )
         );
         setCoupon(prev => prev.filter(item => !selectedIds.includes(item.couponId)));

@@ -5,7 +5,7 @@ export function useCouponDiscount({ couponCode, enabled }) {
     queryKey: ["couponDiscount", couponCode],
     queryFn: async () => {
       const res = await fetch(
-        `https://api.test.hachion.co/coupon-code/discount/${couponCode}`
+        `https://api.hachion.co/coupon-code/discount/${couponCode}`
       );
       const data = await res.json();
       return data;

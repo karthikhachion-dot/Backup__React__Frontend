@@ -7,7 +7,7 @@ export function useAddProjects() {
   return useMutation({
     mutationFn: async (payload) => {
       const res = await axios.post(
-        "https://api.test.hachion.co/projects/bulk",
+        "https://api.hachion.co/projects/bulk",
         payload,
         {
           headers: { "Content-Type": "application/json" },

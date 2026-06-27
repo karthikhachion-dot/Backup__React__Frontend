@@ -69,7 +69,7 @@ const OnlineInstallments = () => {
     const fetchCoursePricing = async () => {
       try {
         if (!selectedBatchData?.schedule_course_name) return;
-        const response = await axios.get("https://api.test.hachion.co/courses/all");
+        const response = await axios.get("https://api.hachion.co/courses/all");
         const matchedCourse = response.data.find(
           (c) =>
             c.courseName.toLowerCase().replace(/\s+/g, '-') ===
@@ -109,7 +109,7 @@ const handlePayNowWithoutInstallment = async () => {
     }
 
     const profileResponse = await axios.get(
-      "https://api.test.hachion.co/api/v1/user/myprofile",
+      "https://api.hachion.co/api/v1/user/myprofile",
       { params: { email: user.email } }
     );
 
@@ -162,7 +162,7 @@ amount = Math.round(amount);
       =============================== */
 
       const orderRes = await axios.post(
-        "https://api.test.hachion.co/razorpay/create-razorpay-order",
+        "https://api.hachion.co/razorpay/create-razorpay-order",
         null,
         {
           params: {
@@ -190,7 +190,7 @@ amount = Math.round(amount);
             /* VERIFY PAYMENT */
 
             await axios.post(
-              "https://api.test.hachion.co/razorpay/capture-razorpay",
+              "https://api.hachion.co/razorpay/capture-razorpay",
               null,
               {
                 params: {
@@ -207,7 +207,7 @@ amount = Math.round(amount);
             /* 🔵 UPDATE PAYMENT */
 
             await axios.put(
-              "https://api.test.hachion.co/enroll/update-payment",
+              "https://api.hachion.co/enroll/update-payment",
               {
                 studentId,
                 courseName,
@@ -260,7 +260,7 @@ amount = Math.round(amount);
       const returnUrl = `https://hachion.co/enroll/${slug}`;
 
       const paypalRes = await axios.post(
-        "https://api.test.hachion.co/create-order",
+        "https://api.hachion.co/create-order",
         null,
         {
           params: {
@@ -307,7 +307,7 @@ amount = Math.round(amount);
       if (!email) return;
 
       try {
-        const response = await axios.get('https://api.test.hachion.co/api/v1/user/students');
+        const response = await axios.get('https://api.hachion.co/api/v1/user/students');
         const allStudents = response.data;
 
         const matchedStudent = allStudents.find((student) => student.email === email);
@@ -402,7 +402,7 @@ amount = Math.round(amount);
     if (!studentId || !courseName || !batchId) return;
 
     axios
-      .get("https://api.test.hachion.co/razorpay/checkbox-status", {
+      .get("https://api.hachion.co/razorpay/checkbox-status", {
         params: { studentId, courseName, batchId },
       })
       .then((res) => {
@@ -496,7 +496,7 @@ amount = Math.round(amount);
         return;
       }
       const userEmail = user.email;
-      const profileResponse = await axios.get("https://api.test.hachion.co/api/v1/user/myprofile", {
+      const profileResponse = await axios.get("https://api.hachion.co/api/v1/user/myprofile", {
         params: { email: userEmail }
       });
 
@@ -524,7 +524,7 @@ amount = Math.round(amount);
       if (mobile.startsWith('+91')) {
 
         const orderRes = await axios.post(
-          "https://api.test.hachion.co/razorpay/create-razorpay-order",
+          "https://api.hachion.co/razorpay/create-razorpay-order",
           null,
           {
             params: {
@@ -548,7 +548,7 @@ amount = Math.round(amount);
           handler: async function (response) {
             const { razorpay_payment_id, razorpay_order_id, razorpay_signature } = response;
             try {
-              const captureRes = await axios.post("https://api.test.hachion.co/razorpay/capture-razorpay-installments", null, {
+              const captureRes = await axios.post("https://api.hachion.co/razorpay/capture-razorpay-installments", null, {
                 params: {
                   paymentId: razorpay_payment_id,
                   orderId: razorpay_order_id,
@@ -605,7 +605,7 @@ amount = Math.round(amount);
           setSuccessMessage("");
         }
       } else {
-        const paypalRes = await axios.post("https://api.test.hachion.co/create-order", null, {
+        const paypalRes = await axios.post("https://api.hachion.co/create-order", null, {
           params: {
             amount,
             returnUrl
@@ -634,7 +634,7 @@ amount = Math.round(amount);
 
     try {
       const res = await axios.get(
-        `https://api.test.hachion.co/coupon-code/discount/${couponCode}`
+        `https://api.hachion.co/coupon-code/discount/${couponCode}`
       );
 
 

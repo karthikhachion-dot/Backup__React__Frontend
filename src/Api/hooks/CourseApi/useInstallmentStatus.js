@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 const checkInstallmentStatus = async (studentId, courseName, batchId) => {
   const response = await axios.get(
-    "https://api.test.hachion.co/razorpay/checkInstallment",
+    "https://api.hachion.co/razorpay/checkInstallment",
     {
       params: { studentId, courseName, batchId },
     }

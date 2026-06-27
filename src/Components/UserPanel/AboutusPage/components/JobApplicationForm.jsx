@@ -179,7 +179,7 @@ const JobApplicationForm = () => {
       form.append("resume", formData.resume);
 
       const res = await fetch(
-        "https://api.test.hachion.co/job-application-aboutus",
+        "https://api.hachion.co/job-application-aboutus",
         {
           method: "POST",
           body: form

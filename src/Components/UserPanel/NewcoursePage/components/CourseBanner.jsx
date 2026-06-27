@@ -129,7 +129,17 @@ const [showFullDescription, setShowFullDescription] = useState(false);
   const [showRegisterPrompt, setShowRegisterPrompt] = useState(false);
 
   const { data: course, isLoading, isError } = useCourseByName(courseNameForApi);
+  console.log("Course Data:", course);
+
+if (course) {
+  Object.entries(course).forEach(([key, value]) => {
+    console.log(key, value);
+  });
+}
+
   const { data: faqs = [] } = useFaqsByCourse(courseNameForApi);
+  console.log("Course Image:", course?.courseImage);
+console.log("Complete Course:", course);
 
   const youtubeInfo = extractYoutubeInfo(course?.youtubeLink);
   const hasYoutubeDemo = youtubeInfo.type !== null;
@@ -262,7 +272,7 @@ const breadcrumbSchema = {
   ]
 };
   const ogImage = course.courseImage
-    ? `https://api.test.hachion.co/${course.courseImage}`
+    ? `https://api.hachion.co/${course.courseImage}`
     : heroImage;
 
   const author =
@@ -447,6 +457,33 @@ const breadcrumbSchema = {
     convertedTotalFee && convertedTotalFee > 0
       ? `${currency} ${Math.round(convertedTotalFee)}`
       : "Price on request";
+// Schema Price Calculation
+const inrPrices = [
+  course.itotal,
+  course.ictotal,
+  course.imtotal,
+  course.isqtotal,
+  course.istotal,
+].filter(price => Number(price) > 0);
+
+const usdPrices = [
+  course.total,
+  course.ctotal,
+  course.mtotal,
+  course.sqtotal,
+  course.stotal,
+].filter(price => Number(price) > 0);
+
+const schemaLowPrice =
+  currency === "INR"
+    ? (inrPrices.length ? Math.min(...inrPrices) : 0)
+    : (usdPrices.length ? Math.min(...usdPrices) : 0);
+
+const schemaHighPrice =
+  currency === "INR"
+    ? (inrPrices.length ? Math.max(...inrPrices) : 0)
+    : (usdPrices.length ? Math.max(...usdPrices) : 0);
+
 
   // 🔥 UPDATED: Added saveRedirectUrl
   const downloadPdf = () => {
@@ -468,7 +505,7 @@ const breadcrumbSchema = {
 
     if (brochureItem) {
       const filename = brochureItem.brochure_pdf.split("/").pop();
-      const url = `https://api.test.hachion.co/uploads/test/curriculum/pdfs/brochurepdf/${filename}`;
+      const url = `https://api.hachion.co/uploads/test/curriculum/pdfs/brochurepdf/${filename}`;
       window.open(url, "_blank");
       return;
     }
@@ -480,7 +517,7 @@ const breadcrumbSchema = {
 
     if (curriculumItem) {
       const filename = curriculumItem.curriculum_pdf.split("/").pop();
-      const url = `https://api.test.hachion.co/uploads/test/curriculum/pdfs/${filename}`;
+      const url = `https://api.hachion.co/uploads/test/curriculum/pdfs/${filename}`;
       window.open(url, "_blank");
       return;
     }
@@ -491,10 +528,10 @@ const breadcrumbSchema = {
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": `${canonicalUrl}`,
+  "@id": `${canonicalUrl}#faq`,
   "mainEntity": faqs.map((faq) => ({
     "@type": "Question",
-    "name": faq.faqTitle || "",
+    "name": (faq.faq_title || "").trim(),
     "acceptedAnswer": {
       "@type": "Answer",
       "text": stripHtml(faq.description || "")
@@ -539,7 +576,7 @@ const faqSchema = {
   "image": "https://www.hachion.co/industry-recognized-it-certifications.webp",
   "description": "Hachion offers professional certification online training courses authored by industry experts. Learn the high in-demand skills from our experts.",
   "telephone": "+1 732-485-2499",
-  "email": "info@hachion.co",
+  "email": "trainings@hachion.co",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "601 Voyage Trace",
@@ -563,14 +600,14 @@ const faqSchema = {
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "${canonicalUrl}",
+  "@id": "${canonicalUrl}#webpage",
   "url": "${canonicalUrl}",
   "name": "${stripHtml(course.metaTitle) || stripHtml(course.courseName)}",
   "description": "${course.metaDescription}",
   "inLanguage": "en",
-  "primaryImageOfPage": "https://api.test.hachion.co/${course.courseImage}",
+  "primaryImageOfPage": "https://api.hachion.co/${course.courseImage}",
   "breadcrumb": {
-    "@id": "${canonicalUrl}"
+    "@id": "${canonicalUrl}#breadcrumb"
   },
   "publisher": {
     "@type": "EducationalOrganization",
@@ -586,60 +623,40 @@ ${JSON.stringify(breadcrumbSchema)}
 `}
 </script>
 <script type="application/ld+json">
-{`
-{
+{JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Course",
-  "@id": "${canonicalUrl}/#course",
-  "name": "${stripHtml(course.metaTitle) || stripHtml(course.courseName)}",
-  "description": "${course.metaDescription}",
-  "url": "${canonicalUrl}",
-  "image": "https://api.test.hachion.co/${course.courseImage}",
+  "@id": `${canonicalUrl}#course`,
+  "name": stripHtml(course.metaTitle) || stripHtml(course.courseName),
+  "description": course.metaDescription,
+  "url": canonicalUrl,
+  "image": `https://api.hachion.co/${course.courseImage}`,
   "courseMode": "Online",
   "inLanguage": "en",
 
-  "educationalCredentialAwarded": "${course.courseName} Completion Certification",
+  "educationalCredentialAwarded":
+    `${course.courseName} Completion Certification`,
 
   "provider": {
     "@type": "EducationalOrganization",
-    "@id": "https://www.hachion.co",
+    "@id": "https://www.hachion.co/#organization",
     "name": "Hachion",
     "url": "https://www.hachion.co"
   },
 
   "hasCourseInstance": {
-  "@type": "CourseInstance",
-  "courseMode": "Online"
-},
+    "@type": "CourseInstance",
+    "courseMode": "Online"
+  },
 
-"offers": {
-  "@type": "AggregateOffer",
-  "lowPrice": "${Math.min(
-    ...[
-      course.amount,
-      course.samount,
-      course.sqamount,
-      course.camount,
-      course.mamount
-    ]
-      .filter((price) => price != null && price > 0)
-      .map(Number)
-  )}",
-  "highPrice": "${Math.max(
-    ...[
-      course.amount,
-      course.samount,
-      course.sqamount,
-      course.camount,
-      course.mamount
-    ]
-      .filter((price) => price != null && price > 0)
-      .map(Number)
-  )}",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/InStock"
-}
-`}
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": schemaLowPrice,
+    "highPrice": schemaHighPrice,
+    "priceCurrency": currency,
+    "availability": "https://schema.org/InStock"
+  }
+})}
 </script>
 
 

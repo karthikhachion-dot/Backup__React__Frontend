@@ -33,7 +33,7 @@ import dayjs from 'dayjs';
 
 const fetchGeoKeywordsByCategoryCourse = async (categoryName, courseName) => {
   const res = await axios.get(
-    "https://api.test.hachion.co/api/admin/geo-keywords/by-category-course",
+    "https://api.hachion.co/api/admin/geo-keywords/by-category-course",
     {
       params: { categoryName, courseName },
     }
@@ -184,7 +184,7 @@ const GeoKeyword = ({
       try {
         setProjectsLoading(true);
         const res = await axios.get(
-          "https://api.test.hachion.co/api/admin/geo-keywords"
+          "https://api.hachion.co/api/admin/geo-keywords"
         );
         setProjects(res.data);
       } catch (error) {
@@ -248,7 +248,7 @@ const GeoKeyword = ({
         setIsSavingProjects(true);
 
         await axios.put(
-          "https://api.test.hachion.co/api/admin/geo-keywords/update",
+          "https://api.hachion.co/api/admin/geo-keywords/update",
           {
             geoKeywordId: editingGeoKeywordId,
             geoKeywordName: rows[0].title,
@@ -293,7 +293,7 @@ const GeoKeyword = ({
         };
 
         const response = await axios.post(
-          "https://api.test.hachion.co/api/admin/geo-keywords",
+          "https://api.hachion.co/api/admin/geo-keywords",
           geoKeywordPayload
         );
 
@@ -302,7 +302,7 @@ const GeoKeyword = ({
 
         // Refresh the list after successful addition
         const refreshRes = await axios.get(
-          "https://api.test.hachion.co/api/admin/geo-keywords"
+          "https://api.hachion.co/api/admin/geo-keywords"
         );
         setProjects(refreshRes.data);
 
@@ -444,7 +444,7 @@ const GeoKeyword = ({
     if (window.confirm("Are you sure you want to delete this GeoKeyword?")) {
       try {
         await axios.delete(
-          `https://api.test.hachion.co/api/admin/geo-keywords/${geoKeywordId}`
+          `https://api.hachion.co/api/admin/geo-keywords/${geoKeywordId}`
         );
 
         setProjects((prev) =>
@@ -480,7 +480,7 @@ const GeoKeyword = ({
         // Delete all selected GeoKeywords
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/api/admin/geo-keywords/${id}`)
+            axios.delete(`https://api.hachion.co/api/admin/geo-keywords/${id}`)
           )
         );
 

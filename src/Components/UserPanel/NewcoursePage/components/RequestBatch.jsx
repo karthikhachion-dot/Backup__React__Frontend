@@ -50,7 +50,7 @@ const RequestBatch = ({ closeModal }) => {
     if (!userEmail) return;
 
     fetch(
-      `https://api.test.hachion.co/api/v1/user/myprofile?email=${userEmail}`
+      `https://api.hachion.co/api/v1/user/myprofile?email=${userEmail}`
     )
       .then((res) => res.json())
       .then((data) => {
@@ -70,7 +70,7 @@ const RequestBatch = ({ closeModal }) => {
       try {
         // You'll need to adjust this API endpoint based on your backend
         const response = await fetch(
-          `https://api.test.hachion.co/trainernames/by-course?courseName=${encodeURIComponent(formattedCourseName)}`
+          `https://api.hachion.co/trainernames/by-course?courseName=${encodeURIComponent(formattedCourseName)}`
         );
 
         if (!response.ok) {
@@ -124,7 +124,7 @@ const RequestBatch = ({ closeModal }) => {
 
     try {
       const res = await fetch(
-        "https://api.test.hachion.co/requestbatch/add",
+        "https://api.hachion.co/requestbatch/add",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

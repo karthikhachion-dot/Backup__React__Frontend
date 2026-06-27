@@ -170,7 +170,7 @@ export default function OfflineEnroll() {
   useEffect(() => {
     const fetchEnrollments = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/offline-enrollments");
+        const response = await axios.get("https://api.hachion.co/offline-enrollments");
        console.log("Offline Enrollment API Response:", response.data);
 
 setEnroll(response.data);
@@ -186,7 +186,7 @@ setFilteredEnroll(response.data);
     // Fetch course categories
     const fetchCourseCategories = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/course-categories/all");
+        const response = await axios.get("https://api.hachion.co/course-categories/all");
         setCourse(response.data);
       } catch (error) {
         console.error("Error fetching categories:", error.message);
@@ -205,7 +205,7 @@ setFilteredEnroll(response.data);
       }
 
       try {
-        const response = await axios.get("https://api.test.hachion.co/courses/category", {
+        const response = await axios.get("https://api.hachion.co/courses/category", {
           params: {
             courseCategory: enrollData.category_name,
           },
@@ -243,7 +243,7 @@ setFilteredEnroll(response.data);
       try {
 
         const response = await axios.get(
-          "https://api.test.hachion.co/batch-ids",
+          "https://api.hachion.co/batch-ids",
           {
             params: {
               categoryName: enrollData.category_name,
@@ -287,7 +287,7 @@ const handleDelete = async (id) => {
   try {
 
     await axios.delete(
-      `https://api.test.hachion.co/offline-enroll/delete/${id}`
+      `https://api.hachion.co/offline-enroll/delete/${id}`
     );
 
     const updatedEnrollments = enroll.filter(
@@ -583,7 +583,7 @@ if (searchTerm) {
       console.log("Payload:", payload);
 
       const response = await axios.post(
-        "https://api.test.hachion.co/offline-enroll/add",
+        "https://api.hachion.co/offline-enroll/add",
         payload
       );
 
@@ -593,7 +593,7 @@ if (searchTerm) {
         handleReset();
 
         const enrollResponse = await axios.get(
-          "https://api.test.hachion.co/offline-enrollments"
+          "https://api.hachion.co/offline-enrollments"
         );
 
         setEnroll(enrollResponse.data);
@@ -666,7 +666,7 @@ if (searchTerm) {
         // Delete all selected enrollments
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/enroll/delete/${id}`)
+            axios.delete(`https://api.hachion.co/enroll/delete/${id}`)
           )
         );
 

@@ -226,7 +226,7 @@ export default function AdminUploadImage() {
       try {
         // Delete all selected images
         const deletePromises = selectedIds.map(fileName =>
-          axios.delete(`https://api.test.hachion.co/upload_images/delete/${fileName}`)
+          axios.delete(`https://api.hachion.co/upload_images/delete/${fileName}`)
         );
 
         await Promise.all(deletePromises);
@@ -261,7 +261,7 @@ export default function AdminUploadImage() {
     if (!window.confirm("Are you sure you want to delete this image?")) return;
 
     try {
-      await axios.delete(`https://api.test.hachion.co/upload_images/delete/${fileName}`);
+      await axios.delete(`https://api.hachion.co/upload_images/delete/${fileName}`);
 
       // Update both images and filteredImages
       const updatedImages = images.filter(item => item.fileName !== fileName);
@@ -285,7 +285,7 @@ export default function AdminUploadImage() {
   useEffect(() => {
     const fetchCategory = async () => {
       try {
-        const response = await axios.get("https://api.test.hachion.co/course-categories/all");
+        const response = await axios.get("https://api.hachion.co/course-categories/all");
         setCourse(response.data || []);
       } catch (error) {
         console.error("Error fetching categories:", error.message);
@@ -299,7 +299,7 @@ export default function AdminUploadImage() {
       const fetchCourses = async () => {
         try {
           const response = await axios.get(
-            `https://api.test.hachion.co/courses/coursenames-by-category?categoryName=${encodeURIComponent(imageData.category_name)}`
+            `https://api.hachion.co/courses/coursenames-by-category?categoryName=${encodeURIComponent(imageData.category_name)}`
           );
           setCourseNames(response.data || []);
         } catch (error) {
@@ -313,7 +313,7 @@ export default function AdminUploadImage() {
   useEffect(() => {
     const fetchImages = async () => {
       try {
-        const resp = await axios.get("https://api.test.hachion.co/upload_images/all");
+        const resp = await axios.get("https://api.hachion.co/upload_images/all");
         if (resp && resp.data) setImages(resp.data);
       } catch (err) {
         console.error("Error fetching images:", err);
@@ -486,7 +486,7 @@ export default function AdminUploadImage() {
                         });
 
                         const response = await axios.post(
-                          'https://api.test.hachion.co/upload_images/upload',
+                          'https://api.hachion.co/upload_images/upload',
                           fd,
                           { headers: { 'Content-Type': 'multipart/form-data' } }
                         );
@@ -494,7 +494,7 @@ export default function AdminUploadImage() {
                         setSuccessMessage(response.data || "Images uploaded successfully");
 
                         // Refresh images list
-                        const resp = await axios.get("https://api.test.hachion.co/upload_images/all");
+                        const resp = await axios.get("https://api.hachion.co/upload_images/all");
                         setImages(resp.data || []);
 
                       } catch (err) {

@@ -3,7 +3,7 @@ import axios from "axios";
 
 const fetchTrainerOptions = async () => {
   const res = await axios.get(
-    "https://api.test.hachion.co/trainersnames-unique"
+    "https://api.hachion.co/trainersnames-unique"
   );
   return Array.isArray(res.data) ? res.data : [];
 };

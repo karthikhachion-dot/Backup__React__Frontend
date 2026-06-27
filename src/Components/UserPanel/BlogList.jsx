@@ -28,7 +28,7 @@ const BlogList = ({
 
       setLoading(true);
       try {
-        const res = await axios.get("https://api.test.hachion.co/blog/filter", {
+        const res = await axios.get("https://api.hachion.co/blog/filter", {
           
           params: { category: selectedCategories },
         });
@@ -57,10 +57,10 @@ const BlogList = ({
             author,
             date,
             avatar: avatarPath
-              ? `https://api.test.hachion.co/uploads/test/blogs/${avatarPath}`
+              ? `https://api.hachion.co/uploads/test/blogs/${avatarPath}`
               : "",
             blog_image: blogImagePath
-              ? `https://api.test.hachion.co/uploads/test/blogs/${blogImagePath}`
+              ? `https://api.hachion.co/uploads/test/blogs/${blogImagePath}`
               : "",
           };
         });        

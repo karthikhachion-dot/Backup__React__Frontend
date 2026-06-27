@@ -45,6 +45,10 @@ const NewCourseDetails = () => {
 
 const categorySlug = slugify(courseData?.courseCategory);
 
+const ogImage = courseData?.courseImage
+  ? `https://api.hachion.co/${courseData.courseImage}`
+  : "https://www.hachion.co/industry-recognized-it-certifications.webp";
+
   /* ---------------- HELMET FORCE UPDATE ---------------- */
   useEffect(() => {
     if (courseData) {
@@ -157,11 +161,11 @@ useEffect(() => {
           />
           <meta
             property="og:image"
-            content={courseData.metaImage}
+            content={ogImage}
           />
           <meta
             property="og:url"
-            content={`https://hachion.co/courses/${categoryName}/${courseName}`}
+            content={`https://www.hachion.co/courses/${categoryName}/${courseName}`}
           />
 
           <meta name="robots" content="index, follow" />

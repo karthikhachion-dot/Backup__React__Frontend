@@ -65,7 +65,7 @@ const CorporateTrainingForm = ({ onClose }) => {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const res = await axios.get("https://api.test.hachion.co/courses/all");
+        const res = await axios.get("https://api.hachion.co/courses/all");
         if (Array.isArray(res.data)) setCourses(res.data.map((c) => c.courseName));
       } catch (err) {
         console.error("Error fetching courses:", err);
@@ -200,7 +200,7 @@ const CorporateTrainingForm = ({ onClose }) => {
     };
 
     try {
-      const response = await axios.post("https://api.test.hachion.co/advisors", requestData, {
+      const response = await axios.post("https://api.hachion.co/advisors", requestData, {
         headers: { "Content-Type": "application/json" },
       });
 
@@ -260,7 +260,7 @@ const CorporateTrainingForm = ({ onClose }) => {
     (async () => {
       try {
         const res = await fetch(
-          `https://api.test.hachion.co/api/v1/user/myprofile?email=${encodeURIComponent(userEmail)}`,
+          `https://api.hachion.co/api/v1/user/myprofile?email=${encodeURIComponent(userEmail)}`,
           { signal: ctrl.signal }
         );
         if (!res.ok) throw new Error("Failed to fetch profile data");

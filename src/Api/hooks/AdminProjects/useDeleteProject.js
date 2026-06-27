@@ -7,7 +7,7 @@ export function useDeleteProject() {
   return useMutation({
     mutationFn: async (id) => {
       const res = await axios.delete(
-        `https://api.test.hachion.co/projects/${id}`
+        `https://api.hachion.co/projects/${id}`
       );
       return { id, message: res.data };
     },

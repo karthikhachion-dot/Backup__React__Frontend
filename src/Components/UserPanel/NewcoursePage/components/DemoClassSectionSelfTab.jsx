@@ -5,7 +5,7 @@ import { cn } from "../../../../utils";
 import { useCheckEnrollmentForSessions } from "../../../../Api/hooks/CourseApi/useCheckEnrollmentForSessions";
 import { useResendEnrollEmail } from "../../../../Api/hooks/CourseApi/useResendEnrollEmail";
 import axios from "axios";
-const API_BASE = "https://api.test.hachion.co";
+const API_BASE = "https://api.hachion.co";
 
 
 const Chevron = () => (

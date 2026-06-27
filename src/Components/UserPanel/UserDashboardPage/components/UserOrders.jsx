@@ -23,7 +23,7 @@ export default function UserOrders() {
     const email = user?.email;
     if (!email) return;
 
-    axios.get(`https://api.test.hachion.co/razorpay/orders?email=${email}`)
+    axios.get(`https://api.hachion.co/razorpay/orders?email=${email}`)
       .then((res) => {
         const data = res.data.map((item, index) => {
           let formattedDate = '-';
@@ -54,7 +54,7 @@ export default function UserOrders() {
     }
 
     axios
-      .get("https://api.test.hachion.co/api/v1/user/myprofile", { params: { email } })
+      .get("https://api.hachion.co/api/v1/user/myprofile", { params: { email } })
       .then((res) => {
         
         setStudentName(res.data?.studentName || res.data?.name || null);
@@ -77,7 +77,7 @@ export default function UserOrders() {
     const fileName = `${safeStudent}_${safeCourse}.pdf`;
     const encodedFileName = encodeURIComponent(fileName);
 
-    return `https://api.test.hachion.co/uploads/test/payments/invoices/${encodedFileName}`;
+    return `https://api.hachion.co/uploads/test/payments/invoices/${encodedFileName}`;
   };
 
   const handleDownloadInvoice = (courseName) => {

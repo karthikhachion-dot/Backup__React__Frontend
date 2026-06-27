@@ -12,7 +12,7 @@ const LatestArticles = () => {
     const fetchBlogs = async () => {
       try {
         
-        const response = await axios.get("https://api.test.hachion.co/blog/recent");
+        const response = await axios.get("https://api.hachion.co/blog/recent");
         const mappedBlogs = response.data.map((row) => {
           const [
             id,
@@ -38,10 +38,10 @@ const LatestArticles = () => {
             
             description: "",
             avatar: avatarPath
-              ? `https://api.test.hachion.co/uploads/test/blogs/${avatarPath}`
+              ? `https://api.hachion.co/uploads/test/blogs/${avatarPath}`
               : "",
             blog_image: blogImagePath
-              ? `https://api.test.hachion.co/uploads/test/blogs/${blogImagePath}`
+              ? `https://api.hachion.co/uploads/test/blogs/${blogImagePath}`
               : "",
           };
         });

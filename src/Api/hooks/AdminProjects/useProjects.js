@@ -6,7 +6,7 @@ export function useProjects() {
     queryKey: ["projects"],
     queryFn: async () => {
       const res = await axios.get(
-        "https://api.test.hachion.co/projects"
+        "https://api.hachion.co/projects"
       );
       return res.data;
     },

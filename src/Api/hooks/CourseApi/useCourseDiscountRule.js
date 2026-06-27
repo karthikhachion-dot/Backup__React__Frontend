@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 
-const API_BASE = "https://api.test.hachion.co";
+const API_BASE = "https://api.hachion.co";
 const GEO_URL = "https://ipinfo.io?token=9da91c409ab4b2";
 
 export function useCourseDiscountRule(courseName) {

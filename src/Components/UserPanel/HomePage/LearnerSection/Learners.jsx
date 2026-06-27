@@ -117,7 +117,7 @@ if (reviews.length <= cardsPerRow) {
                     rating={review.rating}
                     profileImage={
                       review.user_image
-                        ? `https://api.test.hachion.co/userreview/${review.user_image}`
+                        ? `https://api.hachion.co/userreview/${review.user_image}`
                         : ""
                     }
                     onReadMore={() => handleReadMore(index)}

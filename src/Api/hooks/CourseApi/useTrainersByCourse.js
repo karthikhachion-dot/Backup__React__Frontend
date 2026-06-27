@@ -6,7 +6,7 @@ export function useTrainersByCourse(courseName) {
     queryKey: ["trainersByCourse", courseName],
     queryFn: async () => {
       const res = await axios.get(
-        "https://api.test.hachion.co/trainernames/by-course",
+        "https://api.hachion.co/trainernames/by-course",
         { params: { courseName } }
       );
       return Array.isArray(res.data) ? res.data : [];

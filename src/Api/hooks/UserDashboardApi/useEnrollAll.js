@@ -3,7 +3,7 @@ import axios from "axios";
 
 const fetchEnrollAll = async () => {
   const res = await axios.get(
-    "https://api.test.hachion.co/enroll"
+    "https://api.hachion.co/enroll"
   );
   return Array.isArray(res.data) ? res.data : [];
 };

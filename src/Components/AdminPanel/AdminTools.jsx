@@ -265,7 +265,7 @@ export default function AdminTools() {
   }, [successMessage, errorMessage]);
 
   useEffect(() => {
-    axios.get("https://api.test.hachion.co/api/tools/names")
+    axios.get("https://api.hachion.co/api/tools/names")
       .then(res => setToolNames(res.data))
       .catch(() => setToolNames([]));
   }, []);
@@ -438,7 +438,7 @@ const validRows = rows.filter(
         id: row.id,
         toolImages: null,
         preview: row.imageUrl
-          ? `https://api.test.hachion.co/uploads/test/tools_images/${row.imageUrl}`
+          ? `https://api.hachion.co/uploads/test/tools_images/${row.imageUrl}`
           : null,
         toolsName: row.toolsName,
         toolsLink: row.toolsLink,
@@ -478,7 +478,7 @@ const validRows = rows.filter(
     if (isChecked) {
       try {
         const res = await axios.get(
-          "https://api.test.hachion.co/api/tools/details",
+          "https://api.hachion.co/api/tools/details",
           { params: { toolName } }
         );
 
@@ -502,7 +502,7 @@ const validRows = rows.filter(
             toolsLink: tool.toolsLink,
             toolImages: tool.imageUrl,
             preview: tool.imageUrl
-              ? `https://api.test.hachion.co/uploads/test/tools_images/${tool.imageUrl}`
+              ? `https://api.hachion.co/uploads/test/tools_images/${tool.imageUrl}`
               : null,
           };
 
@@ -581,7 +581,7 @@ const validRows = rows.filter(
             const tool = allData.find(t => t.id === id);
             if (!tool) return Promise.resolve();
 
-            return axios.delete(`https://api.test.hachion.co/tools/delete`, {
+            return axios.delete(`https://api.hachion.co/tools/delete`, {
               data: {
                 itemId: id,
                 category_name: tool.category_name,
@@ -1028,7 +1028,7 @@ const validRows = rows.filter(
                       <StyledTableCell align="center">
                         {courseRow.imageUrl && (
                           <img
-                            src={`https://api.test.hachion.co/uploads/test/tools_images/${courseRow.imageUrl}`}
+                            src={`https://api.hachion.co/uploads/test/tools_images/${courseRow.imageUrl}`}
                             alt={courseRow.toolsName}
                             style={{
                               width: 40,

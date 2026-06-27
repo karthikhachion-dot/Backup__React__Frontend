@@ -196,11 +196,11 @@ const [pendingStatusChange, setPendingStatusChange] = useState(null);
     setSuccessMessage("");
     setErrorMessage("");
 
-    await axios.post(`https://api.test.hachion.co/send-email/${studentId}`);
+    await axios.post(`https://api.hachion.co/send-email/${studentId}`);
 
 // ✅ Refresh latest table data from DB
 const response = await axios.get(
-  "https://api.test.hachion.co/registerstudent-with-remarks"
+  "https://api.hachion.co/registerstudent-with-remarks"
 );
 
 setRegisterStudent(response.data);
@@ -226,8 +226,8 @@ useEffect(() => {
   const fetchDropdownData = async () => {
     try {
       const [tagRes, statusRes] = await Promise.all([
-        axios.get('https://api.test.hachion.co/register-leadtag'),
-        axios.get('https://api.test.hachion.co/register-leadstatus')
+        axios.get('https://api.hachion.co/register-leadtag'),
+        axios.get('https://api.hachion.co/register-leadstatus')
       ]);
 
       setLeadTags(tagRes.data || []);
@@ -266,7 +266,7 @@ const handleBulkSendEmail = async () => {
       }
 
       try {
-        await axios.post(`https://api.test.hachion.co/send-email/${student.studentId}`);
+        await axios.post(`https://api.hachion.co/send-email/${student.studentId}`);
         successCount++;
       } catch {
         failCount++;
@@ -416,7 +416,7 @@ const payload = {
 };
 
     const response = await axios.post(
-      "https://api.test.hachion.co/register-student/add-remark",
+      "https://api.hachion.co/register-student/add-remark",
       payload
     );
 
@@ -478,7 +478,7 @@ const isUpdateFormValid = () => {
  const fetchStudent = async () => {
   try {
     const response = await axios.get(
-      "https://api.test.hachion.co/registerstudent-with-remarks"
+      "https://api.hachion.co/registerstudent-with-remarks"
     );
 
     const mappedData = response.data.map(item => ({
@@ -502,8 +502,8 @@ useEffect(() => {
   useEffect(() => {
   const fetchEmployees = async () => {
     try {
-      const allRes = await axios.get("https://api.test.hachion.co/employees/enteredBy");
-      const seoRes = await axios.get("https://api.test.hachion.co/seo-team");
+      const allRes = await axios.get("https://api.hachion.co/employees/enteredBy");
+      const seoRes = await axios.get("https://api.hachion.co/seo-team");
 
       setAllEmployees(allRes.data);
       setSeoEmployees(seoRes.data);
@@ -613,7 +613,7 @@ setSeoTeamFilter("");
   const handleSave = async () => {
     try {
       const response = await axios.put(
-        `https://api.test.hachion.co/registerstudent/update/${editedData.student_Id}`, editedData
+        `https://api.hachion.co/registerstudent/update/${editedData.student_Id}`, editedData
       );
       setRegisterStudent((prev) =>
         prev.map(curr =>
@@ -657,7 +657,7 @@ setSeoTeamFilter("");
 
   const handleDelete = async (id) => {
     try {
-      const response = await axios.delete(`https://api.test.hachion.co/registerstudent/delete/${id}`);
+      const response = await axios.delete(`https://api.hachion.co/registerstudent/delete/${id}`);
       
       setRegisterStudent((prev) => prev.filter((s) => s.id !== id));
       setFilteredStudent((prev) => prev.filter((s) => s.id !== id));
@@ -791,7 +791,7 @@ if (matchedCountry) {
 
   try {
     const res = await axios.get(
-      `https://api.test.hachion.co/remarks/${row.studentId}`
+      `https://api.hachion.co/remarks/${row.studentId}`
     );
 
     const data = res.data;
@@ -849,7 +849,7 @@ setHistory(formattedHistory);
       };
 
       const response = await axios.put(
-        `https://api.test.hachion.co/registerstudent/update/${studentData.id}`,
+        `https://api.hachion.co/registerstudent/update/${studentData.id}`,
         updatedData
       );
 
@@ -991,7 +991,7 @@ const formatDate = (dateStr) => {
     
 
     try {
-      const response = await axios.post("https://api.test.hachion.co/registerstudent/add", dataToSubmit);
+      const response = await axios.post("https://api.hachion.co/registerstudent/add", dataToSubmit);
       if (response.status === 200) {
           await fetchStudent();
         setIsSubmitting(false);
@@ -1103,7 +1103,7 @@ const formatDate = (dateStr) => {
         // Delete all selected students
         await Promise.all(
           selectedIds.map(id =>
-            axios.delete(`https://api.test.hachion.co/registerstudent/delete/${id}`)
+            axios.delete(`https://api.hachion.co/registerstudent/delete/${id}`)
           )
         );
 

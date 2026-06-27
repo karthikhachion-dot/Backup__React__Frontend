@@ -12,7 +12,7 @@ export function useUserProfile() {
 
     queryFn: async () => {
       const res = await axios.get(
-        "https://api.test.hachion.co/api/v1/user/myprofile",
+        "https://api.hachion.co/api/v1/user/myprofile",
         { params: { email } }
       );
 

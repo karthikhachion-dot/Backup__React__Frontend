@@ -430,7 +430,7 @@ const EnrollmentForm = ({ onClose, onSuccess }) => {
           recaptchaToken: recaptchaValue,
           timestamp: new Date().toISOString()
         };
-        await axios.post("https://api.test.hachion.co/api/webhook/enrollment", submissionData);
+        await axios.post("https://api.hachion.co/api/webhook/enrollment", submissionData);
         setSuccessMessage("✅ Thank you! Your enquiry has been submitted. We will contact you shortly.");
 
         setTimeout(() => {

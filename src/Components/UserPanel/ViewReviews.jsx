@@ -47,7 +47,7 @@ const ViewReviews = () => {
   useEffect(() => {
     const fetchCorporate = async () => {
       try {
-        const res = await axios.get("https://api.test.hachion.co/corporatereview");
+        const res = await axios.get("https://api.hachion.co/corporatereview");
         setCorporate(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         console.error("Error fetching corporate reviews:", err);
@@ -61,7 +61,7 @@ const ViewReviews = () => {
     const fetchReviews = async () => {
       setLoading(true);
       try {
-        const res = await axios.get("https://api.test.hachion.co/userreview/active");
+        const res = await axios.get("https://api.hachion.co/userreview/active");
         setReviews(Array.isArray(res.data) ? res.data : []);
       } catch (error) {
         console.error("Error fetching reviews:", error);
@@ -197,7 +197,7 @@ const ViewReviews = () => {
                   rating={fb.employeeRating}
                   profileImage={
                     fb.companyLogo
-                      ? `https://api.test.hachion.co/corporatereview/${fb.companyLogo}`
+                      ? `https://api.hachion.co/corporatereview/${fb.companyLogo}`
                       : ""
                   }
                 />
@@ -250,7 +250,7 @@ const ViewReviews = () => {
                   rating={fb.rating}
                   profileImage={
                     fb.user_image
-                      ? `https://api.test.hachion.co/userreview/${fb.user_image}`
+                      ? `https://api.hachion.co/userreview/${fb.user_image}`
                       : ""
                   }
                 />
@@ -301,7 +301,7 @@ const ViewReviews = () => {
                     name={fb.name}
                     profileImage={
                       fb.user_image
-                        ? `https://api.test.hachion.co/userreview/${fb.user_image}`
+                        ? `https://api.hachion.co/userreview/${fb.user_image}`
                         : ""
                     }
                     demo_link_1={fb.videoLink || fb.demo_link_1}

@@ -32,7 +32,7 @@ console.log("CARD PROP HEADING =", heading);
 
     // (async () => {
     //   try {
-    //     const { data } = await axios.get('https://api.test.hachion.co/api/wishlist/exists', {
+    //     const { data } = await axios.get('https://api.hachion.co/api/wishlist/exists', {
     //       params: { email, courseId: course_id }
     //     });
     //     if (!stop && data && typeof data.bookmarked === 'boolean') {

@@ -81,7 +81,7 @@ export default function InstructorSection({
   const trainerImagePath = selectedTrainer?.trainerImage;
 
   const trainerImageSrc = trainerImagePath
-    ? `https://api.test.hachion.co/${trainerImagePath}`
+    ? `https://api.hachion.co/${trainerImagePath}`
     : "/defaulttrainer.jpg";
 
 

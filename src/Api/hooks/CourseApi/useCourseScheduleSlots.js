@@ -14,7 +14,7 @@ export function useCourseScheduleSlots({ courseSlug, timezone }) {
   } = useQuery({
     queryKey: ["courseSchedule", courseSlug, timezone],
     queryFn: async () => {
-      const res = await axios.get("https://api.test.hachion.co/schedulecourse", {
+      const res = await axios.get("https://api.hachion.co/schedulecourse", {
         params: { timezone },
       });
 
