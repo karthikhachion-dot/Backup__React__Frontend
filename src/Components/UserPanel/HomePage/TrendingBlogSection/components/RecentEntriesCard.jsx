@@ -1,24 +1,35 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "../../../Corporate.css";
 import { BsPersonCircle } from "react-icons/bs";
 import Blogimageplaceholder from "../../../../../Assets/blogplaceholder.webp";
 
-const RecentEntriesCard = ({ 
-  imageSrc, 
-  category, 
-  content, 
-  author, 
-  avatarSrc, 
-  date, 
-  onClick 
+const RecentEntriesCard = ({
+  imageSrc,
+  category,
+  content,
+  author,
+  avatarSrc,
+  date,
+  to,
+  onClick
 }) => {
   const handleImageError = (e) => {
-    
+
     e.target.src = Blogimageplaceholder;
   };
 
+  // Renders as a real <a href> for crawlability (previously a plain
+  // <div onClick>, invisible to Googlebot and any non-JS crawler) while
+  // the inline style guarantees the card looks identical to before —
+  // no reliance on whatever global anchor styling exists elsewhere.
   return (
-    <div className="recent-blog-card" onClick={onClick}>
+    <Link
+      to={to}
+      onClick={onClick}
+      className="recent-blog-card"
+      style={{ textDecoration: "none", color: "inherit", display: "block" }}
+    >
       {/* Blog Image */}
       <img
         src={imageSrc}
@@ -80,7 +91,7 @@ const RecentEntriesCard = ({
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

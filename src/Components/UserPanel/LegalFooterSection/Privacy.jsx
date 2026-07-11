@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
+import Canonical from '../../Common/Canonical';
 import '../Blogs.css';
 import { MdKeyboardArrowRight } from 'react-icons/md';
 
@@ -9,6 +11,25 @@ const Privacy = () => {
 
   return (
     <>
+      <Canonical path="/privacy" />
+      <Helmet>
+        <title>Privacy Policy | Hachion</title>
+        <meta
+          name="description"
+          content="Read Hachion's privacy policy to learn how we collect, use, and protect your personal information."
+        />
+        <meta name="robots" content="index, follow" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.hachion.co" },
+              { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://www.hachion.co/privacy" }
+            ]
+          })}
+        </script>
+      </Helmet>
       <div className='privacy-container'>
         {/* Breadcrumb */}
         <div className='privacy-header'>

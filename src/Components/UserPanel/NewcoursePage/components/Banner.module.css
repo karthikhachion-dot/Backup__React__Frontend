@@ -518,6 +518,13 @@
   .bnhero img {
     border-radius: 5px;
     height: auto;
+    /* Source is either a YouTube hqdefault.jpg thumbnail (fixed 4:3) or the
+       heroImage fallback asset (~3:2) — reserving 4:3 avoids layout shift for
+       the YouTube case (the more common one, since it's deterministic);
+       object-fit: cover keeps the heroImage fallback from stretching, at the
+       cost of a very minor crop when that fallback is what's shown. */
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 
   .bnright {
@@ -588,6 +595,8 @@
   .bnhero {
     height: auto;
     width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 
   /* move bottom stats into flow on small screens  */
@@ -753,6 +762,8 @@
   .bnhero {
     height: auto;
     width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 
   /* move bottom stats into flow on small screens  */

@@ -1,5 +1,7 @@
 // 👉 All imports are at the top (Clean + Ordered)
 import React, { useEffect, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
+import Canonical from '../Common/Canonical';
 import { useLocation } from 'react-router-dom';
 import { FaArrowUp } from 'react-icons/fa';
 
@@ -47,6 +49,15 @@ const CorporateTraining = () => {
 
   return (
     <>
+      <Canonical path="/corporate" />
+      <Helmet>
+        <title>Corporate IT Training Programs | Hachion</title>
+        <meta
+          name="description"
+          content="Upskill your workforce with Hachion's corporate IT training programs — customized courses, expert instructors, and flexible schedules for teams."
+        />
+        <meta name="robots" content="index, follow" />
+      </Helmet>
       <div className='corporate-training'>
         <CorporateBanner onContactUsClick={scrollToCorporateTrainingForm} />
         <Association />

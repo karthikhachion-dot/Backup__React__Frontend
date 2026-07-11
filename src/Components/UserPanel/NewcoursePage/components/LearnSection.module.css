@@ -47,11 +47,12 @@
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 0;
+  width: 80%;
   height: 3px;
   background: linear-gradient(90deg, #1fb6ff, #00aeef);
-  transition: all 0.3s ease;
-  transform: translateX(-50%);
+  transition: transform 0.3s ease;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
 }
 
 /* .tab:hover {
@@ -61,7 +62,7 @@
 } */
 
 .tab:hover::after {
-  width: 80%;
+  transform: translateX(-50%) scaleX(1);
 }
 
 .activeTab {
@@ -656,11 +657,12 @@
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: left 0.7s ease;
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
 }
 
 .readMoreBtn:hover,
@@ -671,7 +673,7 @@
 
 .readMoreBtn:hover::before,
 .readMoreBtn2:hover::before {
-  left: 100%;
+  transform: translateX(100%);
 }
 
 .careerReadMoreBtn {
@@ -1058,16 +1060,17 @@
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateX(-100%);
   animation: shimmer 1.5s infinite;
 }
 
 @keyframes shimmer {
   100% {
-    left: 100%;
+    transform: translateX(100%);
   }
 }
 

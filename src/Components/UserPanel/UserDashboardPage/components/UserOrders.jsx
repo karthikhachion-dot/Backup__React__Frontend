@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../../config/api";
 import * as React from 'react';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
@@ -11,39 +12,33 @@ import Paper from '@mui/material/Paper';
 import { FiDownload } from "react-icons/fi";
 import dayjs from 'dayjs';
 import '../../Dashboard.css';
-
 export default function UserOrders() {
   const [rows, setRows] = useState([]);
   const [studentName, setStudentName] = useState(null);
   const [profileLoading, setProfileLoading] = useState(true);
-
-  
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('loginuserData')) || null;
     const email = user?.email;
     if (!email) return;
-
-    axios.get(`https://api.hachion.co/razorpay/orders?email=${email}`)
-      .then((res) => {
-        const data = res.data.map((item, index) => {
-          let formattedDate = '-';
-          if (item.paymentDate) {
-            formattedDate = dayjs(item.paymentDate).format('MMMM D, YYYY');
-          }
-
-          return {
-            orderID: item.invoiceNumber || `#${index + 1}`,
-            courseName: item.courseName || '-',
-            paymentDate: formattedDate,
-            price: item.totalAmount
-              ? item.totalAmount.toLocaleString('en-IN', { style: 'currency', currency: 'INR' })
-              : '₹0',
-            status: item.status || 'Processing',
-          };
-        });
-        setRows(data);
-      })
-      .catch((err) => console.error('Error fetching dashboard orders:', err));
+    axios.get(`${API_BASE_URL}/razorpay/orders?email=${email}`).then(res => {
+      const data = res.data.map((item, index) => {
+        let formattedDate = '-';
+        if (item.paymentDate) {
+          formattedDate = dayjs(item.paymentDate).format('MMMM D, YYYY');
+        }
+        return {
+          orderID: item.invoiceNumber || `#${index + 1}`,
+          courseName: item.courseName || '-',
+          paymentDate: formattedDate,
+          price: item.totalAmount ? item.totalAmount.toLocaleString('en-IN', {
+            style: 'currency',
+            currency: 'INR'
+          }) : '₹0',
+          status: item.status || 'Processing'
+        };
+      });
+      setRows(data);
+    }).catch(err => console.error('Error fetching dashboard orders:', err));
   }, []);
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("loginuserData")) || null;
@@ -52,66 +47,50 @@ export default function UserOrders() {
       setProfileLoading(false);
       return;
     }
-
-    axios
-      .get("https://api.hachion.co/api/v1/user/myprofile", { params: { email } })
-      .then((res) => {
-        
-        setStudentName(res.data?.studentName || res.data?.name || null);
-      })
-      .catch((err) => {
-        console.error("Error fetching profile:", err);
-      })
-      .finally(() => {
-        setProfileLoading(false);
-      });
+    axios.get(`${API_BASE_URL}/api/v1/user/myprofile`, {
+      params: {
+        email
+      }
+    }).then(res => {
+      setStudentName(res.data?.studentName || res.data?.name || null);
+    }).catch(err => {
+      console.error("Error fetching profile:", err);
+    }).finally(() => {
+      setProfileLoading(false);
+    });
   }, []);
-
-  
   const buildInvoiceUrl = (studentName, courseName) => {
     if (!studentName || !courseName) return null;
-
     const safeStudent = studentName.trim().replace(/\s+/g, "_");
     const safeCourse = courseName.trim().replace(/\s+/g, "_");
-
     const fileName = `${safeStudent}_${safeCourse}.pdf`;
     const encodedFileName = encodeURIComponent(fileName);
-
-    return `https://api.hachion.co/uploads/test/payments/invoices/${encodedFileName}`;
+    return `${API_BASE_URL}/uploads/prod/payments/invoices/${encodedFileName}`;
   };
-
-  const handleDownloadInvoice = (courseName) => {
+  const handleDownloadInvoice = courseName => {
     if (profileLoading) return;
-
     if (!studentName) {
       alert("Profile not loaded. Please refresh the page.");
       return;
     }
-
     const url = buildInvoiceUrl(studentName, courseName);
-
     if (!url) {
       alert("Invoice not available yet");
       return;
     }
-
-    
     window.open(url, "_blank");
   };
-
-  const getStatusClass = (status) => {
+  const getStatusClass = status => {
     switch (status.toLowerCase()) {
       case 'paid':
-        return 'user-status-badge paid'; 
+        return 'user-status-badge paid';
       case 'partially paid':
-        return 'user-status-badge partially-paid'; 
+        return 'user-status-badge partially-paid';
       default:
-        return 'user-status-badge processing'; 
+        return 'user-status-badge processing';
     }
   };
-
-  return (
-    <div className='resume-div'>
+  return <div className='resume-div'>
       <div className='resume-div-table'>
         <div className='button-div'>
           <TableContainer component={Paper} className="table-scroll">
@@ -127,8 +106,7 @@ export default function UserOrders() {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {rows.map((row) => (
-                  <TableRow key={row.orderID}>
+                {rows.map(row => <TableRow key={row.orderID}>
                     <TableCell align="center">{row.orderID}</TableCell>
                     <TableCell align="left">{row.courseName}</TableCell>
                     <TableCell align="left">{row.paymentDate}</TableCell>
@@ -139,23 +117,16 @@ export default function UserOrders() {
                       </span>
                     </TableCell>
                     <TableCell align="center">
-                      <FiDownload
-                        className="invoice-icon"
-                        style={{
-                          cursor: profileLoading ? "not-allowed" : "pointer",
-                          opacity: profileLoading ? 0.4 : 1
-                        }}
-                        title={profileLoading ? "Loading profile..." : "View Invoice"}
-                        onClick={() => handleDownloadInvoice(row.courseName)}
-                      />
+                      <FiDownload className="invoice-icon" style={{
+                    cursor: profileLoading ? "not-allowed" : "pointer",
+                    opacity: profileLoading ? 0.4 : 1
+                  }} title={profileLoading ? "Loading profile..." : "View Invoice"} onClick={() => handleDownloadInvoice(row.courseName)} />
                     </TableCell>
-                  </TableRow>
-                ))}
+                  </TableRow>)}
               </TableBody>
             </Table>
           </TableContainer>
         </div>
       </div>
-    </div>
-  );
+    </div>;
 }

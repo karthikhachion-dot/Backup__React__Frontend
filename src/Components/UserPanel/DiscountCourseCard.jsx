@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { TbShare3 } from "react-icons/tb";
 import { MdBookmarkBorder, MdBookmark } from "react-icons/md";
 import fallbackImg from "../../Assets/18.webp";
@@ -31,7 +31,7 @@ const DiscountCourseCard = ({ heading, month, discountPercentage, image, trainer
 
     // (async () => {
     //   try {
-    //     const { data } = await axios.get('https://api.hachion.co/api/wishlist/exists', {
+    //     const { data } = await axios.get('https://api.test.hachion.co/api/wishlist/exists', {
     //       params: { email, courseId: course_id }
     //     });
     //     if (!stop && data && typeof data.bookmarked === 'boolean') {
@@ -66,6 +66,11 @@ const handleNavigation = () => {
   navigate(`/courses/${formattedCategory}/${formattedName}`);
 };
 
+// Same URL handleNavigation() computes, exposed so "View Details" can
+// render as a real crawlable <a href> via Link.
+const courseDetailsUrl = formattedCategory && formattedName
+  ? `/courses/${formattedCategory}/${formattedName}`
+  : null;
 
   const handleShare = async (e) => {
     e.stopPropagation();
@@ -121,7 +126,7 @@ const handleNavigation = () => {
 
 
     // try {
-    //   const { data } = await axios.post('https://api.hachion.co/api/wishlist/toggle', {
+    //   const { data } = await axios.post('https://api.test.hachion.co/api/wishlist/toggle', {
     //     email,
     //     courseId: course_id
     //   });
@@ -183,10 +188,20 @@ const handleNavigation = () => {
           {timeLeftLabel ? (<div className="discount-duration">{timeLeftLabel}</div>) : null}
         </div>
 
-        <button className="card-view-btn" onClick={(e) => {
-          e.stopPropagation();
-          handleNavigation();
-        }}>View Details</button>
+        {courseDetailsUrl ? (
+          <Link
+            to={courseDetailsUrl}
+            onClick={(e) => e.stopPropagation()}
+            style={{ textDecoration: "none" }}
+          >
+            <button className="card-view-btn">View Details</button>
+          </Link>
+        ) : (
+          <button className="card-view-btn" onClick={(e) => {
+            e.stopPropagation();
+            handleNavigation();
+          }}>View Details</button>
+        )}
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config/api";
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import axios from 'axios';
 import styles from './BlogInquiryForm.module.css';
@@ -7,22 +8,30 @@ import { FaRocket, FaStar, FaUsers, FaFlag, FaLock, FaExclamationTriangle } from
 import { MdCheckCircle } from 'react-icons/md';
 import { AiOutlineLoading3Quarters, AiFillCaretDown } from 'react-icons/ai';
 import Flag from 'react-world-flags';
-
 import { countries, getDefaultCountry } from '../../countryUtils';
 import { useTopBarApi } from '../../Api/hooks/HomePageApi/useTopBarApi';
 import { useUserProfile } from '../../Api/hooks/CourseApi/useUserProfile';
 
 // ── Shared form content (used in both desktop & mobile) ──
 const FormContent = ({
-  blogTitle, formData, loading, error, success,
-  handleChange, handleSubmit, phoneError,
-  selectedCountry, isCountryMenuOpen, setIsCountryMenuOpen,
-  handleCountrySelect, countryDropdownRef, mobileInputRef, countryCode
+  blogTitle,
+  formData,
+  loading,
+  error,
+  success,
+  handleChange,
+  handleSubmit,
+  phoneError,
+  selectedCountry,
+  isCountryMenuOpen,
+  setIsCountryMenuOpen,
+  handleCountrySelect,
+  countryDropdownRef,
+  mobileInputRef,
+  countryCode
 }) => {
   const checklistItems = ['Resume Preparation', 'Mock Interviews', 'Placement Assistance'];
-
-  return (
-    <>
+  return <>
       {/* Hero Banner */}
       <div className={styles.heroBanner}>
         {/* <FaRocket className={styles.heroIcon} />*/}🚀
@@ -55,39 +64,19 @@ const FormContent = ({
 
       {/* Checklist */}
       <ul className={styles.checklist}>
-        {checklistItems.map(item => (
-          <li key={item} className={styles.checkItem}>
+        {checklistItems.map(item => <li key={item} className={styles.checkItem}>
             <MdCheckCircle className={styles.checkIcon} />
             <span>{item}</span>
-          </li>
-        ))}
+          </li>)}
       </ul>
 
       {/* Form */}
       <form onSubmit={handleSubmit}>
         <div className={styles.formGroup}>
-          <input
-            type="text"
-            className={`form-control ${styles.formControl}`}
-            name="name"
-            placeholder="Your Name *"
-            value={formData.name}
-            onChange={handleChange}
-            disabled={loading}
-            required
-          />
+          <input type="text" className={`form-control ${styles.formControl}`} name="name" placeholder="Your Name *" value={formData.name} onChange={handleChange} disabled={loading} required />
         </div>
         <div className={styles.formGroup}>
-          <input
-            type="email"
-            className={`form-control ${styles.formControl}`}
-            name="email"
-            placeholder="Email *"
-            value={formData.email}
-            onChange={handleChange}
-            disabled={loading}
-            required
-          />
+          <input type="email" className={`form-control ${styles.formControl}`} name="email" placeholder="Email *" value={formData.email} onChange={handleChange} disabled={loading} required />
         </div>
 
         {/* Phone with Country Code */}
@@ -95,12 +84,7 @@ const FormContent = ({
           <div className={`${styles.phoneInputWrapper} ${phoneError ? styles.phoneInputWrapperError : ''}`}>
             <div className={styles.countryDropdownWrapper} ref={countryDropdownRef}>
               <div className={styles.countryCodeSelector}>
-                <button
-                  type="button"
-                  onClick={() => setIsCountryMenuOpen(prev => !prev)}
-                  className={styles.countrySelectButton}
-                  disabled={loading}
-                >
+                <button type="button" onClick={() => setIsCountryMenuOpen(prev => !prev)} className={styles.countrySelectButton} disabled={loading}>
                   <span className={styles.countryCodeDisplay}>
                     {selectedCountry.code}
                   </span>
@@ -108,101 +92,59 @@ const FormContent = ({
                 </button>
 
                 {/* Country Dropdown Menu */}
-                {isCountryMenuOpen && (
-                  <div className={styles.countryMenu}>
-                    {countries.map((country) => (
-                      <div
-                        key={`${country.name}-${country.code}`}
-                        onClick={() => handleCountrySelect(country)}
-                        className={`${styles.countryMenuItem} ${
-                          country.flag === countryCode ? styles.detectedCountry : ''
-                        }`}
-                      >
-                        <Flag
-                          code={country.flag}
-                          className={styles.countryFlagIcon}
-                          height="14"
-                          width="20"
-                        />
+                {isCountryMenuOpen && <div className={styles.countryMenu}>
+                    {countries.map(country => <div key={`${country.name}-${country.code}`} onClick={() => handleCountrySelect(country)} className={`${styles.countryMenuItem} ${country.flag === countryCode ? styles.detectedCountry : ''}`}>
+                        <Flag code={country.flag} className={styles.countryFlagIcon} height="14" width="20" />
                         <span>
                           {country.name} ({country.code})
-                          {country.flag === countryCode && (
-                            <span style={{ color: '#28a745', marginLeft: '4px' }}>(Detected)</span>
-                          )}
+                          {country.flag === countryCode && <span style={{
+                      color: '#28a745',
+                      marginLeft: '4px'
+                    }}>(Detected)</span>}
                         </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                      </div>)}
+                  </div>}
               </div>
             </div>
 
-            <input
-              type="tel"
-              ref={mobileInputRef}
-              className={`form-control ${styles.formControl} ${styles.phoneInput}`}
-              name="phone"
-              placeholder="Phone *"
-              value={formData.phone}
-              onKeyDown={(e) => {
-                if (
-                  !/[0-9]/.test(e.key) &&
-                  !['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Home', 'End'].includes(e.key) &&
-                  !e.ctrlKey && !e.metaKey
-                ) {
-                  e.preventDefault();
-                }
-              }}
-              onChange={(e) => {
-                const digitsOnly = e.target.value.replace(/\D/g, '');
-                handleChange({ target: { name: 'phone', value: digitsOnly } });
-              }}
-              disabled={loading}
-              required
-            />
+            <input type="tel" ref={mobileInputRef} className={`form-control ${styles.formControl} ${styles.phoneInput}`} name="phone" placeholder="Phone *" value={formData.phone} onKeyDown={e => {
+            if (!/[0-9]/.test(e.key) && !['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Home', 'End'].includes(e.key) && !e.ctrlKey && !e.metaKey) {
+              e.preventDefault();
+            }
+          }} onChange={e => {
+            const digitsOnly = e.target.value.replace(/\D/g, '');
+            handleChange({
+              target: {
+                name: 'phone',
+                value: digitsOnly
+              }
+            });
+          }} disabled={loading} required />
           </div>
-          {phoneError && (
-            <span className={styles.phoneErrorMessage}>
+          {phoneError && <span className={styles.phoneErrorMessage}>
               <FaExclamationTriangle className={styles.phoneErrorIcon} />
               {phoneError}
-            </span>
-          )}
+            </span>}
         </div>
 
         <div className={styles.formGroup}>
-          <textarea
-            className={`form-control ${styles.formControl} ${styles.textarea}`}
-            name="query"
-            placeholder="Your Query"
-            value={formData.query}
-            onChange={handleChange}
-            disabled={loading}
-            rows="2"
-          />
+          <textarea className={`form-control ${styles.formControl} ${styles.textarea}`} name="query" placeholder="Your Query" value={formData.query} onChange={handleChange} disabled={loading} rows="2" />
         </div>
 
-        {error && (
-          <div className={styles.errorAlert}>
+        {error && <div className={styles.errorAlert}>
             <FaExclamationTriangle className={styles.alertIcon} />
             {error}
-          </div>
-        )}
-        {success && (
-          <div className={styles.successAlert}>
+          </div>}
+        {success && <div className={styles.successAlert}>
             <MdCheckCircle className={styles.alertIcon} />
             Thanks! We'll contact you soon.
-          </div>
-        )}
+          </div>}
 
         <button type="submit" className={styles.submitBtn} disabled={loading || !!phoneError}>
-          {loading ? (
-            <><AiOutlineLoading3Quarters className={styles.spinnerIcon} /> Sending...</>
-          ) : (
-            <>
+          {loading ? <><AiOutlineLoading3Quarters className={styles.spinnerIcon} /> Sending...</> : <>
             {/* <FaRocket className={styles.btnIcon} /> */}
              🚀 Book Free Demo
-             </>
-          )}
+             </>}
         </button>
 
         <p className={styles.privacyNote}>
@@ -210,13 +152,19 @@ const FormContent = ({
           100% Privacy Guaranteed
         </p>
       </form>
-    </>
-  );
+    </>;
 };
 
 // ── Main component ──
-const BlogInquiryForm = ({ blogTitle }) => {
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', query: '' });
+const BlogInquiryForm = ({
+  blogTitle
+}) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    query: ''
+  });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
@@ -237,47 +185,47 @@ const BlogInquiryForm = ({ blogTitle }) => {
   // Use the same top bar API as EnrollmentForm for country auto-detection
   const {
     countryCode,
-    isLoading: countryLoading,
+    isLoading: countryLoading
   } = useTopBarApi();
-const { data: userProfile } = useUserProfile();
+  const {
+    data: userProfile
+  } = useUserProfile();
   // Auto-detect country — same pattern as EnrollmentForm
   useEffect(() => {
     if (countryCode && !countryLoading) {
-      const matchedCountry = countries.find((c) => c.flag === countryCode);
+      const matchedCountry = countries.find(c => c.flag === countryCode);
       if (matchedCountry) {
         setSelectedCountry(matchedCountry);
       }
     }
   }, [countryCode, countryLoading]);
-useEffect(() => {
-  if (userProfile) {
-    let rawMobile = userProfile.mobile || "";
+  useEffect(() => {
+    if (userProfile) {
+      let rawMobile = userProfile.mobile || "";
 
-    // Extract country code (example: +91)
-    const countryMatch = rawMobile.match(/^\+\d+/);
-    let detectedCode = countryMatch ? countryMatch[0] : "";
+      // Extract country code (example: +91)
+      const countryMatch = rawMobile.match(/^\+\d+/);
+      let detectedCode = countryMatch ? countryMatch[0] : "";
 
-    // Remove country code → get only number
-    let phoneNumber = rawMobile.replace(/^\+\d+\s*/, '').replace(/\D/g, '');
+      // Remove country code → get only number
+      let phoneNumber = rawMobile.replace(/^\+\d+\s*/, '').replace(/\D/g, '');
 
-    // Match country from your countries list
-    const matchedCountry = countries.find(c => c.code === detectedCode);
-
-    if (matchedCountry) {
-      setSelectedCountry(matchedCountry);
+      // Match country from your countries list
+      const matchedCountry = countries.find(c => c.code === detectedCode);
+      if (matchedCountry) {
+        setSelectedCountry(matchedCountry);
+      }
+      setFormData(prev => ({
+        ...prev,
+        name: prev.name || userProfile.name || "",
+        email: prev.email || userProfile.email || "",
+        phone: prev.phone || phoneNumber
+      }));
     }
-
-    setFormData(prev => ({
-      ...prev,
-      name: prev.name || userProfile.name || "",
-      email: prev.email || userProfile.email || "",
-      phone: prev.phone || phoneNumber
-    }));
-  }
-}, [userProfile]);
+  }, [userProfile]);
   // Close dropdown when clicking outside
   useEffect(() => {
-    const handleClickOutside = (event) => {
+    const handleClickOutside = event => {
       if (countryDropdownRef.current && !countryDropdownRef.current.contains(event.target)) {
         setIsCountryMenuOpen(false);
       }
@@ -289,13 +237,11 @@ useEffect(() => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [isCountryMenuOpen]);
-
-  const handleCountrySelect = (country) => {
+  const handleCountrySelect = country => {
     setSelectedCountry(country);
     setIsCountryMenuOpen(false);
     mobileInputRef.current?.focus();
   };
-
   const handleScroll = useCallback(() => {
     if (!ticking.current) {
       window.requestAnimationFrame(() => {
@@ -307,7 +253,6 @@ useEffect(() => {
           const reachedBottom = blogBottomRect && blogBottomRect.top <= windowHeight - 50;
           const shouldBeSticky = placeholderRect.top <= 90 && window.scrollY > 200 && !reachedBottom;
           const atBottom = reachedBottom && placeholderRect.top <= 90;
-
           if (shouldBeSticky !== isStickyRef.current) {
             isStickyRef.current = shouldBeSticky;
             setIsSticky(shouldBeSticky);
@@ -322,20 +267,28 @@ useEffect(() => {
       ticking.current = true;
     }
   }, []);
-
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, {
+      passive: true
+    });
+    window.addEventListener('resize', handleScroll, {
+      passive: true
+    });
     handleScroll();
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
   }, [handleScroll]);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+  const handleChange = e => {
+    const {
+      name,
+      value
+    } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
     setSuccess(false);
     setError('');
 
@@ -353,7 +306,6 @@ useEffect(() => {
       }
     }
   };
-
   const validateForm = () => {
     if (!formData.name.trim()) return 'Name is required';
     if (!formData.email.trim()) return 'Email is required';
@@ -364,8 +316,7 @@ useEffect(() => {
     if (!phoneRegex.test(formData.phone.replace(/\D/g, ''))) return 'Phone number must be 10 digits';
     return '';
   };
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     const validationError = validateForm();
     if (validationError) {
@@ -378,31 +329,28 @@ useEffect(() => {
     setError('');
     try {
       const fullPhone = `${selectedCountry.code} ${formData.phone}`;
-      const response = await axios.post('https://api.hachion.co/blog/inquiry', {
-  ...formData,
-  phone: fullPhone,
-  blogTitle,
-  timestamp: new Date().toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: '2-digit'
-  }),
-  source: "blog",
-  pageUrl: window.location.href,
-
-  timeZone: selectedCountry.timezone ,
-  country: selectedCountry.name 
-});
+      const response = await axios.post(`${API_BASE_URL}/blog/inquiry`, {
+        ...formData,
+        phone: fullPhone,
+        blogTitle,
+        timestamp: new Date().toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: '2-digit'
+        }),
+        source: "blog",
+        pageUrl: window.location.href,
+        timeZone: selectedCountry.timezone,
+        country: selectedCountry.name
+      });
       if (response.status === 200 || response.status === 201) {
         setSuccess(true);
         setFormData(prev => ({
-  name: userProfile?.name || "",
-  email: userProfile?.email || "",
-  phone: userProfile?.mobile
-    ? userProfile.mobile.replace(/^\+\d+\s*/, '').replace(/\D/g, '')
-    : "",
-  query: ""
-}));
+          name: userProfile?.name || "",
+          email: userProfile?.email || "",
+          phone: userProfile?.mobile ? userProfile.mobile.replace(/^\+\d+\s*/, '').replace(/\D/g, '') : "",
+          query: ""
+        }));
         setTimeout(() => setSuccess(false), 5000);
       }
     } catch (err) {
@@ -415,23 +363,30 @@ useEffect(() => {
       setLoading(false);
     }
   };
-
   const getFormClasses = () => {
     let classes = styles.formWrapper;
     if (isSticky) classes += ` ${styles.sticky}`;
     if (isAtBottom) classes += ` ${styles.atBottom}`;
     return classes;
   };
-
   const sharedProps = {
-    blogTitle, formData, loading, error, success,
-    handleChange, handleSubmit, phoneError,
-    selectedCountry, isCountryMenuOpen, setIsCountryMenuOpen,
-    handleCountrySelect, countryDropdownRef, mobileInputRef, countryCode
+    blogTitle,
+    formData,
+    loading,
+    error,
+    success,
+    handleChange,
+    handleSubmit,
+    phoneError,
+    selectedCountry,
+    isCountryMenuOpen,
+    setIsCountryMenuOpen,
+    handleCountrySelect,
+    countryDropdownRef,
+    mobileInputRef,
+    countryCode
   };
-
-  return (
-    <>
+  return <>
       {/* ── DESKTOP: sticky sidebar form (hidden on mobile) ── */}
       <div ref={placeholderRef} className={styles.formPlaceholder}>
         <div ref={formRef} className={getFormClasses()}>
@@ -443,8 +398,6 @@ useEffect(() => {
       <div className={styles.mobileFormWrapper}>
         <FormContent {...sharedProps} />
       </div>
-    </>
-  );
+    </>;
 };
-
 export default BlogInquiryForm;

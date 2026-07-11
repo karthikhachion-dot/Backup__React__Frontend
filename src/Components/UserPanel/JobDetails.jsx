@@ -42,7 +42,7 @@ const JobDetails = () => {
               </nav>
               </div>
               <div >
-                <img className='career-banner-img' src={jobdetails} alt='Apply Banner' fetchpriority="high"/>
+                <img className='career-banner-img' src={jobdetails} alt='Apply Banner' fetchpriority="high" width="1440" height="420"/>
                 <div className="career-part">
                 <ApplyDetails/>
                 <ApplyForm/>

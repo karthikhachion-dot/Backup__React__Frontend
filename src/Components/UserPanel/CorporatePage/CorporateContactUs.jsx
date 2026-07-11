@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../config/api";
 import React, { useEffect, useState, useRef } from "react";
 import "../Blogs.css";
 import CorporateContactForm from "../../../Assets/corporate3.webp";
@@ -10,20 +11,16 @@ import { AiFillCaretDown } from "react-icons/ai";
 import { useTopBarApi } from "../../../Api/hooks/HomePageApi/useTopBarApi";
 import { LoginSchema } from "../../Schemas";
 import { countries, getDefaultCountry } from "../../../countryUtils";
-
-
 const initialValues = {
   name: "",
   email: "",
   number: "",
   comment: "",
   date: "",
-  country: "",
+  country: ""
 };
-
 const CorporateContactUs = () => {
   const navigate = useNavigate();
-
   const [showModal, setShowModal] = useState(false);
   const [mobileNumber, setMobileNumber] = useState("");
   const [anchorEl, setAnchorEl] = useState(null);
@@ -36,18 +33,17 @@ const CorporateContactUs = () => {
   const [error, setError] = useState("");
   const [mobileTouched, setMobileTouched] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const { countryCode, isLoading: countryLoading } = useTopBarApi();
-
-
+  const {
+    countryCode,
+    isLoading: countryLoading
+  } = useTopBarApi();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  const handleCheckboxChange = (e) => setIsChecked(e.target.checked);
-
+  const handleCheckboxChange = e => setIsChecked(e.target.checked);
   const formik = useFormik({
     initialValues: initialValues,
-    validationSchema: LoginSchema,
+    validationSchema: LoginSchema
   });
   const {
     values,
@@ -57,72 +53,44 @@ const CorporateContactUs = () => {
     handleChange,
     handleSubmit,
     setFieldValue,
-    resetForm,
+    resetForm
   } = formik;
-  
   useEffect(() => {
     if (countryCode && !countryLoading) {
-      const matchedCountry = countries.find((c) => c.flag === countryCode);
+      const matchedCountry = countries.find(c => c.flag === countryCode);
       if (matchedCountry) {
         setSelectedCountry(matchedCountry);
         console.log(`Country auto-detected: ${matchedCountry.name} (${countryCode})`);
       }
     }
   }, [countryCode, countryLoading]);
-
-  
   useEffect(() => {
     const userData = JSON.parse(localStorage.getItem("loginuserData") || "{}");
     const userEmail = (userData.email || "").trim();
-
-    
     if (userEmail) {
-  setFieldValue("email", userEmail, false);
-  setIsLoggedIn(true);
-} else {
-  setIsLoggedIn(false);
-  return; 
-}
-
+      setFieldValue("email", userEmail, false);
+      setIsLoggedIn(true);
+    } else {
+      setIsLoggedIn(false);
+      return;
+    }
     if (!userEmail) return;
-
     const ctrl = new AbortController();
-
     (async () => {
       try {
-        const res = await fetch(
-          `https://api.hachion.co/api/v1/user/myprofile?email=${encodeURIComponent(
-            userEmail
-          )}`,
-          { signal: ctrl.signal }
-        );
+        const res = await fetch(`${API_BASE_URL}/api/v1/user/myprofile?email=${encodeURIComponent(userEmail)}`, {
+          signal: ctrl.signal
+        });
         if (!res.ok) throw new Error("Failed to fetch profile data");
         const data = await res.json();
-
         if (data?.name) setFieldValue("name", String(data.name), false);
-
-        
         if (data?.email) setFieldValue("email", String(data.email), false);
-
-        
         if (data?.mobile) {
-  
-  const cleanMobile = data.mobile.includes(" ")
-    ? data.mobile.split(" ")[1].trim()
-    : data.mobile.trim();
-
-  setMobileNumber(cleanMobile);
-}
-
-
+          const cleanMobile = data.mobile.includes(" ") ? data.mobile.split(" ")[1].trim() : data.mobile.trim();
+          setMobileNumber(cleanMobile);
+        }
         if (data?.country) {
-          const byName =
-            countries.find(
-              (c) =>
-                String(c.name).toLowerCase() ===
-                String(data.country).toLowerCase()
-            ) || null;
-
+          const byName = countries.find(c => String(c.name).toLowerCase() === String(data.country).toLowerCase()) || null;
           if (byName) setSelectedCountry(byName);
           setFieldValue("country", data.country, false);
         }
@@ -132,55 +100,42 @@ const CorporateContactUs = () => {
         }
       }
     })();
-
     return () => ctrl.abort();
   }, [setFieldValue]);
-
-  const handleCountrySelect = (country) => {
+  const handleCountrySelect = country => {
     setSelectedCountry(country);
     setAnchorEl(null);
     mobileInputRef.current?.focus();
   };
-
-  const onlyDigits = (v) => v.replace(/\D/g, "").slice(0, 15);
-
-  const handleMobileChange = (e) => {
+  const onlyDigits = v => v.replace(/\D/g, "").slice(0, 15);
+  const handleMobileChange = e => {
     const digits = onlyDigits(e.target.value);
     setMobileNumber(digits);
     setMobileTouched(true);
   };
-
   const handleMobileBlur = () => setMobileTouched(true);
-
-  const handleFormSubmit = async (e) => {
+  const handleFormSubmit = async e => {
     e.preventDefault();
-
     const missing = [];
     const nameVal = (values.name || "").trim();
     const emailVal = (values.email || "").trim();
     const companyVal = (company || "").trim();
     const phoneVal = (mobileNumber || "").trim();
-
     if (!nameVal) missing.push("Full Name");
     if (!emailVal) missing.push("Work Email");
     if (!phoneVal) missing.push("Phone Number");
     if (!companyVal) missing.push("Company Name");
-
     if (missing.length) {
-      setErrorMessage(
-        `Please fill the mandatory fields: ${missing.join(", ")}.`
-      );
+      setErrorMessage(`Please fill the mandatory fields: ${missing.join(", ")}.`);
       setSuccessMessage("");
       return;
     }
-
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
     if (!emailOk) {
       setErrorMessage("Please enter a valid Work Email.");
       setSuccessMessage("");
       return;
     }
-
     const digitCount = (phoneVal.match(/\d/g) || []).length;
     const phoneOk = digitCount >= 7;
     if (!phoneOk) {
@@ -188,15 +143,11 @@ const CorporateContactUs = () => {
       setSuccessMessage("");
       return;
     }
-
     if (!isChecked) {
-      setError(
-        "Please select the checkbox to acknowledge the Privacy Notice and Terms & conditions."
-      );
+      setError("Please select the checkbox to acknowledge the Privacy Notice and Terms & conditions.");
       return;
     }
     setError("");
-
     const requestData = {
       fullName: nameVal,
       emailId: emailVal,
@@ -205,45 +156,38 @@ const CorporateContactUs = () => {
       trainingCourse: "",
       noOfPeople: 0,
       comments: (values.comment || "").trim(),
-      country: selectedCountry?.name || "",
+      country: selectedCountry?.name || ""
     };
-
     try {
-      const response = await axios.post(
-        "https://api.hachion.co/advisors",
-        requestData,
-        {
-          headers: { "Content-Type": "application/json" },
+      const response = await axios.post(`${API_BASE_URL}/advisors`, requestData, {
+        headers: {
+          "Content-Type": "application/json"
         }
-      );
-if (response.status === 200) {
-  setShowModal(true);
-
-  if (isLoggedIn) {
-    resetForm({
-      values: {
-        ...values,
-        name: values.name,
-        email: values.email,
-        comment: "",
-        date: "",
-        country: selectedCountry?.name || "",
-        number: "",
-      },
-    });
-    setMobileNumber((prev) => prev);
-  } else {
-    resetForm();
-    setMobileNumber("");
-    
-  }
-
-  setCompany("");
-  setIsChecked(false);
-  setMobileTouched(false);
-  setSuccessMessage("✅ Query submitted successfully.");
-  setErrorMessage("");
-
+      });
+      if (response.status === 200) {
+        setShowModal(true);
+        if (isLoggedIn) {
+          resetForm({
+            values: {
+              ...values,
+              name: values.name,
+              email: values.email,
+              comment: "",
+              date: "",
+              country: selectedCountry?.name || "",
+              number: ""
+            }
+          });
+          setMobileNumber(prev => prev);
+        } else {
+          resetForm();
+          setMobileNumber("");
+        }
+        setCompany("");
+        setIsChecked(false);
+        setMobileTouched(false);
+        setSuccessMessage("✅ Query submitted successfully.");
+        setErrorMessage("");
       } else {
         setErrorMessage("❌ Failed to submit query.");
         setSuccessMessage("");
@@ -253,7 +197,6 @@ if (response.status === 200) {
       setSuccessMessage("");
     }
   };
-
   useEffect(() => {
     if (successMessage || errorMessage) {
       const timer = setTimeout(() => {
@@ -263,20 +206,12 @@ if (response.status === 200) {
       return () => clearTimeout(timer);
     }
   }, [successMessage, errorMessage]);
-
   const handlePrivacy = () => navigate("/privacy");
   const handleTerms = () => navigate("/terms");
-
-  return (
-    <>
+  return <>
       <div className="corporate-contact-background">
         <div className="corporate-contact-form container">
-          <img
-            className="contact-form-image"
-            src={CorporateContactForm}
-            alt="Corporate Contact Form"
-            fetchpriority="high"
-          />
+          <img className="contact-form-image" src={CorporateContactForm} alt="Corporate Contact Form" fetchpriority="high" width="494" height="740" />
           <div className="home-content">
             <h3 className="contact-title">Contact With Us</h3>
             <form className="contact-form">
@@ -285,15 +220,7 @@ if (response.status === 200) {
               </label>
               <div className="register-field">
                 <div className="form-field">
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Enter your full name"
-                    name="name"
-                    value={values.name}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                  />
+                  <input type="text" className="form-control" placeholder="Enter your full name" name="name" value={values.name} onChange={handleChange} onBlur={handleBlur} />
                 </div>
               </div>
 
@@ -302,15 +229,7 @@ if (response.status === 200) {
               </label>
               <div className="register-field">
                 <div className="form-field">
-                  <input
-                    type="email"
-                    className="form-control"
-                    placeholder="Enter your Email"
-                    name="email"
-                    value={values.email}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                  />
+                  <input type="email" className="form-control" placeholder="Enter your Email" name="email" value={values.email} onChange={handleChange} onBlur={handleBlur} />
                 </div>
               </div>
 
@@ -319,62 +238,37 @@ if (response.status === 200) {
                 Phone Number<span className="star">*</span>
               </label>
               <div className="register-field">
-                <div className="form-field" style={{ position: "relative" }}>
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setAnchorEl(e.currentTarget);
-                    }}
-                    className="mobile-button"
-                    type="button"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                    }}
-                  >
-                    <Flag
-                      code={selectedCountry.flag}
-                      className="country-flag me-1"
-                    />
-                    <span style={{ marginRight: "5px", fontSize: "small" }}>
+                <div className="form-field" style={{
+                position: "relative"
+              }}>
+                  <button onClick={e => {
+                  e.preventDefault();
+                  setAnchorEl(e.currentTarget);
+                }} className="mobile-button" type="button" style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6
+                }}>
+                    <Flag code={selectedCountry.flag} className="country-flag me-1" />
+                    <span style={{
+                    marginRight: "5px",
+                    fontSize: "small"
+                  }}>
                       {selectedCountry.flag} ({selectedCountry.code})
                     </span>
                     <AiFillCaretDown />
                   </button>
 
-                  <Menu
-                    anchorEl={anchorEl}
-                    open={Boolean(anchorEl)}
-                    onClose={() => setAnchorEl(null)}
-                  >
-                    {countries.map((country) => (
-                      <MenuItem
-                        key={country.code + country.flag}
-                        onClick={() => handleCountrySelect(country)}
-                      >
-                        <Flag
-                          code={country.flag}
-                          className="country-flag me-2"
-                        />
+                  <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
+                    {countries.map(country => <MenuItem key={country.code + country.flag} onClick={() => handleCountrySelect(country)}>
+                        <Flag code={country.flag} className="country-flag me-2" />
                         {country.name} ({country.code})
-                      </MenuItem>
-                    ))}
+                      </MenuItem>)}
                   </Menu>
 
-                  <input
-                    type="tel"
-                    className="form-control"
-                    ref={mobileInputRef}
-                    value={mobileNumber}
-                    onChange={handleMobileChange}
-                    onBlur={handleMobileBlur}
-                    placeholder="Enter your mobile number"
-                    style={{ paddingLeft: "120px" }}
-                    maxLength={15}
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                  />
+                  <input type="tel" className="form-control" ref={mobileInputRef} value={mobileNumber} onChange={handleMobileChange} onBlur={handleMobileBlur} placeholder="Enter your mobile number" style={{
+                  paddingLeft: "120px"
+                }} maxLength={15} inputMode="numeric" pattern="[0-9]*" />
                 </div>
                 {/* {mobileTouched &&
                   (mobileNumber.length < 7 || mobileNumber.length > 15) && (
@@ -390,74 +284,48 @@ if (response.status === 200) {
                 </label>
                 <div className="register-field">
                   <div className="form-field">
-                    <input
-                      type="text"
-                      className="form-control"
-                      placeholder="Enter your Company Name"
-                      value={company}
-                      onChange={(e) => setCompany(e.target.value)}
-                    />
+                    <input type="text" className="form-control" placeholder="Enter your Company Name" value={company} onChange={e => setCompany(e.target.value)} />
                   </div>
-                  {errors.company && (
-                    <p className="error-field-message">{errors.company}</p>
-                  )}
+                  {errors.company && <p className="error-field-message">{errors.company}</p>}
                 </div>
               </div>
 
               <div className="mb-3">
-                {successMessage && (
-                  <p style={{ color: "green", fontWeight: "bold" }}>
+                {successMessage && <p style={{
+                color: "green",
+                fontWeight: "bold"
+              }}>
                     {successMessage}
-                  </p>
-                )}
-                {errorMessage && (
-                  <p style={{ color: "red", fontWeight: "bold" }}>
+                  </p>}
+                {errorMessage && <p style={{
+                color: "red",
+                fontWeight: "bold"
+              }}>
                     {errorMessage}
-                  </p>
-                )}
+                  </p>}
                 <div className="form-check">
-                  <input
-                    className="form-check-input"
-                    type="checkbox"
-                    value=""
-                    id="flexCheckChecked"
-                     checked={isChecked} 
-                    onChange={handleCheckboxChange}
-                  />
-                  <label
-                    className="form-check-label"
-                    htmlFor="flexCheckChecked"
-                  >
+                  <input className="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked={isChecked} onChange={handleCheckboxChange} />
+                  <label className="form-check-label" htmlFor="flexCheckChecked">
                     By clicking on Submit, you acknowledge read our{" "}
-                    <span
-                      onClick={handlePrivacy}
-                      style={{
-                        textDecoration: "underline",
-                        cursor: "pointer",
-                        color: "#00AAEF",
-                      }}
-                    >
+                    <span onClick={handlePrivacy} style={{
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                    color: "#00AAEF"
+                  }}>
                       Privacy Notice
                     </span>{" "}
                     and
-                    <span
-                      onClick={handleTerms}
-                      style={{
-                        textDecoration: "underline",
-                        cursor: "pointer",
-                        color: "#00AAEF",
-                        paddingLeft: 5,
-                      }}
-                    >
+                    <span onClick={handleTerms} style={{
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                    color: "#00AAEF",
+                    paddingLeft: 5
+                  }}>
                       Terms & Conditions
                     </span>
                   </label>
                 </div>
-                <button
-                  type="button"
-                  className="submit-button"
-                  onClick={handleFormSubmit}
-                >
+                <button type="button" className="submit-button" onClick={handleFormSubmit}>
                   Submit
                 </button>
 
@@ -469,8 +337,6 @@ if (response.status === 200) {
           </div>
         </div>
       </div>
-    </>
-  );
+    </>;
 };
-
 export default CorporateContactUs;

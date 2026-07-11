@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config/api";
 import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Topbar from './Topbar';
@@ -15,14 +16,17 @@ import WorkshopEntries from './WorkshopEntries';
 import './Blogs.css';
 import { Menu, MenuItem, Button } from '@mui/material';
 import Flag from 'react-world-flags';
-import {AiFillCaretDown } from 'react-icons/ai';
+import { AiFillCaretDown } from 'react-icons/ai';
 import axios from "axios";
-import {MdKeyboardArrowRight} from 'react-icons/md';
+import { MdKeyboardArrowRight } from 'react-icons/md';
 import placeholderImage from '../../Assets/workshopplaceholder.webp';
-
 const SalWorkshop = () => {
-  const { slug } = useParams();
-  const { courseName } = useParams();
+  const {
+    slug
+  } = useParams();
+  const {
+    courseName
+  } = useParams();
   const [error, setError] = useState('');
   const [messageType, setMessageType] = useState('');
   const footerRef = useRef(null);
@@ -39,118 +43,185 @@ const SalWorkshop = () => {
     mobileNumber: "",
     timeZone: "",
     date: "",
-    courseName: "",
+    courseName: ""
   });
   const mobileInputRef = useRef(null);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedCountry, setSelectedCountry] = useState({
     code: '+1',
     flag: 'US',
-    name: 'United States',
+    name: 'United States'
   });
-
-   const countries = [
-    { name: 'India', code: '+91', flag: 'IN' },
-    { name: 'United States', code: '+1', flag: 'US' },
-    { name: 'United Kingdom', code: '+44', flag: 'GB' },
-    { name: 'Thailand', code: '+66', flag: 'TH' },
-    { name: 'Canada', code: '+1', flag: 'CA' },
-    { name: 'Australia', code: '+61', flag: 'AU' },
-    { name: 'Germany', code: '+49', flag: 'DE' },
-    { name: 'France', code: '+33', flag: 'FR' },
-    { name: 'United Arab Emirates', code: '+971', flag: 'AE' },
-    { name: 'Qatar', code: '+974', flag: 'QA' },
-    { name: 'Japan', code: '+81', flag: 'JP' },
-    { name: 'China', code: '+86', flag: 'CN' },
-    { name: 'Russia', code: '+7', flag: 'RU' },
-    { name: 'South Korea', code: '+82', flag: 'KR' },
-    { name: 'Brazil', code: '+55', flag: 'BR' },
-    { name: 'Mexico', code: '+52', flag: 'MX' },
-    { name: 'South Africa', code: '+27', flag: 'ZA' },
-    { name: 'Netherlands', code: '+31', flag: 'NL' }
-  ];
+  const countries = [{
+    name: 'India',
+    code: '+91',
+    flag: 'IN'
+  }, {
+    name: 'United States',
+    code: '+1',
+    flag: 'US'
+  }, {
+    name: 'United Kingdom',
+    code: '+44',
+    flag: 'GB'
+  }, {
+    name: 'Thailand',
+    code: '+66',
+    flag: 'TH'
+  }, {
+    name: 'Canada',
+    code: '+1',
+    flag: 'CA'
+  }, {
+    name: 'Australia',
+    code: '+61',
+    flag: 'AU'
+  }, {
+    name: 'Germany',
+    code: '+49',
+    flag: 'DE'
+  }, {
+    name: 'France',
+    code: '+33',
+    flag: 'FR'
+  }, {
+    name: 'United Arab Emirates',
+    code: '+971',
+    flag: 'AE'
+  }, {
+    name: 'Qatar',
+    code: '+974',
+    flag: 'QA'
+  }, {
+    name: 'Japan',
+    code: '+81',
+    flag: 'JP'
+  }, {
+    name: 'China',
+    code: '+86',
+    flag: 'CN'
+  }, {
+    name: 'Russia',
+    code: '+7',
+    flag: 'RU'
+  }, {
+    name: 'South Korea',
+    code: '+82',
+    flag: 'KR'
+  }, {
+    name: 'Brazil',
+    code: '+55',
+    flag: 'BR'
+  }, {
+    name: 'Mexico',
+    code: '+52',
+    flag: 'MX'
+  }, {
+    name: 'South Africa',
+    code: '+27',
+    flag: 'ZA'
+  }, {
+    name: 'Netherlands',
+    code: '+31',
+    flag: 'NL'
+  }];
   const resolvedTimeZone = window.userTimeZoneFromIP;
   const timeZoneAbbreviationMap = {
-    "Europe/Amsterdam": "CEST",  // Netherlands in daylight saving
-    "Europe/Berlin": "CEST",     // Germany in daylight saving
-    "America/Los_Angeles": "PDT", // United States (Pacific)
-    "America/New_York": "EDT",    // United States (Eastern)
-    "Asia/Kolkata": "IST",        // India
-    "Asia/Bangkok": "ICT",        // Thailand
-    "America/Toronto": "EDT",     // Canada
-    "Australia/Sydney": "AEST",   // Australia
-    "Europe/Paris": "CEST",       // France
-    "Asia/Dubai": "GST",          // United Arab Emirates
-    "Asia/Qatar": "AST",          // Qatar
-    "Asia/Tokyo": "JST",          // Japan
-    "Asia/Shanghai": "CST",       // China
-    "Europe/Moscow": "MSK",       // Russia
-    "Asia/Seoul": "KST",          // South Korea
-    "America/Sao_Paulo": "BRT",   // Brazil
-    "America/Mexico_City": "CDT", // Mexico
+    "Europe/Amsterdam": "CEST",
+    // Netherlands in daylight saving
+    "Europe/Berlin": "CEST",
+    // Germany in daylight saving
+    "America/Los_Angeles": "PDT",
+    // United States (Pacific)
+    "America/New_York": "EDT",
+    // United States (Eastern)
+    "Asia/Kolkata": "IST",
+    // India
+    "Asia/Bangkok": "ICT",
+    // Thailand
+    "America/Toronto": "EDT",
+    // Canada
+    "Australia/Sydney": "AEST",
+    // Australia
+    "Europe/Paris": "CEST",
+    // France
+    "Asia/Dubai": "GST",
+    // United Arab Emirates
+    "Asia/Qatar": "AST",
+    // Qatar
+    "Asia/Tokyo": "JST",
+    // Japan
+    "Asia/Shanghai": "CST",
+    // China
+    "Europe/Moscow": "MSK",
+    // Russia
+    "Asia/Seoul": "KST",
+    // South Korea
+    "America/Sao_Paulo": "BRT",
+    // Brazil
+    "America/Mexico_City": "CDT",
+    // Mexico
     "Africa/Johannesburg": "SAST" // South Africa
   };
-
   useEffect(() => {
     if (!courseName) return;
     const originalName = courseName.replace(/-/g, " ");
   }, [courseName]);
-
-  const handleCountrySelect = (country) => {
+  const handleCountrySelect = country => {
     setSelectedCountry(country);
     closeMenu();
     mobileInputRef.current?.focus();
   };
-
-  const openMenu = (event) => setAnchorEl(event.currentTarget);
+  const openMenu = event => setAnchorEl(event.currentTarget);
   const closeMenu = () => setAnchorEl(null);
-
   useEffect(() => {
     const fetchWorkshops = async () => {
       try {
-        const response = await axios.get('https://api.hachion.co/workshopschedule');
+        const response = await axios.get(`${API_BASE_URL}/workshopschedule`);
         setWorkshops(response.data);
-      } catch (error) {
-      }
+      } catch (error) {}
     };
     fetchWorkshops();
   }, []);
-
   const convertISTtoLocalTime = (date, time, timeZone = "Asia/Kolkata") => {
     // ... keep this unchanged ...
   };
-useEffect(() => {
-  fetch("https://api.country.is")
-    .then((res) => res.json())
-    .then((data) => {
+  useEffect(() => {
+    fetch("https://api.country.is").then(res => res.json()).then(data => {
       data.country_code = (data.country || "").toUpperCase();
       const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York";
       window.userTimeZoneFromIP = timeZone;
-
       const userCountryCode = data?.country_code || "US";
-      const matchedCountry = countries.find(
-        (c) => c.flag.toUpperCase() === userCountryCode.toUpperCase()
-      );
-      setSelectedCountry(matchedCountry || { name: "United States", code: "+1", flag: "US" });
-    })
-    .catch(() => {
+      const matchedCountry = countries.find(c => c.flag.toUpperCase() === userCountryCode.toUpperCase());
+      setSelectedCountry(matchedCountry || {
+        name: "United States",
+        code: "+1",
+        flag: "US"
+      });
+    }).catch(() => {
       window.userTimeZoneFromIP = "America/New_York";
-      setSelectedCountry({ name: "United States", code: "+1", flag: "US" });
+      setSelectedCountry({
+        name: "United States",
+        code: "+1",
+        flag: "US"
+      });
     });
-}, []);
-
-
+  }, []);
   const handleScrollToWorkshop = () => {
     if (workshopRef.current) {
-      workshopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      workshopRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
     }
   };
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = e => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
   };
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
     if (!formData.mobileNumber || !formData.fullName || !formData.emailId) {
       setError('Please fill all the details to register.');
@@ -161,7 +232,6 @@ useEffect(() => {
     setMessageType('');
     const currentDate = new Date().toISOString().split("T")[0];
     const timeZoneShort = timeZoneAbbreviationMap[resolvedTimeZone] || resolvedTimeZone || "IST";
-
     const updatedFormData = {
       ...formData,
       date: currentDate,
@@ -170,9 +240,8 @@ useEffect(() => {
       courseName: [formData.courseName || ""],
       country: selectedCountry.name
     };
-
     try {
-      const response = await axios.post("https://api.hachion.co/workshops", updatedFormData);
+      const response = await axios.post(`${API_BASE_URL}/workshops`, updatedFormData);
       setError("Registration for workshop done successfully");
       setMessageType('success');
     } catch (error) {
@@ -181,22 +250,20 @@ useEffect(() => {
       setMessageType('error');
     }
   };
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsSticky(false);
-          }
-        });
-      },
-      { rootMargin: '0px', threshold: 0.1 }
-    );
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setIsSticky(false);
+        }
+      });
+    }, {
+      rootMargin: '0px',
+      threshold: 0.1
+    });
     if (footerRef.current) {
       observer.observe(footerRef.current);
     }
@@ -209,52 +276,39 @@ useEffect(() => {
   useEffect(() => {
     const fetchWorkshop = async () => {
       try {
-        const response = await axios.get('https://api.hachion.co/workshopschedule');
+        const response = await axios.get(`${API_BASE_URL}/workshopschedule`);
         const workshops = response.data;
 
         // Recreate the slug to find the correct workshop
-        const found = workshops.find(w =>
-          w.title
-            .toLowerCase()
-            .replace(/&/g, 'and')
-            .replace(/[^a-z0-9\s-]/g, '')
-            .trim()
-            .replace(/\s+/g, '-') === slug
-        );
-
+        const found = workshops.find(w => w.title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-') === slug);
         setWorkshop(found);
       } catch (error) {
         console.error('Error fetching workshop:', error);
       }
     };
-
     fetchWorkshop();
   }, [slug]);
-
   if (!workshop) {
     return <p>Loading workshop...</p>;
   }
-  const formatDateWithOrdinal = (dateString) => {
-  const date = new Date(dateString);
-  const day = date.getDate();
-
-  const getOrdinalSuffix = (n) => {
-    const s = ["th", "st", "nd", "rd"];
-    const v = n % 100;
-    return s[(v - 20) % 10] || s[v] || s[0];
+  const formatDateWithOrdinal = dateString => {
+    const date = new Date(dateString);
+    const day = date.getDate();
+    const getOrdinalSuffix = n => {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return s[(v - 20) % 10] || s[v] || s[0];
+    };
+    const shortMonth = date.toLocaleString("en-US", {
+      month: "short"
+    });
+    return `${shortMonth} ${day}${getOrdinalSuffix(day)}`;
   };
-
-  const shortMonth = date.toLocaleString("en-US", { month: "short" }); 
-  return `${shortMonth} ${day}${getOrdinalSuffix(day)}`;
-};
-
   const formattedDate = formatDateWithOrdinal(workshop.date);
-  const handleImageError = (e) => {
+  const handleImageError = e => {
     e.target.src = placeholderImage;
   };
-
-  return (
-    <>
+  return <>
     <Helmet>
   <title>{workshop?.meta_title || "Hachion Workshop"}</title>
   <meta name="description" content={workshop?.meta_description || "Workshop description"} />
@@ -268,27 +322,18 @@ useEffect(() => {
             <nav aria-label="breadcrumb">
                 <ol className="breadcrumb">
                   <li className="breadcrumb-item">
-                    <a href="/">Home</a> <MdKeyboardArrowRight/> </li>
+                    <a href="/">Home</a> <MdKeyboardArrowRight /> </li>
                     <li className="breadcrumb-item">
-                    <a href="/workshop">Workshop</a> <MdKeyboardArrowRight/> </li>
+                    <a href="/workshop">Workshop</a> <MdKeyboardArrowRight /> </li>
                   <li className="breadcrumb-item active" aria-current="page">
                   {workshop?.title || workshop?.course_name || "Workshop Details"}
                   </li>
                 </ol>
               </nav>
               </div>
-      {workshop && (
-      <div className='course-top'>
+      {workshop && <div className='course-top'>
         <div className='about-banner'>
-            <img
-            src={workshop?.banner_image && workshop.banner_image.trim() !== ""
-                  ? `https://api.hachion.co/${workshop.banner_image}` 
-                  : Banner2}
-            alt="Workshop Banner"
-            onError={handleImageError}
-            className="d-block w-100"
-            onClick={handleScrollToWorkshop}
-          />
+            <img src={workshop?.banner_image && workshop.banner_image.trim() !== "" ? `${API_BASE_URL}/${workshop.banner_image}` : Banner2} alt="Workshop Banner" onError={handleImageError} className="d-block w-100" onClick={handleScrollToWorkshop} />
         </div>
         <h1 className='workshop-heading'>Join in {workshop.title}</h1>
         <div className='workshop-content'>
@@ -296,7 +341,9 @@ useEffect(() => {
           <div className='workshop-top'>
             <div className='workshop-left-content'>
               <h3 className='workshop-text'>Key Takeaways</h3>
-              <div className="qa-sub-content" dangerouslySetInnerHTML={{ __html: workshop?.content.trim() || "" }} />
+              <div className="qa-sub-content" dangerouslySetInnerHTML={{
+              __html: workshop?.content.trim() || ""
+            }} />
             </div>
             <div className='workshop-left-content'>
               <h3 className='workshop-text'>Workshop Details</h3>
@@ -310,17 +357,19 @@ useEffect(() => {
         <p>(4 Days a Week: Monday - Thursday)</p>
         <p>Time Duration: 1 Hour Daily</p>
       </div>
-      <div className="qa-sub-content" dangerouslySetInnerHTML={{ __html: workshop?.details.trim() || "" }} />
+      <div className="qa-sub-content" dangerouslySetInnerHTML={{
+              __html: workshop?.details.trim() || ""
+            }} />
             </div>
           </div>
         </div>
 
-      <div className='workshop-banner'onClick={handleScrollToWorkshop}>
+      <div className='workshop-banner' onClick={handleScrollToWorkshop}>
                     <p className='workshop-banner-content'>Register Now Before Seats Run Out !</p>
                     <button className='join' onClick={handleScrollToWorkshop}>Join Now</button>
                   </div>
         <WorkshopHighlights />
-        <WorkshopLearners page="course"/>
+        <WorkshopLearners page="course" />
         <div className='workshopfaq'>
         <WorkshopFAQ />
         </div>
@@ -332,89 +381,64 @@ useEffect(() => {
           <img className='workshop-reg-img' src={salreg} alt='' />
           <div>
           <div className='join-form'>
-            <div className="form-group col-10" style={{marginBottom: '20px'}}>
+            <div className="form-group col-10" style={{
+                    marginBottom: '20px'
+                  }}>
           <label htmlFor="inputName" className="form-label">
           Full Name<span className='star'>*</span>
           </label>
-          <input
-            id="query1"
-            type="text"
-            name="fullName"
-            value={formData.fullName}
-            onChange={handleChange}
-            className="form-control-query"
-            placeholder="Enter your name"
-          />
+          <input id="query1" type="text" name="fullName" value={formData.fullName} onChange={handleChange} className="form-control-query" placeholder="Enter your name" />
         </div>
-        <div className="form-group col-10" style={{marginBottom: '20px'}}>
+        <div className="form-group col-10" style={{
+                    marginBottom: '20px'
+                  }}>
           <label htmlFor="inputEmail" className="form-label">
             Email ID<span className='star'>*</span>
           </label>
-          <input
-            id="query1"
-            type="email"
-            name="emailId"
-          value={formData.emailId}
-          onChange={handleChange}
-            className="form-control-query"
-            placeholder="abc@gmail.com"
-          />
+          <input id="query1" type="email" name="emailId" value={formData.emailId} onChange={handleChange} className="form-control-query" placeholder="abc@gmail.com" />
         </div>
-<div className="form-group col-10" style={{ marginBottom: '20px' }}>
+                  <div className="form-group col-10" style={{
+                    marginBottom: '20px'
+                  }}>
   <label htmlFor="mobileNumber" className="form-label">
     Mobile Number <span className="star">*</span>
   </label>
 
-  <div className="input-wrapper" style={{ position: 'relative' }}>
-    <button
-      variant="text"
-      onClick={openMenu}
-      className='mobile-button'
-    >
+  <div className="input-wrapper" style={{
+                      position: 'relative'
+                    }}>
+    <button variant="text" onClick={openMenu} className='mobile-button'>
       <Flag code={selectedCountry.flag} className="country-flag me-1" />
-      <span style={{ marginRight: '5px' }}>{selectedCountry.code}</span>
+      <span style={{
+                          marginRight: '5px'
+                        }}>{selectedCountry.code}</span>
       <AiFillCaretDown />
     </button>
     <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={closeMenu}>
-      {countries.map((country) => (
-        <MenuItem key={country.code} onClick={() => handleCountrySelect(country)}>
+      {countries.map(country => <MenuItem key={country.code} onClick={() => handleCountrySelect(country)}>
           <Flag code={country.flag} className="country-flag me-2" />
           {country.name} ({country.code})
-        </MenuItem>
-      ))}
+        </MenuItem>)}
     </Menu>
-          <input
-            type="tel"
-            className="form-control-query"
-            id="query1"
-            name="mobileNumber"
-            value={formData.mobileNumber}
-            onChange={handleChange}
-            placeholder="Enter your mobile number"
-            style={{
-          paddingLeft: '100px',
-        }}
-          />
+          <input type="tel" className="form-control-query" id="query1" name="mobileNumber" value={formData.mobileNumber} onChange={handleChange} placeholder="Enter your mobile number" style={{
+                        paddingLeft: '100px'
+                      }} />
         </div>
       </div>
-          <div className='form-group col-10' style={{ position: 'relative' }}>
+          <div className='form-group col-10' style={{
+                    position: 'relative'
+                  }}>
             </div>
             </div>
-            {error && (
-  <div
-    style={{
-      color: messageType === 'success' ? 'green' : 'red',
-      marginBottom: '10px', fontWeight:'700'
-    }}
-  >
+            {error && <div style={{
+                  color: messageType === 'success' ? 'green' : 'red',
+                  marginBottom: '10px',
+                  fontWeight: '700'
+                }}>
     <p className={`form-message ${messageType === 'error' ? 'error-text' : 'success-text'}`}></p>
     {error}
-  </div>
-)}
-            <button
-              type="submit"
-              className="register-button"
-            >
+  </div>}
+            <button type="submit" className="register-button">
               Register
             </button>
             </div>
@@ -430,10 +454,8 @@ useEffect(() => {
         <Footer />
       </div>
       <StickyBar />
-      </div>)}
+      </div>}
       
-    </>
-  );
+    </>;
 };
-
 export default SalWorkshop;

@@ -1,0 +1,10 @@
+{
+  "name": "hachion-prerender",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot-doorway prerender service that serves crawlable og/twitter meta tags for /blogs/:category/:title to social media crawlers.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

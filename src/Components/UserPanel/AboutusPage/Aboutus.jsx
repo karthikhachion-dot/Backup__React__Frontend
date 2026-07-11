@@ -1,5 +1,8 @@
+import { API_BASE_URL } from "../../../config/api";
 // Aboutus.jsx (partial - only showing the relevant section with Team component)
 import React, { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
+import Canonical from "../../Common/Canonical";
 import "../Blogs.css";
 import Benefit from "../../../Assets/about1.webp";
 import whatwedo from "../../../Assets/about3.webp";
@@ -18,136 +21,111 @@ import Learners from "../HomePage/LearnerSection/Learners";
 import { TiTick } from "react-icons/ti";
 import { TbSlashes } from "react-icons/tb";
 import HomeFaq from "../HomeFaq";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import StatisticCard from "./components/StatisticCard";
 import FeatureCard from "./components/FeatureCard";
 import Founder from "./components/Founder";
 import Team from "./components/Team";
-
-const API_BASE = "https://api.hachion.co";
-
-const statistics = [
-  {
-    image: data1,
-    number: "200K",
-    label: "FOREIGN FOLLOWERS",
-    alt: "FOREIGN FOLLOWERS",
-  },
-  {
-    image: data2,
-    number: "50K+",
-    label: "STUDENTS ENROLLED",
-    alt: "STUDENTS ENROLLED",
-  },
-  {
-    image: data3,
-    number: "1000+",
-    label: "CERTIFIED TEACHERS",
-    alt: "CERTIFIED TEACHERS",
-  },
-  {
-    image: data4,
-    number: "45K+",
-    label: "COMPLETE COURSES",
-    alt: "COMPLETE COURSES",
-  },
-];
-
-const featurecard = [
-  {
-    img: feat1,
-    title: "Flexible Learning",
-    desc: "Learn anytime, anywhere with live online classes.",
-    alt: "Flexible Learning Icon",
-  },
-  {
-    img: feat2,
-    title: "Expert Trainers",
-    desc: "Train with certified professionals from the industry.",
-    alt: "Expert Trainers Icon",
-  },
-  {
-    img: feat3,
-    title: "Hands-On Practice",
-    desc: "Gain real skills through practical, project-based learning.",
-    alt: "Hands-On Practice Icon",
-  },
-  {
-    img: feat4,
-    title: "Career Support",
-    desc: "Get resume, interview, and placement assistance.",
-    alt: "Career Support Icon",
-  },
-  {
-    img: feat5,
-    title: "24/7 Assistance",
-    desc: "Receive round-the-clock learner support.",
-    alt: "24/7 Assistance Icon",
-  },
-  {
-    img: feat6,
-    title: "Proven Results",
-    desc: "Thousands of learners placed in top global companies.",
-    alt: "Proven Results Icon",
-  },
-];
-
+const API_BASE = `${API_BASE_URL}`;
+const statistics = [{
+  image: data1,
+  number: "200K",
+  label: "FOREIGN FOLLOWERS",
+  alt: "FOREIGN FOLLOWERS"
+}, {
+  image: data2,
+  number: "50K+",
+  label: "STUDENTS ENROLLED",
+  alt: "STUDENTS ENROLLED"
+}, {
+  image: data3,
+  number: "1000+",
+  label: "CERTIFIED TEACHERS",
+  alt: "CERTIFIED TEACHERS"
+}, {
+  image: data4,
+  number: "45K+",
+  label: "COMPLETE COURSES",
+  alt: "COMPLETE COURSES"
+}];
+const featurecard = [{
+  img: feat1,
+  title: "Flexible Learning",
+  desc: "Learn anytime, anywhere with live online classes.",
+  alt: "Flexible Learning Icon"
+}, {
+  img: feat2,
+  title: "Expert Trainers",
+  desc: "Train with certified professionals from the industry.",
+  alt: "Expert Trainers Icon"
+}, {
+  img: feat3,
+  title: "Hands-On Practice",
+  desc: "Gain real skills through practical, project-based learning.",
+  alt: "Hands-On Practice Icon"
+}, {
+  img: feat4,
+  title: "Career Support",
+  desc: "Get resume, interview, and placement assistance.",
+  alt: "Career Support Icon"
+}, {
+  img: feat5,
+  title: "24/7 Assistance",
+  desc: "Receive round-the-clock learner support.",
+  alt: "24/7 Assistance Icon"
+}, {
+  img: feat6,
+  title: "Proven Results",
+  desc: "Thousands of learners placed in top global companies.",
+  alt: "Proven Results Icon"
+}];
 const Aboutus = () => {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("All");
   const [employees, setEmployees] = useState([]);
   const [isLoadingTeam, setIsLoadingTeam] = useState(false);
   const [teamError, setTeamError] = useState("");
-
-  const filteredMembers =
-    activeTab === "All"
-      ? employees
-      : employees.filter(
-          (member) =>
-            member.department &&
-            member.department.toLowerCase() === activeTab.toLowerCase()
-        );
-
+  const filteredMembers = activeTab === "All" ? employees : employees.filter(member => member.department && member.department.toLowerCase() === activeTab.toLowerCase());
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
   useEffect(() => {
     setIsLoadingTeam(true);
     setTeamError("");
-
-    axios
-      .get(`${API_BASE}/employees`)
-      .then((res) => {
-        setEmployees(res.data || []);
-      })
-      .catch((err) => {
-        console.error(err);
-        setTeamError("Failed to load team members");
-      })
-      .finally(() => setIsLoadingTeam(false));
+    axios.get(`${API_BASE}/employees`).then(res => {
+      setEmployees(res.data || []);
+    }).catch(err => {
+      console.error(err);
+      setTeamError("Failed to load team members");
+    }).finally(() => setIsLoadingTeam(false));
   }, []);
-
-  const getEmployeeImageUrl = (companyImage) => {
+  const getEmployeeImageUrl = companyImage => {
     if (!companyImage) return null;
-
-    if (
-      companyImage.startsWith("http://") ||
-      companyImage.startsWith("https://")
-    ) {
+    if (companyImage.startsWith("http://") || companyImage.startsWith("https://")) {
       return companyImage;
     }
-
-    const clean = companyImage.startsWith("/")
-      ? companyImage.substring(1)
-      : companyImage;
-
-    return `https://api.hachion.co/uploads/test/employee_company_logo/${clean}`;
+    const clean = companyImage.startsWith("/") ? companyImage.substring(1) : companyImage;
+    return `${API_BASE_URL}/uploads/prod/employee_company_logo/${clean}`;
   };
-
-  return (
-    <>
+  return <>
+      <Canonical path="/aboutus" />
+      <Helmet>
+        <title>About Hachion | Online IT Certification Training</title>
+        <meta name="description" content="Learn about Hachion, an online learning platform offering industry-recognized IT certification courses authored by expert instructors." />
+        <meta property="og:title" content="About Hachion | Online IT Certification Training" />
+        <meta property="og:description" content="Learn about Hachion, an online learning platform offering industry-recognized IT certification courses." />
+        <meta name="robots" content="index, follow" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.hachion.co" },
+              { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://www.hachion.co/aboutus" }
+            ]
+          })}
+        </script>
+      </Helmet>
       <div className="instructor-profile-banner">
         <h1 className="instructor-profile-title">ABOUT US</h1>
         <nav aria-label="breadcrumb">
@@ -155,10 +133,7 @@ const Aboutus = () => {
             <li className="instructor-breadcrumb-item">
               <a href="/">Home</a> <TbSlashes color="#00aeef" />
             </li>
-            <li
-              className="instructor-breadcrumb-item active"
-              aria-current="page"
-            >
+            <li className="instructor-breadcrumb-item active" aria-current="page">
               About us
             </li>
           </ol>
@@ -167,12 +142,7 @@ const Aboutus = () => {
 
       <div className="instructor-banner container">
         {/* Left side content (image) */}
-        <img
-          className="corporate-image"
-          src={Benefit}
-          alt="Benefit banner"
-          fetchpriority="high"
-        />
+        <img className="corporate-image" src={Benefit} alt="Benefit banner" fetchpriority="high" width="568" height="610" />
 
         {/* Right side text */}
         <div className="home-content">
@@ -205,19 +175,14 @@ const Aboutus = () => {
             </div>
           </div>
 
-          <button
-            className="home-start-button"
-            onClick={() => navigate("/courses")}
-          >
+          <Link className="home-start-button" to="/courses">
             Start Learning Today
-          </button>
+          </Link>
         </div>
       </div>
 
       <div className="about-statistics container">
-        {statistics.map((stat, idx) => (
-          <StatisticCard key={idx} {...stat} />
-        ))}
+        {statistics.map((stat, idx) => <StatisticCard key={idx} {...stat} />)}
       </div>
 
       <div className="home-faq-banner container">
@@ -227,9 +192,7 @@ const Aboutus = () => {
           helping you grow with real-world skills and expert support.
         </p>
         <div className="about-card-row">
-          {featurecard.map((inst, idx) => (
-            <FeatureCard key={idx} {...inst} />
-          ))}
+          {featurecard.map((inst, idx) => <FeatureCard key={idx} {...inst} />)}
         </div>
       </div>
 
@@ -264,32 +227,18 @@ const Aboutus = () => {
         </div>
 
         {/* Right side image */}
-        <img
-          className="corporate-image"
-          src={whatwedo}
-          alt="what we do banner"
-          fetchpriority="high"
-        />
+        <img className="corporate-image" src={whatwedo} alt="what we do banner" fetchpriority="high" width="736" height="552" />
       </div>
 
       <Learners page="about" />
 
       {/* Team section - Using the Team component with props */}
-      <Team
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        filteredMembers={filteredMembers}
-        isLoadingTeam={isLoadingTeam}
-        teamError={teamError}
-        getEmployeeImageUrl={getEmployeeImageUrl}
-      />
+      <Team activeTab={activeTab} setActiveTab={setActiveTab} filteredMembers={filteredMembers} isLoadingTeam={isLoadingTeam} teamError={teamError} getEmployeeImageUrl={getEmployeeImageUrl} />
 
       {/* Founder section */}
       <Founder founder={founder} />
 
       <HomeFaq />
-    </>
-  );
+    </>;
 };
-
 export default Aboutus;

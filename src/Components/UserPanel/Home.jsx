@@ -2,10 +2,13 @@ import React, { useEffect, lazy, Suspense } from 'react';
 import { Helmet } from "react-helmet-async";
 import { useLocation } from 'react-router-dom';
 import { FaArrowUp } from 'react-icons/fa';
-import PopupBanner from "./PopupBanner";
+import Canonical from "../Common/Canonical";
 import Banner from './HomePage/HomeBannerSection/Banner';
 
 // 🔥 Lazy loaded components (performance optimization)
+// Popup already defers its own data fetch/mount timing (idle/scroll/4s);
+// lazy-loading the import too means its code isn't in the initial bundle.
+const PopupBanner = lazy(() => import('./PopupBanner'));
 const Association = lazy(() => import('./Association'));
 const TrainingEvents = lazy(() => import('./HomePage/TrainingSection/TrainingEvents'));
 const TeensEvents = lazy(() => import('./HomePage/TeenSection/TeensEvents'));
@@ -42,6 +45,7 @@ export const Home = () => {
 
   return (
     <>
+      <Canonical path="/" />
       <Helmet>
         <title>Online IT Training: Get Certified, Find Your Dream Job</title>
           <meta
@@ -59,7 +63,6 @@ export const Home = () => {
         <meta property="og:title" content="Online IT Training: Get Certified, Find Your Dream Job" />
         <meta property="og:description" content="Learn online with the best courses at Hachion." />
         <meta property="og:image" content="/Hachion-logo.png" />
-        <link rel="canonical" href="https://www.hachion.co/" />
 
         {/* Organization Schema */}
         <script type="application/ld+json">
@@ -239,34 +242,63 @@ export const Home = () => {
       </Helmet>
 
       <div className='home-background'>
-        <PopupBanner />
+        <Suspense fallback={null}>
+          <PopupBanner />
+        </Suspense>
 
         <main id="main-content">
           {/* 🔥 Load Banner first for performance */}
           <Banner />
 
-          {/* 🔥 Lazy loaded content */}
+          {/* 🔥 Lazy loaded content — each section gets its own Suspense
+              boundary so React can commit/paint it as soon as ITS chunk
+              arrives, instead of all 12 sections waiting on the single
+              slowest chunk and then rendering together in one synchronous
+              burst (measured via Lighthouse to be a major contributor to
+              this page's Total Blocking Time). */}
           <Suspense fallback={<div style={{ height: "200px" }} />}>
             <Association />
-            <Trending />
-            <TeensEvents />
-
-            <div id="upcoming-events">
-              <TrainingEvents />
-            </div>
-
-            <Corporate />
-            <WhyChoose />
-            <LimitedDeals />
-            <MeetInstructorBanner />
-            <ShareKnowledgeBanner />
-            <RecentEntries />
-            <Learners page="home" />
-            <HomeFaq />
-
-            {/* Optional */}
-            {/* <QueryFormWidget /> */}
           </Suspense>
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <Trending />
+          </Suspense>
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <TeensEvents />
+          </Suspense>
+
+          <div id="upcoming-events">
+            <Suspense fallback={<div style={{ height: "200px" }} />}>
+              <TrainingEvents />
+            </Suspense>
+          </div>
+
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <Corporate />
+          </Suspense>
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <WhyChoose />
+          </Suspense>
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <LimitedDeals />
+          </Suspense>
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <MeetInstructorBanner />
+          </Suspense>
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <ShareKnowledgeBanner />
+          </Suspense>
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <RecentEntries />
+          </Suspense>
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <Learners page="home" />
+          </Suspense>
+          <Suspense fallback={<div style={{ height: "200px" }} />}>
+            <HomeFaq />
+          </Suspense>
+
+          {/* Optional */}
+          {/* <QueryFormWidget /> */}
         </main>
 
         {/* Scroll button (optional - currently disabled) */}

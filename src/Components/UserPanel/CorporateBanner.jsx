@@ -25,6 +25,8 @@ const CorporateBanner = () => {
               src={CorporatePeople}
               alt="Corporate People banner"
               fetchpriority="high"
+              width="811"
+              height="569"
             />
           </div>
           {showPopup && <CorporateTrainingForm onClose={() => setShowPopup(false)} />}

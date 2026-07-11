@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config/api";
 import React, { useEffect } from "react";
 import { useState } from "react";
 import { IoIosArrowForward } from "react-icons/io";
@@ -32,30 +33,32 @@ import Switch from "@mui/material/Switch";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import AdminPagination from "./AdminPagination";
 import dayjs from "dayjs";
-
-const StyledTableCell = styled(TableCell)(({ theme }) => ({
+const StyledTableCell = styled(TableCell)(({
+  theme
+}) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: "#00AEEF",
     color: theme.palette.common.white,
-    borderRight: "1px solid white", // Add vertical lines
-    padding: '3px 5px',
+    borderRight: "1px solid white",
+    // Add vertical lines
+    padding: '3px 5px'
   },
   [`&.${tableCellClasses.body}`]: {
     fontSize: 14,
     padding: '3px 4px',
-    borderRight: "1px solid #e0e0e0", // Add vertical lines for body rows
-  },
+    borderRight: "1px solid #e0e0e0" // Add vertical lines for body rows
+  }
 }));
-
-const StyledTableRow = styled(TableRow)(({ theme }) => ({
+const StyledTableRow = styled(TableRow)(({
+  theme
+}) => ({
   "&:nth-of-type(odd)": {
-    backgroundColor: theme.palette.action.hover,
+    backgroundColor: theme.palette.action.hover
   },
   "&:last-child td, &:last-child th": {
-    border: 0,
-  },
+    border: 0
+  }
 }));
-
 export default function Other() {
   const [searchTerm, setSearchTerm] = useState("");
   const [showAddCourse, setShowAddCourse] = useState(false);
@@ -71,7 +74,7 @@ export default function Other() {
     home_banner_image: "",
     path: "",
     status: "Enabled",
-    home_status: "Enabled",
+    home_status: "Enabled"
   });
   const [bannerData, setBannerData] = useState({
     banner_image: "",
@@ -79,38 +82,31 @@ export default function Other() {
     path: "",
     date: currentDate,
     status: "",
-    home_status: "",
+    home_status: ""
   });
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  
+
   // ADD: State for checkbox selection
   const [selectedIds, setSelectedIds] = useState([]);
   const [selectAll, setSelectAll] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-
-  const handlePageChange = (page) => {
+  const handlePageChange = page => {
     setCurrentPage(page);
     window.scrollTo(0, window.scrollY);
   };
-
-  const handleRowsPerPageChange = (rows) => {
+  const handleRowsPerPageChange = rows => {
     setRowsPerPage(rows);
     setCurrentPage(1);
   };
-
-  const displayedCourse = filteredBanner.slice(
-    (currentPage - 1) * rowsPerPage,
-    currentPage * rowsPerPage
-  );
-
+  const displayedCourse = filteredBanner.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);
   useEffect(() => {
     setCurrentPage(1);
   }, [searchTerm]);
 
   // ADD: Handle Select All checkbox
-  const handleSelectAll = (event) => {
+  const handleSelectAll = event => {
     if (event.target.checked) {
       const allIds = displayedCourse.map(item => item.banner_id);
       setSelectedIds(allIds);
@@ -122,7 +118,7 @@ export default function Other() {
   };
 
   // ADD: Handle individual checkbox
-  const handleSelectOne = (banner_id) => {
+  const handleSelectOne = banner_id => {
     if (selectedIds.includes(banner_id)) {
       setSelectedIds(selectedIds.filter(selectedId => selectedId !== banner_id));
       setSelectAll(false);
@@ -139,51 +135,43 @@ export default function Other() {
   // ADD: Update selectAll state when page changes
   useEffect(() => {
     const allCurrentPageIds = displayedCourse.map(item => item.banner_id);
-    const allSelected = allCurrentPageIds.length > 0 &&
-      allCurrentPageIds.every(id => selectedIds.includes(id));
+    const allSelected = allCurrentPageIds.length > 0 && allCurrentPageIds.every(id => selectedIds.includes(id));
     setSelectAll(allSelected);
   }, [currentPage, displayedCourse, selectedIds]);
-
   const handleFileChange = (e, imageType) => {
-    setBannerData((prev) => ({
+    setBannerData(prev => ({
       ...prev,
-      [imageType]: e.target.files[0],
+      [imageType]: e.target.files[0]
     }));
   };
-  
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setEditedData((prev) => ({
+  const handleInputChange = e => {
+    const {
+      name,
+      value
+    } = e.target;
+    setEditedData(prev => ({
       ...prev,
-      [name]: value,
+      [name]: value
     }));
   };
-
   const handleEditFileChange = (e, imageType) => {
     const file = e.target.files[0];
-    setEditedData((prev) => ({
+    setEditedData(prev => ({
       ...prev,
-      [imageType]: e.target.files[0],
+      [imageType]: e.target.files[0]
     }));
   };
-
   useEffect(() => {
-    const filtered = banner.filter(
-      (item) =>
-        item?.path?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        item?.date?.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const filtered = banner.filter(item => item?.path?.toLowerCase().includes(searchTerm.toLowerCase()) || item?.date?.toLowerCase().includes(searchTerm.toLowerCase()));
     setFilteredBanner(filtered);
   }, [searchTerm, banner]);
-
   const handleClose = () => {
     setOpen(false);
   };
-
   useEffect(() => {
     const fetchBanner = async () => {
       try {
-        const response = await axios.get("https://api.hachion.co/banner");
+        const response = await axios.get(`${API_BASE_URL}/banner`);
         console.log(response.data);
         setBanner(response.data);
         setFilteredBanner(response.data);
@@ -202,29 +190,21 @@ export default function Other() {
       setTimeout(() => setErrorMessage(""), 3000);
       return;
     }
-
     const confirmMessage = `Are you sure you want to delete ${selectedIds.length} selected ${selectedIds.length === 1 ? 'banner' : 'banners'}?`;
-
     if (window.confirm(confirmMessage)) {
       try {
         // Delete all selected banners
-        const deletePromises = selectedIds.map(banner_id =>
-          axios.delete(`https://api.hachion.co/banner/delete/${banner_id}`)
-        );
-
+        const deletePromises = selectedIds.map(banner_id => axios.delete(`${API_BASE_URL}/banner/delete/${banner_id}`));
         await Promise.all(deletePromises);
 
         // Update state
         const updatedBanner = banner.filter(item => !selectedIds.includes(item.banner_id));
         setBanner(updatedBanner);
         setFilteredBanner(updatedBanner);
-
         setSelectedIds([]);
         setSelectAll(false);
-
         setSuccessMessage(`✅ ${selectedIds.length} ${selectedIds.length === 1 ? 'banner' : 'banners'} deleted successfully`);
         setErrorMessage("");
-
         setTimeout(() => {
           setSuccessMessage("");
         }, 6000);
@@ -240,7 +220,7 @@ export default function Other() {
   };
 
   // UPDATED: handleDeleteConfirmation function
-  const handleDeleteConfirmation = (banner_id) => {
+  const handleDeleteConfirmation = banner_id => {
     let idsToDelete = selectedIds;
 
     // If a specific banner_id is provided (single delete), use that
@@ -253,23 +233,16 @@ export default function Other() {
       alert("Please select at least one banner to delete.");
       return;
     }
-
-    const confirmMessage = banner_id 
-      ? "Are you sure you want to delete this banner?"
-      : `Are you sure you want to delete ${idsToDelete.length} selected ${idsToDelete.length === 1 ? 'banner' : 'banners'}?`;
-
+    const confirmMessage = banner_id ? "Are you sure you want to delete this banner?" : `Are you sure you want to delete ${idsToDelete.length} selected ${idsToDelete.length === 1 ? 'banner' : 'banners'}?`;
     if (window.confirm(confirmMessage)) {
       handleDelete(idsToDelete);
     }
   };
 
   // UPDATED: handleDelete function to handle both single and bulk delete
-  const handleDelete = async (ids) => {
+  const handleDelete = async ids => {
     try {
-      const deletePromises = ids.map(banner_id =>
-        axios.delete(`https://api.hachion.co/banner/delete/${banner_id}`)
-      );
-
+      const deletePromises = ids.map(banner_id => axios.delete(`${API_BASE_URL}/banner/delete/${banner_id}`));
       await Promise.all(deletePromises);
 
       // Update state
@@ -280,10 +253,8 @@ export default function Other() {
       // Remove from selectedIds
       setSelectedIds(prev => prev.filter(id => !ids.includes(id)));
       setSelectAll(false);
-
       setSuccessMessage(`✅ ${ids.length} ${ids.length === 1 ? 'banner' : 'banners'} deleted successfully`);
       setErrorMessage("");
-
       setTimeout(() => {
         setSuccessMessage("");
       }, 5000);
@@ -294,80 +265,52 @@ export default function Other() {
       setTimeout(() => setErrorMessage(""), 5000);
     }
   };
-
   const handleSave = async () => {
     try {
       const formDataToSend = new FormData();
       const jsonData = {
         status: editedData.status,
         home_status: editedData.home_status,
-        path: editedData.path,
+        path: editedData.path
       };
       console.log("bannerdata", jsonData);
-      formDataToSend.append(
-        "banner",
-        new Blob([JSON.stringify(jsonData)], { type: "application/json" })
-      );
+      formDataToSend.append("banner", new Blob([JSON.stringify(jsonData)], {
+        type: "application/json"
+      }));
       console.log(editedData);
-      
-      if (
-        editedData.banner_image instanceof File &&
-        editedData.banner_image !== ""
-      ) {
+      if (editedData.banner_image instanceof File && editedData.banner_image !== "") {
         formDataToSend.append("banner_image", editedData.banner_image);
       } else {
         formDataToSend.append("banner_image", "");
       }
-
-      if (
-        editedData.home_banner_image instanceof File &&
-        editedData.home_banner_image !== ""
-      ) {
-        formDataToSend.append(
-          "home_banner_image",
-          editedData.home_banner_image
-        );
+      if (editedData.home_banner_image instanceof File && editedData.home_banner_image !== "") {
+        formDataToSend.append("home_banner_image", editedData.home_banner_image);
       } else {
         formDataToSend.append("home_banner_image", "");
       }
-
       console.log("FormData Entries:");
       for (let pair of formDataToSend.entries()) {
         console.log(pair[0], pair[1]);
       }
-
-      const response = await axios.put(
-        `https://api.hachion.co/banner/update/${editedData.banner_id}`,
-        formDataToSend,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
+      const response = await axios.put(`${API_BASE_URL}/banner/update/${editedData.banner_id}`, formDataToSend, {
+        headers: {
+          "Content-Type": "multipart/form-data"
         }
-      );
+      });
       console.log(response.data);
-      
-      setFilteredBanner((prev) =>
-        prev.map((curr) =>
-          curr.banner_id === editedData.banner_id
-            ? { ...curr, ...editedData }
-            : curr
-        )
-      );
-
+      setFilteredBanner(prev => prev.map(curr => curr.banner_id === editedData.banner_id ? {
+        ...curr,
+        ...editedData
+      } : curr));
       setMessage("Banner updated successfully!");
       setTimeout(() => setMessage(""), 5000);
       setOpen(false);
     } catch (error) {
-      console.error(
-        "Error updating banner:",
-        error.response?.data || error.message
-      );
+      console.error("Error updating banner:", error.response?.data || error.message);
       setMessage("Error updating Banner.");
     }
   };
-
-  const handleClickOpen = (row) => {
+  const handleClickOpen = row => {
     setEditedData({
       ...row,
       home_status: row.home_status?.toLowerCase() === "disabled" ? "Disabled" : "Enabled",
@@ -375,18 +318,19 @@ export default function Other() {
     });
     setOpen(true);
   };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setBannerData((prevData) => ({
+  const handleChange = e => {
+    const {
+      name,
+      value
+    } = e.target;
+    setBannerData(prevData => ({
       ...prevData,
-      [name]: value,
+      [name]: value
     }));
   };
-
   const fetchBanners = async () => {
     try {
-      const response = await axios.get("https://api.hachion.co/banner");
+      const response = await axios.get(`${API_BASE_URL}/banner`);
       setFilteredBanner(response.data);
       setSelectedIds([]); // Reset selection when refreshing
       setSelectAll(false);
@@ -394,41 +338,24 @@ export default function Other() {
       console.error("Error fetching banners:", error);
     }
   };
-
   const handleSubmit = async (e, actionType) => {
     e.preventDefault();
-
-    if (
-      actionType === "banner" &&
-      (!bannerData.banner_image || bannerData.banner_image === "")
-    ) {
+    if (actionType === "banner" && (!bannerData.banner_image || bannerData.banner_image === "")) {
       alert("Please select a file before submitting.");
       return;
     }
-
-    if (
-      actionType === "homeBanner" &&
-      (!bannerData ||
-        !bannerData.home_banner_image ||
-        bannerData.home_banner_image === undefined ||
-        bannerData.home_banner_image === null)
-    ) {
+    if (actionType === "homeBanner" && (!bannerData || !bannerData.home_banner_image || bannerData.home_banner_image === undefined || bannerData.home_banner_image === null)) {
       alert("Please select a file before submitting.");
       return;
     }
-
     console.log("Validation triggered!");
-
-    console.log(
-      "Type of bannerData.home_banner_image:",
-      typeof bannerData?.home_banner_image
-    );
+    console.log("Type of bannerData.home_banner_image:", typeof bannerData?.home_banner_image);
     console.log("Banner Image Value:", bannerData?.home_banner_image);
     const formDataToSend = new FormData();
     const currentDate = new Date().toISOString().split("T")[0];
     const jsonData = {
       date: currentDate,
-      path: bannerData.path,
+      path: bannerData.path
     };
     if (actionType === "banner" && bannerData.banner_image) {
       formDataToSend.append("banner_image", bannerData.banner_image);
@@ -437,17 +364,11 @@ export default function Other() {
       formDataToSend.append("home_banner_image", bannerData.home_banner_image);
       jsonData.home_status = "Enabled";
     }
-    
-    formDataToSend.append(
-      "banner",
-      new Blob([JSON.stringify(jsonData)], { type: "application/json" })
-    );
-
+    formDataToSend.append("banner", new Blob([JSON.stringify(jsonData)], {
+      type: "application/json"
+    }));
     try {
-      const response = await axios.post(
-        "https://api.hachion.co/banner/add",
-        formDataToSend
-      );
+      const response = await axios.post(`${API_BASE_URL}/banner/add`, formDataToSend);
       console.log(response.data);
       if (response.status === 201) {
         alert("Banner added successfully!");
@@ -455,26 +376,16 @@ export default function Other() {
         setShowAddCourse(false);
       }
     } catch (error) {
-      console.error(
-        "Error submitting banner:",
-        error.response?.data || error.message
-      );
-      alert(
-        `Error: ${error.response?.data?.message || "Something went wrong!"}`
-      );
+      console.error("Error submitting banner:", error.response?.data || error.message);
+      alert(`Error: ${error.response?.data?.message || "Something went wrong!"}`);
     }
   };
-
   const handleAddTrendingCourseClick = () => {
     setShowAddCourse(true);
   };
-  
-  const capitalize = (s) => s && s.charAt(0).toUpperCase() + s.slice(1);
-
-  return (
-    <>
-      {showAddCourse ? (
-        <div className="course-category">
+  const capitalize = s => s && s.charAt(0).toUpperCase() + s.slice(1);
+  return <>
+      {showAddCourse ? <div className="course-category">
           <nav aria-label="breadcrumb">
             <ol className="breadcrumb">
               <li className="breadcrumb-item">
@@ -490,30 +401,22 @@ export default function Other() {
           </nav>
           <div className="category">
             <div className="category-header">
-              <p style={{ marginBottom: 0 }}>Add Banner </p>
+              <p style={{
+            marginBottom: 0
+          }}>Add Banner </p>
             </div>
             <form encType="multipart/form-data">
               <div>
                 <div className="course-details">
                   <div className="col">
                     <label className="form-label">Banner popup Image (max-width=800px, max-height=500px)</label>
-                    <input
-                      type="file"
-                      className="schedule-input"
-                      accept="image/*"
-                      name="banner_image"
-                      onChange={(e) => handleFileChange(e, "banner_image")}
-                      required
-                    />
+                    <input type="file" className="schedule-input" accept="image/*" name="banner_image" onChange={e => handleFileChange(e, "banner_image")} required />
                   </div>
-                  <div
-                    className="update"
-                    style={{ display: "flex", justifyContent: "center" }}
-                  >
-                    <button
-                      className="submit-btn"
-                      onClick={(e) => handleSubmit(e, "banner")}
-                    >
+                  <div className="update" style={{
+                display: "flex",
+                justifyContent: "center"
+              }}>
+                    <button className="submit-btn" onClick={e => handleSubmit(e, "banner")}>
                       Upload
                     </button>
                   </div>
@@ -523,33 +426,17 @@ export default function Other() {
                     <label className="form-label">
                       Home Banner Image (width=1440px, height=450px)
                     </label>
-                    <input
-                      type="file"
-                      className="schedule-input"
-                      accept="image/*"
-                      name="home_banner_image"
-                      onChange={(e) => handleFileChange(e, "home_banner_image")}
-                      required
-                    />
+                    <input type="file" className="schedule-input" accept="image/*" name="home_banner_image" onChange={e => handleFileChange(e, "home_banner_image")} required />
                   </div>
                   <div className="col">
                     <label className="form-label">Path (URL)</label>
-                    <input
-                      type="link"
-                      className="schedule-input"
-                      name="path"
-                      value={bannerData?.path ?? ""}
-                      onChange={handleChange}
-                    />
+                    <input type="link" className="schedule-input" name="path" value={bannerData?.path ?? ""} onChange={handleChange} />
                   </div>
-                  <div
-                    className="update"
-                    style={{ display: "flex", justifyContent: "center" }}
-                  >
-                    <button
-                      className="submit-btn"
-                      onClick={(e) => handleSubmit(e, "homeBanner")}
-                    >
+                  <div className="update" style={{
+                display: "flex",
+                justifyContent: "center"
+              }}>
+                    <button className="submit-btn" onClick={e => handleSubmit(e, "homeBanner")}>
                       Upload
                     </button>
                   </div>
@@ -557,127 +444,100 @@ export default function Other() {
               </div>
             </form>
           </div>
-        </div>
-      ) : (
-        <div>
+        </div> : <div>
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <div className="course-category">
               <div className="category">
                 <div className="category-header">
-                  <p style={{ marginBottom: 0 }}>Banner</p>
+                  <p style={{
+                marginBottom: 0
+              }}>Banner</p>
                 </div>
                 
                 {/* ADD: Success and Error Messages */}
-                {successMessage && <div style={{ color: "green", fontWeight: "bold", textAlign: "center", marginTop: "10px" }}>{successMessage}</div>}
-                {errorMessage && <div style={{ color: "red", fontWeight: "bold", textAlign: "center", marginTop: "10px" }}>{errorMessage}</div>}
+                {successMessage && <div style={{
+              color: "green",
+              fontWeight: "bold",
+              textAlign: "center",
+              marginTop: "10px"
+            }}>{successMessage}</div>}
+                {errorMessage && <div style={{
+              color: "red",
+              fontWeight: "bold",
+              textAlign: "center",
+              marginTop: "10px"
+            }}>{errorMessage}</div>}
                 
                 <div className="date-schedule">
                   Start Date
-                  <DatePicker
-                    selected={startDate}
-                    onChange={(date) => setStartDate(date)}
-                    isClearable
-                    sx={{
-                      "& .MuiIconButton-root": { color: "#00aeef" },
-                    }}
-                  />
+                  <DatePicker selected={startDate} onChange={date => setStartDate(date)} isClearable sx={{
+                "& .MuiIconButton-root": {
+                  color: "#00aeef"
+                }
+              }} />
                   End Date
-                  <DatePicker
-                    selected={endDate}
-                    onChange={(date) => setEndDate(date)}
-                    isClearable
-                    sx={{
-                      "& .MuiIconButton-root": { color: "#00aeef" },
-                    }}
-                  />
+                  <DatePicker selected={endDate} onChange={date => setEndDate(date)} isClearable sx={{
+                "& .MuiIconButton-root": {
+                  color: "#00aeef"
+                }
+              }} />
                   <button className="filter">Filter</button>
                 </div>
                 <div className="entries">
                   <div className="entries-left">
-                    <p style={{ marginBottom: "0" }}>Show</p>
+                    <p style={{
+                  marginBottom: "0"
+                }}>Show</p>
                     <div className="btn-group">
-                      <button
-                        type="button"
-                        className="btn-number dropdown-toggle"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                      >
+                      <button type="button" className="btn-number dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                         {rowsPerPage}
                       </button>
                       <ul className="dropdown-menu">
                         <li>
-                          <a
-                            className="dropdown-item"
-                            href="#!"
-                            onClick={() => handleRowsPerPageChange(10)}
-                          >
+                          <a className="dropdown-item" href="#!" onClick={() => handleRowsPerPageChange(10)}>
                             10
                           </a>
                         </li>
                         <li>
-                          <a
-                            className="dropdown-item"
-                            href="#!"
-                            onClick={() => handleRowsPerPageChange(25)}
-                          >
+                          <a className="dropdown-item" href="#!" onClick={() => handleRowsPerPageChange(25)}>
                             25
                           </a>
                         </li>
                         <li>
-                          <a
-                            className="dropdown-item"
-                            href="#!"
-                            onClick={() => handleRowsPerPageChange(50)}
-                          >
+                          <a className="dropdown-item" href="#!" onClick={() => handleRowsPerPageChange(50)}>
                             50
                           </a>
                         </li>
                       </ul>
                     </div>
-                    <p style={{ marginBottom: "0" }}>entries</p>
+                    <p style={{
+                  marginBottom: "0"
+                }}>entries</p>
                   </div>
                   <div className="entries-right">
-                    <div
-                      className="search-div"
-                      role="search"
-                      style={{ border: "1px solid #d3d3d3" }}
-                    >
-                      <input
-                        className="search-input"
-                        type="search"
-                        placeholder="Enter Path, Date"
-                        aria-label="Search"
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                      />
+                    <div className="search-div" role="search" style={{
+                  border: "1px solid #d3d3d3"
+                }}>
+                      <input className="search-input" type="search" placeholder="Enter Path, Date" aria-label="Search" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
                       <button className="btn-search" type="submit">
-                        <IoSearch style={{ fontSize: "2rem" }} />
+                        <IoSearch style={{
+                      fontSize: "2rem"
+                    }} />
                       </button>
                     </div>
                     
                     {/* ADD: Bulk Delete Button */}
-                    {selectedIds.length > 0 && (
-                      <button
-                        type="button"
-                        className="btn-category"
-                        onClick={() => handleDeleteConfirmation()}
-                        style={{ 
-                          backgroundColor: '#dc3545', 
-                          marginRight: '10px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '5px'
-                        }}
-                      >
+                    {selectedIds.length > 0 && <button type="button" className="btn-category" onClick={() => handleDeleteConfirmation()} style={{
+                  backgroundColor: '#dc3545',
+                  marginRight: '10px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '5px'
+                }}>
                         <RiDeleteBin6Line /> Delete Selected ({selectedIds.length})
-                      </button>
-                    )}
+                      </button>}
                     
-                    <button
-                      type="button"
-                      className="btn-category"
-                      onClick={handleAddTrendingCourseClick}
-                    >
+                    <button type="button" className="btn-category" onClick={handleAddTrendingCourseClick}>
                       <FiPlus /> Add Banner
                     </button>
                   </div>
@@ -686,18 +546,20 @@ export default function Other() {
             </div>
           </LocalizationProvider>
           <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 700 }} aria-label="customized table">
+            <Table sx={{
+          minWidth: 700
+        }} aria-label="customized table">
               <TableHead>
                 <TableRow>
                   {/* ADD: Select All Checkbox */}
-                  <StyledTableCell sx={{ width: 70 }} align="center">
-                    <Checkbox
-                      checked={selectAll}
-                      onChange={handleSelectAll}
-                      indeterminate={selectedIds.length > 0 && selectedIds.length < displayedCourse.length}
-                    />
+                  <StyledTableCell sx={{
+                width: 70
+              }} align="center">
+                    <Checkbox checked={selectAll} onChange={handleSelectAll} indeterminate={selectedIds.length > 0 && selectedIds.length < displayedCourse.length} />
                   </StyledTableCell>
-                  <StyledTableCell sx={{ width: 80 }} align="center">
+                  <StyledTableCell sx={{
+                width: 80
+              }} align="center">
                     S.No.
                   </StyledTableCell>
                   <StyledTableCell align="center">Banner Image</StyledTableCell>
@@ -718,210 +580,127 @@ export default function Other() {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {displayedCourse.length > 0 ? (
-                  displayedCourse.map((curr, index) => (
-                    <StyledTableRow key={curr.banner_id}>
+                {displayedCourse.length > 0 ? displayedCourse.map((curr, index) => <StyledTableRow key={curr.banner_id}>
                       {/* ADD: Individual Checkbox */}
                       <StyledTableCell align="center">
-                        <Checkbox
-                          checked={selectedIds.includes(curr.banner_id)}
-                          onChange={() => handleSelectOne(curr.banner_id)}
-                        />
+                        <Checkbox checked={selectedIds.includes(curr.banner_id)} onChange={() => handleSelectOne(curr.banner_id)} />
                       </StyledTableCell>
                       <StyledTableCell align="center">
                         {index + 1 + (currentPage - 1) * rowsPerPage}
                       </StyledTableCell>
                       <StyledTableCell align="center">
-                        {curr.banner_image ? (
-                          <img
-                            src={`https://api.hachion.co/uploads/test/banner_images/${curr.banner_image}`}
-                            alt={`Banner ${index + 1}`}
-                            style={{ width: "100px", height: "auto" }}
-                          />
-                        ) : (
-                          "No Image"
-                        )}
+                        {curr.banner_image ? <img src={`${API_BASE_URL}/uploads/prod/banner_images/${curr.banner_image}`} alt={`Banner ${index + 1}`} style={{
+                  width: "100px",
+                  height: "auto"
+                }} /> : "No Image"}
                       </StyledTableCell>
                       <StyledTableCell align="center">
-                        {curr.banner_image
-                          ? (curr.status ? capitalize(curr.status) : "Enabled")
-                          : ""}
+                        {curr.banner_image ? curr.status ? capitalize(curr.status) : "Enabled" : ""}
                       </StyledTableCell>
                       <StyledTableCell align="center">
-                        {curr.home_banner_image ? (
-                          <img
-                            src={`https://api.hachion.co/uploads/test/banner_images/${curr.home_banner_image}`}
-                            alt={`Banner ${index + 1}`}
-                            style={{ width: "100px", height: "auto" }}
-                          />
-                        ) : (
-                          "No Image"
-                        )}
+                        {curr.home_banner_image ? <img src={`${API_BASE_URL}/uploads/prod/banner_images/${curr.home_banner_image}`} alt={`Banner ${index + 1}`} style={{
+                  width: "100px",
+                  height: "auto"
+                }} /> : "No Image"}
                       </StyledTableCell>
                       <StyledTableCell align="center">
-                        {curr.home_banner_image
-                          ? (curr.home_status ? capitalize(curr.home_status) : "Enabled")
-                          : ""}
+                        {curr.home_banner_image ? curr.home_status ? capitalize(curr.home_status) : "Enabled" : ""}
                       </StyledTableCell>
                       <StyledTableCell align="center">
                         {curr.path}
                       </StyledTableCell>
                       <StyledTableCell align="center">
-                        {curr.date
-                          ? dayjs(curr.date).format("MMM-DD-YYYY").toUpperCase()
-                          : "N/A"}
+                        {curr.date ? dayjs(curr.date).format("MMM-DD-YYYY").toUpperCase() : "N/A"}
                       </StyledTableCell>
                       <StyledTableCell align="center">
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-around",
-                            alignItems: "center",
-                          }}
-                        >
-                          <FaEdit
-                            className="edit"
-                            onClick={() => handleClickOpen(curr)}
-                          />
-                          <RiDeleteBin6Line
-                            className="delete"
-                            onClick={() =>
-                              handleDeleteConfirmation(curr.banner_id)
-                            }
-                          />
+                        <div style={{
+                  display: "flex",
+                  justifyContent: "space-around",
+                  alignItems: "center"
+                }}>
+                          <FaEdit className="edit" onClick={() => handleClickOpen(curr)} />
+                          <RiDeleteBin6Line className="delete" onClick={() => handleDeleteConfirmation(curr.banner_id)} />
                         </div>
                       </StyledTableCell>
-                    </StyledTableRow>
-                  ))
-                ) : (
-                  <StyledTableRow>
+                    </StyledTableRow>) : <StyledTableRow>
                     {/* UPDATED: Changed colSpan from 6 to 10 to include checkbox column and other columns */}
                     <StyledTableCell colSpan={10} align="center">
                       No data available.
                     </StyledTableCell>
-                  </StyledTableRow>
-                )}
+                  </StyledTableRow>}
               </TableBody>
             </Table>
           </TableContainer>
           <div className="pagination-container">
-            <AdminPagination
-              currentPage={currentPage}
-              rowsPerPage={rowsPerPage}
-              totalRows={filteredBanner.length}
-              onPageChange={handlePageChange}
-            />
+            <AdminPagination currentPage={currentPage} rowsPerPage={rowsPerPage} totalRows={filteredBanner.length} onPageChange={handlePageChange} />
           </div>
           {message && <div className="success-message">{message}</div>}
-        </div>
-      )}
+        </div>}
 
-      <Dialog
-        className="dialog-box"
-        open={open}
-        onClose={handleClose}
-        aria-labelledby="edit-schedule-dialog"
-        PaperProps={{
-          style: { borderRadius: 20 },
-        }}
-      >
+      <Dialog className="dialog-box" open={open} onClose={handleClose} aria-labelledby="edit-schedule-dialog" PaperProps={{
+      style: {
+        borderRadius: 20
+      }
+    }}>
         <div>
           <DialogTitle className="dialog-title" id="edit-schedule-dialog">
             Edit Banner
             <Button onClick={handleClose} className="close-btn">
-              <IoMdCloseCircleOutline
-                style={{ color: "white", fontSize: "2rem" }}
-              />
+              <IoMdCloseCircleOutline style={{
+              color: "white",
+              fontSize: "2rem"
+            }} />
             </Button>
           </DialogTitle>
         </div>
         <DialogContent>
           <div className="col">
             <label className="form-label">Banner Image</label>
-            <input
-              type="file"
-              className="form-control"
-              name="banner_image"
-              onChange={(e) => handleEditFileChange(e, "banner_image")}
-            />
-            {editedData.banner_image && (
-              <p style={{ fontSize: '0.9rem', color: '#555' }}>
-                {editedData.banner_image instanceof File
-                  ? `Selected: ${editedData.banner_image.name}`
-                  : `Existing: ${editedData.banner_image.split('/').pop()}`}
-              </p>
-            )}
+            <input type="file" className="form-control" name="banner_image" onChange={e => handleEditFileChange(e, "banner_image")} />
+            {editedData.banner_image && <p style={{
+            fontSize: '0.9rem',
+            color: '#555'
+          }}>
+                {editedData.banner_image instanceof File ? `Selected: ${editedData.banner_image.name}` : `Existing: ${editedData.banner_image.split('/').pop()}`}
+              </p>}
             <label>Status (Banner):</label>
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={editedData?.status === "Enabled"}
-                  onChange={(e) =>
-                    setEditedData((prev) => ({
-                      ...prev,
-                      status: e.target.checked ? "Enabled" : "Disabled",
-                    }))
-                  }
-                  disabled={!editedData.banner_image}
-                />
-              }
-            />
+            <FormControlLabel control={<Switch checked={editedData?.status === "Enabled"} onChange={e => setEditedData(prev => ({
+            ...prev,
+            status: e.target.checked ? "Enabled" : "Disabled"
+          }))} disabled={!editedData.banner_image} />} />
             <span>{editedData?.banner_image ? editedData?.status : ""}</span>
           </div>
 
           <div className="col">
             <label className="form-label">Home Banner Image</label>
-            <input
-              type="file"
-              className="form-control"
-              name="home_banner_image"
-              onChange={(e) => handleEditFileChange(e, "home_banner_image")}
-            />
-            {editedData.home_banner_image && (
-              <p style={{ fontSize: '0.9rem', color: '#555' }}>
-                {editedData.home_banner_image instanceof File
-                  ? `Selected: ${editedData.home_banner_image.name}`
-                  : `Existing: ${editedData.home_banner_image.split('/').pop()}`}
-              </p>
-            )}
+            <input type="file" className="form-control" name="home_banner_image" onChange={e => handleEditFileChange(e, "home_banner_image")} />
+            {editedData.home_banner_image && <p style={{
+            fontSize: '0.9rem',
+            color: '#555'
+          }}>
+                {editedData.home_banner_image instanceof File ? `Selected: ${editedData.home_banner_image.name}` : `Existing: ${editedData.home_banner_image.split('/').pop()}`}
+              </p>}
             <label>Status (Home):</label>
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={editedData?.home_status === "Enabled"}
-                  onChange={(e) =>
-                    setEditedData((prev) => ({
-                      ...prev,
-                      home_status: e.target.checked ? "Enabled" : "Disabled",
-                    }))
-                  }
-                  disabled={!editedData.home_banner_image}
-                />
-              }
-            />
+            <FormControlLabel control={<Switch checked={editedData?.home_status === "Enabled"} onChange={e => setEditedData(prev => ({
+            ...prev,
+            home_status: e.target.checked ? "Enabled" : "Disabled"
+          }))} disabled={!editedData.home_banner_image} />} />
             <span>{editedData?.home_banner_image ? editedData?.home_status : ""}</span>
           </div>
 
           <div className="col">
             <label className="form-label">Path (URL)</label>
-            <input
-              type="text"
-              className="form-control"
-              name="path"
-              value={editedData?.path || ""}
-              onChange={handleInputChange}
-            />
+            <input type="text" className="form-control" name="path" value={editedData?.path || ""} onChange={handleInputChange} />
           </div>
         </DialogContent>
-        <DialogActions
-          className="update"
-          style={{ display: "flex", justifyContent: "center" }}
-        >
+        <DialogActions className="update" style={{
+        display: "flex",
+        justifyContent: "center"
+      }}>
           <Button onClick={handleSave} className="update-btn">
             Update
           </Button>
         </DialogActions>
       </Dialog>
-    </>
-  );
+    </>;
 }

@@ -1,8 +1,7 @@
+import { API_BASE_URL } from "../../../../config/api";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-
-const API_BASE = "https://api.hachion.co";
-
+const API_BASE = `${API_BASE_URL}`;
 export function useCategories() {
   return useQuery({
     queryKey: ["categories"],
@@ -10,6 +9,6 @@ export function useCategories() {
       const res = await axios.get(`${API_BASE}/course-categories/all`);
       return Array.isArray(res.data) ? res.data : [];
     },
-    staleTime: 5 * 60 * 1000,
+    staleTime: 5 * 60 * 1000
   });
 }

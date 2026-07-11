@@ -1,10 +1,10 @@
+import { API_BASE_URL } from "../../config/api";
 import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import Viewreviews from "../../Assets/viewreviews-banner.webp";
 import CardsPagination from "./Common/CardsPagination";
 import VideoReviewCard from "./VideoReviewCard";
 import HomeFaq from "./HomeFaq";
-
 import img1 from '../../Assets/cl1.webp';
 import img2 from '../../Assets/cl2.webp';
 import img3 from '../../Assets/cl3.webp';
@@ -17,12 +17,10 @@ import img9 from '../../Assets/cl9.webp';
 import img10 from '../../Assets/cl10.webp';
 import img11 from '../../Assets/cl11.webp';
 import img12 from '../../Assets/cl12.webp';
-
 import "./Home.css";
 import "./Corporate.css";
 import LearnerCard from "./HomePage/LearnerSection/components/LearnerCard";
 import Association from "./Association";
-
 const ViewReviews = () => {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -33,21 +31,17 @@ const ViewReviews = () => {
   const [studentPage, setStudentPage] = useState(1);
   const [livePage, setLivePage] = useState(1);
   const [corporate, setCorporate] = useState([]);
-
-  const images = [
-    img1, img2, img3, img4, img5, img6,
-    img7, img8, img9, img10, img11, img12
-  ];
-
+  const images = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10, img11, img12];
   const studentFeedbackRef = useRef(null);
   const handleScrollToStudentFeedback = () => {
-    studentFeedbackRef.current?.scrollIntoView({ behavior: "smooth" });
+    studentFeedbackRef.current?.scrollIntoView({
+      behavior: "smooth"
+    });
   };
-
   useEffect(() => {
     const fetchCorporate = async () => {
       try {
-        const res = await axios.get("https://api.hachion.co/corporatereview");
+        const res = await axios.get(`${API_BASE_URL}/corporatereview`);
         setCorporate(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         console.error("Error fetching corporate reviews:", err);
@@ -56,12 +50,11 @@ const ViewReviews = () => {
     };
     fetchCorporate();
   }, []);
-
   useEffect(() => {
     const fetchReviews = async () => {
       setLoading(true);
       try {
-        const res = await axios.get("https://api.hachion.co/userreview/active");
+        const res = await axios.get(`${API_BASE_URL}/userreview/active`);
         setReviews(Array.isArray(res.data) ? res.data : []);
       } catch (error) {
         console.error("Error fetching reviews:", error);
@@ -72,13 +65,10 @@ const ViewReviews = () => {
     };
     fetchReviews();
   }, []);
-
   useEffect(() => {
     const updateCardsPerPage = () => {
       const width = window.innerWidth;
-      if (width <= 768) setCardsPerPage(1);
-      else if (width <= 1024) setCardsPerPage(2);
-      else setCardsPerPage(3);
+      if (width <= 768) setCardsPerPage(1);else if (width <= 1024) setCardsPerPage(2);else setCardsPerPage(3);
     };
     updateCardsPerPage();
     window.addEventListener("resize", updateCardsPerPage);
@@ -89,48 +79,35 @@ const ViewReviews = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  const handleCorporatePageChange = (page) => setCorporatePage(page);
-  const handleStudentPageChange = (page) => setStudentPage(page);
-  const handleLivePageChange = (page) => setLivePage(page);
+  const handleCorporatePageChange = page => setCorporatePage(page);
+  const handleStudentPageChange = page => setStudentPage(page);
+  const handleLivePageChange = page => setLivePage(page);
   const corporateStart = (corporatePage - 1) * cardsPerPage;
   const studentStart = (studentPage - 1) * cardsPerPage;
   const liveStart = (livePage - 1) * cardsPerPage;
-
   const corporatePaginated = corporate.slice(corporateStart, corporateStart + cardsPerPage);
-
-
   const corporateReviews = reviews.slice(corporateStart, corporateStart + cardsPerPage);
   const studentReviews = reviews.slice(studentStart, studentStart + cardsPerPage);
   const liveReviews = reviews.slice(liveStart, liveStart + cardsPerPage);
-
-  const getEmbedUrl = (url) => {
+  const getEmbedUrl = url => {
     if (!url) return "";
     let videoId = "";
-
     if (url.includes("youtube.com/watch")) {
       const urlParams = new URLSearchParams(url.split("?")[1]);
       videoId = urlParams.get("v");
-    }
-
-    else if (url.includes("youtu.be/")) {
+    } else if (url.includes("youtu.be/")) {
       videoId = url.split("/").pop();
     }
-
     return videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1` : url;
   };
-
-  const handlePlayVideo = (videoUrl) => {
+  const handlePlayVideo = videoUrl => {
     setSelectedVideo(getEmbedUrl(videoUrl));
   };
-
   const closeModal = () => setSelectedVideo(null);
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  return (
-    <div className="home-background">
+  return <div className="home-background">
 
       {/* Banner */}
       <div className="home-banner container">
@@ -147,7 +124,7 @@ const ViewReviews = () => {
             </button>
           </div>
         </div>
-        <img className="home-banner-img" src={Viewreviews} alt="Learner feedback banner" />
+        <img className="home-banner-img" src={Viewreviews} alt="Learner feedback banner" width="650" height="451" />
       </div>
 
       {/* Corporate Feedback */}
@@ -160,50 +137,20 @@ const ViewReviews = () => {
             </p>
           </div>
 
-          {corporate.length > 0 && (
-            <CardsPagination
-              currentPage={corporatePage}
-              totalCards={corporate.length}
-              cardsPerPage={cardsPerPage}
-              onPageChange={handleCorporatePageChange}
-            />
-          )}
+          {corporate.length > 0 && <CardsPagination currentPage={corporatePage} totalCards={corporate.length} cardsPerPage={cardsPerPage} onPageChange={handleCorporatePageChange} />}
         </div>
 
         <div className="display-flex row justify-content-center gap-0">
-          {loading ? (
-            Array.from({ length: cardsPerPage }).map((_, i) => (
-              <div className="skeleton-card" key={i}></div>
-            ))
-          ) : corporate.length === 0 ? (
-            /* ✅ Empty state */
-            <div className="col-12 text-center py-4">
+          {loading ? Array.from({
+          length: cardsPerPage
+        }).map((_, i) => <div className="skeleton-card" key={i}></div>) : corporate.length === 0 ? (/* ✅ Empty state */
+        <div className="col-12 text-center py-4">
               <p className="text-dark mb-0">
                 No Corporate Feedback Available
               </p>
-            </div>
-          ) : (
-            corporatePaginated.map((fb) => (
-              <div
-                key={fb.corporateReviewId}
-                className="col-12 col-md-6 col-lg-4 mb-3"
-              >
-                <LearnerCard
-                  name={fb.employeeName}
-                  location={fb.location}
-                  company={fb.company}
-                  role={fb.role}
-                  content={fb.comment}
-                  rating={fb.employeeRating}
-                  profileImage={
-                    fb.companyLogo
-                      ? `https://api.hachion.co/corporatereview/${fb.companyLogo}`
-                      : ""
-                  }
-                />
-              </div>
-            ))
-          )}
+            </div>) : corporatePaginated.map(fb => <div key={fb.corporateReviewId} className="col-12 col-md-6 col-lg-4 mb-3">
+                <LearnerCard name={fb.employeeName} location={fb.location} company={fb.company} role={fb.role} content={fb.comment} rating={fb.employeeRating} profileImage={fb.companyLogo ? `${API_BASE_URL}/corporatereview/${fb.companyLogo}` : ""} />
+              </div>)}
         </div>
       </div>
 
@@ -218,45 +165,20 @@ const ViewReviews = () => {
             </p>
           </div>
 
-          {reviews.length > 0 && (
-            <CardsPagination
-              currentPage={studentPage}
-              totalCards={reviews.length}
-              cardsPerPage={cardsPerPage}
-              onPageChange={handleStudentPageChange}
-            />
-          )}
+          {reviews.length > 0 && <CardsPagination currentPage={studentPage} totalCards={reviews.length} cardsPerPage={cardsPerPage} onPageChange={handleStudentPageChange} />}
         </div>
 
         <div className="display-flex row justify-content-center gap-0">
-          {loading ? (
-            Array.from({ length: cardsPerPage }).map((_, i) => (
-              <div className="skeleton-card" key={i}></div>
-            ))
-          ) : reviews.length === 0 ? (
-            /* ✅ Empty state */
-            <div className="col-12 text-center py-4">
+          {loading ? Array.from({
+          length: cardsPerPage
+        }).map((_, i) => <div className="skeleton-card" key={i}></div>) : reviews.length === 0 ? (/* ✅ Empty state */
+        <div className="col-12 text-center py-4">
               <p className="text-dark mb-0">
                 No Student Feedback Available
               </p>
-            </div>
-          ) : (
-            studentReviews.map((fb) => (
-              <div key={fb.review_id} className="col-12 col-md-6 col-lg-4 mb-3">
-                <LearnerCard
-                  name={fb.name}
-                  location={fb.location}
-                  content={fb.review}
-                  rating={fb.rating}
-                  profileImage={
-                    fb.user_image
-                      ? `https://api.hachion.co/userreview/${fb.user_image}`
-                      : ""
-                  }
-                />
-              </div>
-            ))
-          )}
+            </div>) : studentReviews.map(fb => <div key={fb.review_id} className="col-12 col-md-6 col-lg-4 mb-3">
+                <LearnerCard name={fb.name} location={fb.location} content={fb.review} rating={fb.rating} profileImage={fb.user_image ? `${API_BASE_URL}/userreview/${fb.user_image}` : ""} />
+              </div>)}
         </div>
       </div>
 
@@ -267,49 +189,20 @@ const ViewReviews = () => {
             <h2 className="association-head">Live Reviews</h2>
           </div>
 
-          {reviews.length === 0 && (
-            <CardsPagination
-              currentPage={livePage}
-              totalCards={reviews.length}
-              cardsPerPage={cardsPerPage}
-              onPageChange={handleLivePageChange}
-            />
-          )}
+          {reviews.length === 0 && <CardsPagination currentPage={livePage} totalCards={reviews.length} cardsPerPage={cardsPerPage} onPageChange={handleLivePageChange} />}
         </div>
 
         <div className="display-flex row justify-content-center gap-0">
-          {loading ? (
-            Array.from({ length: cardsPerPage }).map((_, i) => (
-              <div className="skeleton-card" key={i}></div>
-            ))
-          ) : liveReviews.filter(fb => fb.videoLink || fb.demo_link_1).length === 0 ? (
-            /* ✅ Empty state */
-            <div className="col-12 text-center py-4">
+          {loading ? Array.from({
+          length: cardsPerPage
+        }).map((_, i) => <div className="skeleton-card" key={i}></div>) : liveReviews.filter(fb => fb.videoLink || fb.demo_link_1).length === 0 ? (/* ✅ Empty state */
+        <div className="col-12 text-center py-4">
               <p className="text-dark mb-0">
                 No Live Reviews Available
               </p>
-            </div>
-          ) : (
-            liveReviews
-              .filter(fb => fb.videoLink || fb.demo_link_1)
-              .map(fb => (
-                <div
-                  key={fb.review_id}
-                  className="col-12 col-md-6 col-lg-4 mb-3"
-                >
-                  <VideoReviewCard
-                    name={fb.name}
-                    profileImage={
-                      fb.user_image
-                        ? `https://api.hachion.co/userreview/${fb.user_image}`
-                        : ""
-                    }
-                    demo_link_1={fb.videoLink || fb.demo_link_1}
-                    onPlayVideo={handlePlayVideo}
-                  />
-                </div>
-              ))
-          )}
+            </div>) : liveReviews.filter(fb => fb.videoLink || fb.demo_link_1).map(fb => <div key={fb.review_id} className="col-12 col-md-6 col-lg-4 mb-3">
+                  <VideoReviewCard name={fb.name} profileImage={fb.user_image ? `${API_BASE_URL}/userreview/${fb.user_image}` : ""} demo_link_1={fb.videoLink || fb.demo_link_1} onPlayVideo={handlePlayVideo} />
+                </div>)}
         </div>
       </div>
 
@@ -324,24 +217,12 @@ const ViewReviews = () => {
       </div>
 
       {/* Video Modal */}
-      {selectedVideo && (
-        <div className="review-video-modal">
+      {selectedVideo && <div className="review-video-modal">
           <div className="review-video-modal-content">
             <button className="review-video-close-btn" onClick={closeModal}>✖</button>
-            <iframe
-              width="100%"
-              height="400px"
-              src={selectedVideo}
-              title="Live Review Video"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+            <iframe width="100%" height="400px" src={selectedVideo} title="Live Review Video" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
           </div>
-        </div>
-      )}
-    </div>
-  );
+        </div>}
+    </div>;
 };
-
 export default ViewReviews;

@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
+import Canonical from '../../Common/Canonical';
 import '../Blogs.css';
 import { MdKeyboardArrowRight } from 'react-icons/md';
 
@@ -9,6 +11,25 @@ const Terms = () => {
 
   return (
     <>
+      <Canonical path="/terms" />
+      <Helmet>
+        <title>Terms &amp; Conditions | Hachion</title>
+        <meta
+          name="description"
+          content="Read Hachion's terms and conditions covering course enrollment, payments, and use of our online learning platform."
+        />
+        <meta name="robots" content="index, follow" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.hachion.co" },
+              { "@type": "ListItem", "position": 2, "name": "Terms and Conditions", "item": "https://www.hachion.co/terms" }
+            ]
+          })}
+        </script>
+      </Helmet>
       <div className='terms-container'>
         {/* Breadcrumb */}
         <div className='terms-header'>

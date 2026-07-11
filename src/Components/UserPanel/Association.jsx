@@ -27,7 +27,7 @@ const Association = () => {
         {[...Array(2)].map((_, i) => (
           <div key={i} className="it-logos-slide">
             {images.map((img, index) => (
-              <img key={index} src={img} height="50" width="auto" alt={`image${index + 1}`} />
+              <img key={index} src={img} height="50" width="auto" alt={`image${index + 1}`} loading="lazy" decoding="async" />
             ))}
           </div>
         ))}

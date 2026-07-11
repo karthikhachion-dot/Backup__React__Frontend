@@ -1,5 +1,40 @@
-# http://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
 
-Sitemap: https://www.hachion.co/sitemap.xml
+# Admin tools and auth pages — paths matched exactly against src/App.js's
+# actual route definitions. Trailing slashes were previously wrong here:
+# robots.txt Disallow is a prefix match, so "Disallow: /login/" does NOT
+# match the real route "/login" (no trailing slash) and silently blocked
+# nothing. Fixed to match real paths; a bare "Disallow: /x" still also
+# covers "/x/anything" for routes that do have sub-paths (userdashboard).
+Disallow: /admincourse
+Disallow: /addtrending
+Disallow: /courseschedule
+Disallow: /corporatecourses
+Disallow: /reports
+Disallow: /userdashboard
+Disallow: /adminlogin
+Disallow: /adminregister
+Disallow: /adminforgot
+Disallow: /admindashboardview
+Disallow: /login
+Disallow: /register
+Disallow: /forgotpassword
+Disallow: /resetpassword
+Disallow: /confirm-otp
+Disallow: /phone-number
+Disallow: /registerverification
+Disallow: /registerhere
+Disallow: /api/
+
+# Marketing/tracking query params and filter/sort variants — prevents
+# duplicate-content indexing of the same page under ?utm_source=,
+# ?fbclid=, ?sort=, ?filter=, etc. No legitimate canonical content in this
+# app relies on query strings (confirmed: pagination and category filters
+# are path-based, not query-based).
+Disallow: /*?*
+Disallow: /*sort=
+Disallow: /*filter=
+
+Allow: /
+
+Sitemap: https://www.hachion.co/hachion/sitemap.xml

@@ -1,7 +1,6 @@
+import { API_BASE_URL } from "../../config/api";
 import * as React from 'react';
-import {
-  Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Checkbox
-} from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Checkbox } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { tableCellClasses } from '@mui/material/TableCell';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -14,32 +13,32 @@ import AdminPagination from './AdminPagination';
 import './Admin.css';
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
-
 dayjs.extend(customParseFormat);
-
-const StyledTableCell = styled(TableCell)(({ theme }) => ({
+const StyledTableCell = styled(TableCell)(({
+  theme
+}) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: '#00AEEF',
     color: theme.palette.common.white,
     borderRight: '1px solid white',
-    padding: '3px 5px',
+    padding: '3px 5px'
   },
   [`&.${tableCellClasses.body}`]: {
     fontSize: 14,
     padding: '3px 4px',
-    borderRight: '1px solid #e0e0e0',
-  },
+    borderRight: '1px solid #e0e0e0'
+  }
 }));
-
-const StyledTableRow = styled(TableRow)(({ theme }) => ({
+const StyledTableRow = styled(TableRow)(({
+  theme
+}) => ({
   '&:nth-of-type(odd)': {
-    backgroundColor: theme.palette.action.hover,
+    backgroundColor: theme.palette.action.hover
   },
   '&:last-child td, &:last-child th': {
-    border: 0,
-  },
+    border: 0
+  }
 }));
-
 export default function AdminApplyJobs() {
   const [jobData, setJobData] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -54,29 +53,19 @@ export default function AdminApplyJobs() {
   // ADDED: State for checkbox selection
   const [selectedIds, setSelectedIds] = useState([]);
   const [selectAll, setSelectAll] = useState(false);
-
   useEffect(() => {
-    axios.get('https://api.hachion.co/apply-job/getAll')
-      .then((response) => {
-        setJobData(response.data);
-        setFilteredData(response.data);
-      })
-      .catch((error) => {
-        console.error('Error fetching job applications:', error);
-      });
+    axios.get(`${API_BASE_URL}/apply-job/getAll`).then(response => {
+      setJobData(response.data);
+      setFilteredData(response.data);
+    }).catch(error => {
+      console.error('Error fetching job applications:', error);
+    });
   }, []);
-
-  const searchedData = filteredData.filter((item) => {
-    return (
-      searchTerm === '' ||
-      [item.jobId, item.studentName, item.email, item.mobileNumber, item.jobTitle, item.companyName, item.date]
-        .map(field => (field || '').toLowerCase())
-        .some(field => field.includes(searchTerm.toLowerCase()))
-    );
+  const searchedData = filteredData.filter(item => {
+    return searchTerm === '' || [item.jobId, item.studentName, item.email, item.mobileNumber, item.jobTitle, item.companyName, item.date].map(field => (field || '').toLowerCase()).some(field => field.includes(searchTerm.toLowerCase()));
   });
-
   const handleDateFilter = () => {
-    const filtered = jobData.filter((item) => {
+    const filtered = jobData.filter(item => {
       const date = new Date(item.date);
       const start = startDate ? new Date(startDate).setHours(0, 0, 0, 0) : null;
       const end = endDate ? new Date(endDate).setHours(23, 59, 59, 999) : null;
@@ -85,42 +74,32 @@ export default function AdminApplyJobs() {
     setFilteredData(filtered);
     setCurrentPage(1); // Reset to first page
   };
-
   const handleDateReset = () => {
     setStartDate(null);
     setEndDate(null);
     setFilteredData(jobData);
     setCurrentPage(1); // Reset to first page
   };
-
-  const handleRowsPerPageChange = (rows) => {
+  const handleRowsPerPageChange = rows => {
     setRowsPerPage(rows);
     setCurrentPage(1);
   };
-
-  const handlePageChange = (page) => {
+  const handlePageChange = page => {
     setCurrentPage(page);
     window.scrollTo(0, 0);
   };
-
-  const displayedData = searchedData.slice(
-    (currentPage - 1) * rowsPerPage,
-    currentPage * rowsPerPage
-  );
-
-  const handleDelete = async (id) => {
+  const displayedData = searchedData.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);
+  const handleDelete = async id => {
     const confirmed = window.confirm("Are you sure you want to delete this application?");
     if (!confirmed) return;
-
     try {
-      await axios.delete(`https://api.hachion.co/apply-job/delete/${id}`);
+      await axios.delete(`${API_BASE_URL}/apply-job/delete/${id}`);
       const updatedData = jobData.filter(item => item.applyJobDetailsId !== id);
       setJobData(updatedData);
       setFilteredData(updatedData);
-      
+
       // Remove from selectedIds if present
       setSelectedIds(prev => prev.filter(selectedId => selectedId !== id));
-      
       setDeleteMessage("Application deleted successfully.");
       setDeleteError("");
     } catch (error) {
@@ -128,7 +107,6 @@ export default function AdminApplyJobs() {
       setDeleteError("Failed to delete the application. Please try again.");
       setDeleteMessage("");
     }
-
     setTimeout(() => {
       setDeleteMessage("");
       setDeleteError("");
@@ -136,7 +114,7 @@ export default function AdminApplyJobs() {
   };
 
   // ADDED: Handle Select All checkbox
-  const handleSelectAll = (event) => {
+  const handleSelectAll = event => {
     if (event.target.checked) {
       const allIds = displayedData.map(job => job.applyJobDetailsId);
       setSelectedIds(allIds);
@@ -148,7 +126,7 @@ export default function AdminApplyJobs() {
   };
 
   // ADDED: Handle individual checkbox
-  const handleSelectOne = (id) => {
+  const handleSelectOne = id => {
     if (selectedIds.includes(id)) {
       setSelectedIds(selectedIds.filter(selectedId => selectedId !== id));
       setSelectAll(false);
@@ -165,8 +143,7 @@ export default function AdminApplyJobs() {
   // ADDED: Update selectAll state when page changes
   useEffect(() => {
     const allCurrentPageIds = displayedData.map(job => job.applyJobDetailsId);
-    const allSelected = allCurrentPageIds.length > 0 && 
-                       allCurrentPageIds.every(id => selectedIds.includes(id));
+    const allSelected = allCurrentPageIds.length > 0 && allCurrentPageIds.every(id => selectedIds.includes(id));
     setSelectAll(allSelected);
   }, [currentPage, displayedData, selectedIds]);
 
@@ -178,29 +155,20 @@ export default function AdminApplyJobs() {
       setTimeout(() => setDeleteError(""), 3000);
       return;
     }
-
     const confirmMessage = `Are you sure you want to delete ${selectedIds.length} selected ${selectedIds.length === 1 ? 'application' : 'applications'}?`;
-    
     if (window.confirm(confirmMessage)) {
       try {
         // Delete all selected applications
-        await Promise.all(
-          selectedIds.map(id =>
-            axios.delete(`https://api.hachion.co/apply-job/delete/${id}`)
-          )
-        );
+        await Promise.all(selectedIds.map(id => axios.delete(`${API_BASE_URL}/apply-job/delete/${id}`)));
 
         // Update state
         const updatedData = jobData.filter(item => !selectedIds.includes(item.applyJobDetailsId));
         setJobData(updatedData);
         setFilteredData(updatedData);
-        
         setSelectedIds([]);
         setSelectAll(false);
-        
         setDeleteMessage(`${selectedIds.length} ${selectedIds.length === 1 ? 'application' : 'applications'} deleted successfully`);
         setDeleteError("");
-        
         setTimeout(() => {
           setDeleteMessage("");
         }, 6000);
@@ -214,28 +182,48 @@ export default function AdminApplyJobs() {
       }
     }
   };
-
-  return (
-    <>
+  return <>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <div className='course-category'>
-          <div className='category-header'><p style={{ marginBottom: 0 }}>Applied Jobs List</p></div>
+          <div className='category-header'><p style={{
+            marginBottom: 0
+          }}>Applied Jobs List</p></div>
           
           {/* ADDED: Success and Error Messages */}
-          {deleteMessage && <div style={{ color: "green", fontWeight: "bold", textAlign: "center", marginTop: "10px" }}>{deleteMessage}</div>}
-          {deleteError && <div style={{ color: "red", fontWeight: "bold", textAlign: "center", marginTop: "10px" }}>{deleteError}</div>}
+          {deleteMessage && <div style={{
+          color: "green",
+          fontWeight: "bold",
+          textAlign: "center",
+          marginTop: "10px"
+        }}>{deleteMessage}</div>}
+          {deleteError && <div style={{
+          color: "red",
+          fontWeight: "bold",
+          textAlign: "center",
+          marginTop: "10px"
+        }}>{deleteError}</div>}
           
           <div className='date-schedule'>
             Start Date
-            <DatePicker value={startDate} onChange={(date) => setStartDate(date)} sx={{ '& .MuiIconButton-root': { color: '#00aeef' } }} />
+            <DatePicker value={startDate} onChange={date => setStartDate(date)} sx={{
+            '& .MuiIconButton-root': {
+              color: '#00aeef'
+            }
+          }} />
             End Date
-            <DatePicker value={endDate} onChange={(date) => setEndDate(date)} sx={{ '& .MuiIconButton-root': { color: '#00aeef' } }} />
+            <DatePicker value={endDate} onChange={date => setEndDate(date)} sx={{
+            '& .MuiIconButton-root': {
+              color: '#00aeef'
+            }
+          }} />
             <button className='filter' onClick={handleDateFilter}>Filter</button>
             <button className='filter' onClick={handleDateReset}>Reset</button>
           </div>
           <div className='entries'>
             <div className='entries-left'>
-              <p style={{ marginBottom: '0' }}>Show</p>
+              <p style={{
+              marginBottom: '0'
+            }}>Show</p>
               <div className="btn-group">
                 <button type="button" className="btn-number dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                   {rowsPerPage}
@@ -246,43 +234,45 @@ export default function AdminApplyJobs() {
                   <li><a className="dropdown-item" href="#" onClick={() => handleRowsPerPageChange(50)}>50</a></li>
                 </ul>
               </div>
-              <p style={{ marginBottom: '0' }}>entries</p>
+              <p style={{
+              marginBottom: '0'
+            }}>entries</p>
             </div>
             <div className='entries-right'>
-              <div className="search-div" role="search" style={{ border: '1px solid #d3d3d3' }}>
-                <input className="search-input" type="search" placeholder="Enter Name, Email or Company" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+              <div className="search-div" role="search" style={{
+              border: '1px solid #d3d3d3'
+            }}>
+                <input className="search-input" type="search" placeholder="Enter Name, Email or Company" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
                 <button className="btn-search" type="submit">
-                  <IoSearch style={{ fontSize: '2rem' }} />
+                  <IoSearch style={{
+                  fontSize: '2rem'
+                }} />
                 </button>
               </div>
               
               {/* ADDED: Bulk Delete Button */}
-              {selectedIds.length > 0 && (
-                <button 
-                  type="button" 
-                  className="btn-category" 
-                  onClick={handleBulkDelete}
-                  style={{ backgroundColor: '#dc3545', marginRight: '10px' }}
-                >
+              {selectedIds.length > 0 && <button type="button" className="btn-category" onClick={handleBulkDelete} style={{
+              backgroundColor: '#dc3545',
+              marginRight: '10px'
+            }}>
                   <RiDeleteBin6Line /> Delete Selected ({selectedIds.length})
-                </button>
-              )}
+                </button>}
             </div>
           </div>
         </div>
       </LocalizationProvider>
 
       <TableContainer component={Paper}>
-        <Table sx={{ minWidth: 700 }} aria-label="customized table">
+        <Table sx={{
+        minWidth: 700
+      }} aria-label="customized table">
           <TableHead>
             <TableRow>
               {/* ADDED: Select All Checkbox */}
-              <StyledTableCell align="center" sx={{ width: '50px' }}>
-                <Checkbox 
-                  checked={selectAll}
-                  onChange={handleSelectAll}
-                  indeterminate={selectedIds.length > 0 && selectedIds.length < displayedData.length}
-                />
+              <StyledTableCell align="center" sx={{
+              width: '50px'
+            }}>
+                <Checkbox checked={selectAll} onChange={handleSelectAll} indeterminate={selectedIds.length > 0 && selectedIds.length < displayedData.length} />
               </StyledTableCell>
               <StyledTableCell align="center">S.No.</StyledTableCell>
               <StyledTableCell align="center">Job ID</StyledTableCell>
@@ -298,15 +288,10 @@ export default function AdminApplyJobs() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {displayedData.length > 0 ? (
-              displayedData.map((row, index) => (
-                <StyledTableRow key={row.applyJobDetailsId || index}>
+            {displayedData.length > 0 ? displayedData.map((row, index) => <StyledTableRow key={row.applyJobDetailsId || index}>
                   {/* ADDED: Individual Checkbox */}
                   <StyledTableCell align="center">
-                    <Checkbox 
-                      checked={selectedIds.includes(row.applyJobDetailsId)}
-                      onChange={() => handleSelectOne(row.applyJobDetailsId)}
-                    />
+                    <Checkbox checked={selectedIds.includes(row.applyJobDetailsId)} onChange={() => handleSelectOne(row.applyJobDetailsId)} />
                   </StyledTableCell>
                   <StyledTableCell align="center">{(currentPage - 1) * rowsPerPage + index + 1}</StyledTableCell>
                   <StyledTableCell align="center">{row.jobId}</StyledTableCell>
@@ -314,55 +299,36 @@ export default function AdminApplyJobs() {
                   <StyledTableCell align="left">{row.email}</StyledTableCell>
                   <StyledTableCell align="center">{row.mobileNumber}</StyledTableCell>
                   <StyledTableCell align="center">
-                    {row.companyLogo ? (
-                      <img src={`https://api.hachion.co/hire-from-us/${row.companyLogo}`} alt="logo" width="50" />
-                    ) : 'No Image'}
+                    {row.companyLogo ? <img src={`${API_BASE_URL}/hire-from-us/${row.companyLogo}`} alt="logo" width="50" /> : 'No Image'}
                   </StyledTableCell>
                   <StyledTableCell align="left">{row.companyName}</StyledTableCell>
                   <StyledTableCell align="left">{row.jobTitle}</StyledTableCell>
                   <StyledTableCell align="left">
-                    {row.resume ? (
-                      <a
-                        href={`https://api.hachion.co/apply-job/downloadResume?jobId=${encodeURIComponent(row.jobId)}&email=${encodeURIComponent(row.email)}&resumeFileName=${encodeURIComponent(row.resume)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                    {row.resume ? <a href={`${API_BASE_URL}/apply-job/downloadResume?jobId=${encodeURIComponent(row.jobId)}&email=${encodeURIComponent(row.email)}&resumeFileName=${encodeURIComponent(row.resume)}`} target="_blank" rel="noopener noreferrer">
                         View Resume
-                      </a>
-                    ) : 'No Resume'}
+                      </a> : 'No Resume'}
                   </StyledTableCell>
                   <StyledTableCell align="center">{dayjs(row.date).format('MM-DD-YYYY')}</StyledTableCell>
                   <StyledTableCell align="center">
-                    <RiDeleteBin6Line
-                      className="delete"
-                      style={{ cursor: 'pointer', color: 'red' }}
-                      onClick={() => handleDelete(row.applyJobDetailsId)}
-                    />
+                    <RiDeleteBin6Line className="delete" style={{
+                cursor: 'pointer',
+                color: 'red'
+              }} onClick={() => handleDelete(row.applyJobDetailsId)} />
                   </StyledTableCell>
-                </StyledTableRow>
-              ))
-            ) : (
-              <StyledTableRow>
+                </StyledTableRow>) : <StyledTableRow>
                 {/* UPDATED: Changed colSpan from 11 to 12 to include checkbox column */}
                 <StyledTableCell colSpan={12} align="center">No data available</StyledTableCell>
-              </StyledTableRow>
-            )}
+              </StyledTableRow>}
           </TableBody>
         </Table>
       </TableContainer>
       
       {/* REMOVED: Duplicate messages (already shown above) */}
       {/* {deleteMessage && <div style={{ color: "green", marginBottom: "10px" }}>{deleteMessage}</div>}
-      {deleteError && <div style={{ color: "red", marginBottom: "10px" }}>{deleteError}</div>} */}
+       {deleteError && <div style={{ color: "red", marginBottom: "10px" }}>{deleteError}</div>} */}
 
       <div className='pagination-container'>
-        <AdminPagination
-          currentPage={currentPage}
-          rowsPerPage={rowsPerPage}
-          totalRows={searchedData.length}
-          onPageChange={handlePageChange}
-        />
+        <AdminPagination currentPage={currentPage} rowsPerPage={rowsPerPage} totalRows={searchedData.length} onPageChange={handlePageChange} />
       </div>
-    </>
-  );
+    </>;
 }

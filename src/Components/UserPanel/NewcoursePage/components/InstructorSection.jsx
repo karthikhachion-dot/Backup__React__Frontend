@@ -1,48 +1,44 @@
+import { API_BASE_URL } from "../../../../config/api";
 import React from "react";
 import styles from "./InstructorSection.module.css";
 import { cn } from "../../../../utils";
 import { useParams } from "react-router-dom";
 import { useTrainerDetailsByCourse } from "../../../../Api/hooks/InstructorSection/useTrainerDetailsByCourse";
 import { useCourseByName } from "../../../../Api/hooks/CourseApi/useCourseByName";
-
 export default function InstructorSection({
   name = "John Mitchell",
   title = "Senior Full-Stack Developer & Technical Lead",
-  stats = { years: "12+", students: "50K+", rating: "4.9" },
+  stats = {
+    years: "12+",
+    students: "50K+",
+    rating: "4.9"
+  },
   bio = `With over 12 years of industry experience...`,
-  creds = [],
+  creds = []
 }) {
-
   /* -------------------------------
      1️⃣ Get course name FIRST
   -------------------------------- */
-  const { courseName: courseNameSlug } = useParams();
-
-  const courseName = courseNameSlug
-    ? decodeURIComponent(courseNameSlug)
-      .replace(/[-_]+/g, " ")
-      .replace(/\+\+/g, "pp")
-      .trim()
-      .toLowerCase()
-    : "";
+  const {
+    courseName: courseNameSlug
+  } = useParams();
+  const courseName = courseNameSlug ? decodeURIComponent(courseNameSlug).replace(/[-_]+/g, " ").replace(/\+\+/g, "pp").trim().toLowerCase() : "";
 
   /* -------------------------------
      2️⃣ Fetch APIs
   -------------------------------- */
-  const { data: courseData } = useCourseByName(courseName);
-  const { data: trainerList = [] } = useTrainerDetailsByCourse(courseName);
-
-  const defaultTrainerName =
-    courseData?.defaultTrainer?.toLowerCase();
+  const {
+    data: courseData
+  } = useCourseByName(courseName);
+  const {
+    data: trainerList = []
+  } = useTrainerDetailsByCourse(courseName);
+  const defaultTrainerName = courseData?.defaultTrainer?.toLowerCase();
 
   /* -------------------------------
      3️⃣ Select correct trainer
   -------------------------------- */
-  const selectedTrainer =
-    trainerList.find(
-      (t) =>
-        t.trainer_name?.toLowerCase() === defaultTrainerName
-    ) || trainerList[0];
+  const selectedTrainer = trainerList.find(t => t.trainer_name?.toLowerCase() === defaultTrainerName) || trainerList[0];
 
   /* -------------------------------
      4️⃣ Use SELECTED trainer
@@ -52,47 +48,22 @@ export default function InstructorSection({
   const trainerRating = selectedTrainer?.trainerRating;
   const designation = selectedTrainer?.designation;
   const experience = selectedTrainer?.experience;
-
-  const rawExperienceCredentials =
-    selectedTrainer?.experienceCredentials;
-
-  const experienceCredentialsArray =
-    typeof rawExperienceCredentials === "string"
-      ? rawExperienceCredentials
-        .split("\n")
-        .map((item) =>
-          item.replace(/^\*\s*/, "").trim()
-        )
-        .filter(Boolean)
-      : [];
-
-
+  const rawExperienceCredentials = selectedTrainer?.experienceCredentials;
+  const experienceCredentialsArray = typeof rawExperienceCredentials === "string" ? rawExperienceCredentials.split("\n").map(item => item.replace(/^\*\s*/, "").trim()).filter(Boolean) : [];
   const finalRating = Number(trainerRating || stats.rating);
-
-
   const fullStars = Math.floor(finalRating);
   const decimal = finalRating - fullStars;
-  const stars = Array.from({ length: 5 }, (_, i) =>
-    i < Math.round(finalRating) ? "★" : "☆"
-  ).join("");
-
+  const stars = Array.from({
+    length: 5
+  }, (_, i) => i < Math.round(finalRating) ? "★" : "☆").join("");
   const cleanTrainerBio = trainerBio?.replace(/<\/?p>/g, "");
-
   const trainerImagePath = selectedTrainer?.trainerImage;
-
-  const trainerImageSrc = trainerImagePath
-    ? `https://api.hachion.co/${trainerImagePath}`
-    : "/defaulttrainer.jpg";
-
-
-  return (
-    <section className={styles.iswrap}>
+  const trainerImageSrc = trainerImagePath ? `${API_BASE_URL}/${trainerImagePath}` : "/defaulttrainer.jpg";
+  return <section className={styles.iswrap}>
       <div className="container">
         <div className={styles.ishead}>
           <h2>
-            {courseData?.courseName
-              ? `Meet Your ${courseData.courseName} Instructor`
-              : "Meet Your Instructor"}
+            {courseData?.courseName ? `Meet Your ${courseData.courseName} Instructor` : "Meet Your Instructor"}
           </h2>
           <p>Learn from industry veterans with years of real-world experience</p>
         </div>
@@ -145,7 +116,11 @@ export default function InstructorSection({
                           <img src="/users.png" alt="icon" />
                         </span>
                         {finalRating}
-                        <span style={{ color: "#f5a623", fontSize: "18px", marginLeft: "6px" }}>
+                        <span style={{
+                        color: "#f5a623",
+                        fontSize: "18px",
+                        marginLeft: "6px"
+                      }}>
                           {stars}
                         </span>
                       </div>
@@ -155,25 +130,18 @@ export default function InstructorSection({
                 </div>
                 {/* RIGHT: PHOTO */}
                 <div className={styles.isphoto}>
-                  <img
-                    src={trainerImageSrc}
-                    alt={`${trainerName || name} headshot`}
-                    loading="lazy"
-                    onError={(e) => {
-                      console.error("Trainer image failed:", trainerImageSrc);
-                      e.currentTarget.src = "/defaulttrainer.jpg";
-                    }}
-                  />
+                  <img src={trainerImageSrc} alt={`${trainerName || name} headshot`} loading="lazy" onError={e => {
+                  console.error("Trainer image failed:", trainerImageSrc);
+                  e.currentTarget.src = "/defaulttrainer.jpg";
+                }} />
 
                 </div>
               </div>
               {/* Bio */}
               <p className={styles.isbio}>
-                {trainerBio ? (
-                  <span dangerouslySetInnerHTML={{ __html: trainerBio }} />
-                ) : (
-                  bio
-                )}
+                {trainerBio ? <span dangerouslySetInnerHTML={{
+                __html: trainerBio
+              }} /> : bio}
               </p>
             </div>
             {/* ================= BOTTOM ROW ================= */}
@@ -187,9 +155,9 @@ export default function InstructorSection({
                   <li key={index}>{c}</li>
                 ))}
               </ul>
-            </div> */}
+             </div> */}
             {/* <div className={styles.isactions}>
-            <button
+             <button
                 className={cn(styles.isbtn, styles.isbtnoutline)}
                 onClick={onLinkedIn}
               >
@@ -198,19 +166,17 @@ export default function InstructorSection({
                 </span>
                 View LinkedIn Profile
               </button>
-
-            <button
+              <button
                 className={cn(styles.isbtn, styles.isbtnoutline)}
                 onClick={onAsk}
               >
                 Ask a Question
               </button>
-          </div> */}
+             </div> */}
           </div>
 
 
         </div>
       </div>
-    </section>
-  );
+    </section>;
 }

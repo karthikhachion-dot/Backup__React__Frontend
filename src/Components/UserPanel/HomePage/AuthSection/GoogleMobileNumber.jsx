@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../../config/api";
 import React, { useEffect, useRef, useState } from "react";
 import "./LoginSection/Login.css";
 import { Link, useNavigate } from "react-router-dom";
@@ -7,8 +8,6 @@ import { AiFillCaretDown } from "react-icons/ai";
 import { countries, getDefaultCountry } from "../../../../countryUtils";
 import LoginBanner from "../../../../Assets/loginbackground.webp";
 import { MdKeyboardArrowRight } from "react-icons/md";
-
-
 const GoogleMobileNumber = () => {
   const [mobile, setMobile] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -19,32 +18,24 @@ const GoogleMobileNumber = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const mobileInputRef = useRef(null);
   const [selectedCountry, setSelectedCountry] = useState(getDefaultCountry());
-
-
   useEffect(() => {
-    fetch("https://api.country.is")
-      .then((res) => res.json())
-      .then((data) => {
-        data.country_code = (data.country || "").toUpperCase();
-        const userCountryCode = data?.country_code;
-        const matchedCountry = countries.find((c) => c.flag === userCountryCode);
-        if (matchedCountry) setSelectedCountry(matchedCountry);
-      })
-      .catch(() => { });
+    fetch("https://api.country.is").then(res => res.json()).then(data => {
+      data.country_code = (data.country || "").toUpperCase();
+      const userCountryCode = data?.country_code;
+      const matchedCountry = countries.find(c => c.flag === userCountryCode);
+      if (matchedCountry) setSelectedCountry(matchedCountry);
+    }).catch(() => {});
   }, []);
-
   useEffect(() => {
     if (isChecked) {
       setWhatsapp(mobile);
     }
   }, [mobile, isChecked]);
-
-  const handleCountrySelect = (country) => {
+  const handleCountrySelect = country => {
     setSelectedCountry(country);
     setAnchorEl(null);
     mobileInputRef.current?.focus();
   };
-
   const validateForm = () => {
     const newErrors = {};
     if (!mobile.trim()) {
@@ -60,56 +51,44 @@ const GoogleMobileNumber = () => {
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-
-const handleClick = async () => {
-  if (isLoading) return;           
-  if (!validateForm()) return;
-  setIsLoading(true);
-
-  const sanitizedMobile = mobile.trim().replace(/^(\+)?/, "");
-  const fullMobileNumber = `${selectedCountry.code} ${sanitizedMobile}`;
-
-  const payload = {
-    mobile: fullMobileNumber,
-    whatsapp:
-      whatsapp === mobile
-        ? fullMobileNumber
-        : `${selectedCountry.code} ${whatsapp.trim().replace(/^(\+)?/, "")}`,
-    country: selectedCountry.name,
-  };
-
-  try {
-    const res = await fetch("https://api.hachion.co/api/v1/user/complete-signup", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include", 
-      body: JSON.stringify(payload),
-    });
-
-    if (!res.ok) {
-      let msg = "Failed to complete signup";
-      try {
-        const err = await res.json();
-        msg = err?.error || msg;
-      } catch (_) {}
-      alert(msg);
-      return;
+  const handleClick = async () => {
+    if (isLoading) return;
+    if (!validateForm()) return;
+    setIsLoading(true);
+    const sanitizedMobile = mobile.trim().replace(/^(\+)?/, "");
+    const fullMobileNumber = `${selectedCountry.code} ${sanitizedMobile}`;
+    const payload = {
+      mobile: fullMobileNumber,
+      whatsapp: whatsapp === mobile ? fullMobileNumber : `${selectedCountry.code} ${whatsapp.trim().replace(/^(\+)?/, "")}`,
+      country: selectedCountry.name
+    };
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/v1/user/complete-signup`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        let msg = "Failed to complete signup";
+        try {
+          const err = await res.json();
+          msg = err?.error || msg;
+        } catch (_) {}
+        alert(msg);
+        return;
+      }
+      navigate("/");
+    } catch (err) {
+      console.error(err);
+      alert("Something went wrong while saving phone number");
+    } finally {
+      setIsLoading(false);
     }
-
-    
-    navigate("/");
-  } catch (err) {
-    console.error(err);
-    alert("Something went wrong while saving phone number");
-  } finally {
-    setIsLoading(false);
-  }
-};
-
-
-  const handleCheckboxChange = (e) => {
+  };
+  const handleCheckboxChange = e => {
     setIsChecked(e.target.checked);
     if (!e.target.checked) {
       setWhatsapp("");
@@ -117,8 +96,7 @@ const handleClick = async () => {
       setWhatsapp(mobile);
     }
   };
-
-  const handleWhatsappChange = (e) => {
+  const handleWhatsappChange = e => {
     setWhatsapp(e.target.value);
     if (e.target.value !== mobile) {
       setIsChecked(false);
@@ -126,9 +104,7 @@ const handleClick = async () => {
       setIsChecked(true);
     }
   };
-
-  return (
-    <>
+  return <>
       <div className='home-background'>
 
         <div className="container">
@@ -157,64 +133,37 @@ const handleClick = async () => {
                   Phone Number<span className="star">*</span>
                 </label>
                 <div className="register-field">
-                  <div className="password-field" style={{ position: "relative" }}>
-                    <button
-                      onClick={(e) => setAnchorEl(e.currentTarget)}
-                      className="mobile-button"
-                    >
-                      <Flag
-                        code={selectedCountry.flag}
-                        className="country-flag me-1"
-                      />
-                      <span style={{ marginRight: "5px", fontSize: "small" }}>
+                  <div className="password-field" style={{
+                  position: "relative"
+                }}>
+                    <button onClick={e => setAnchorEl(e.currentTarget)} className="mobile-button">
+                      <Flag code={selectedCountry.flag} className="country-flag me-1" />
+                      <span style={{
+                      marginRight: "5px",
+                      fontSize: "small"
+                    }}>
                         {selectedCountry.flag} ({selectedCountry.code})
                       </span>
                       <AiFillCaretDown />
                     </button>
 
-                    <Menu
-                      anchorEl={anchorEl}
-                      open={Boolean(anchorEl)}
-                      onClose={() => setAnchorEl(null)}
-                    >
-                      {countries.map((country) => (
-                        <MenuItem
-                          key={country.code}
-                          onClick={() => handleCountrySelect(country)}
-                        >
+                    <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
+                      {countries.map(country => <MenuItem key={country.code} onClick={() => handleCountrySelect(country)}>
                           <Flag code={country.flag} className="country-flag me-2" />
                           {country.name} ({country.code})
-                        </MenuItem>
-                      ))}
+                        </MenuItem>)}
                     </Menu>
 
-                    <input
-                      type="tel"
-                      className="form-control"
-                      ref={mobileInputRef}
-                      value={mobile}
-                      onChange={(e) => setMobile(e.target.value)}
-                      placeholder="Enter your mobile number"
-                      style={{ paddingLeft: "120px", border: "none" }}
-                      autoComplete="tel-national"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                    />
+                    <input type="tel" className="form-control" ref={mobileInputRef} value={mobile} onChange={e => setMobile(e.target.value)} placeholder="Enter your mobile number" style={{
+                    paddingLeft: "120px",
+                    border: "none"
+                  }} autoComplete="tel-national" inputMode="numeric" pattern="[0-9]*" />
                   </div>
-                  {errors.mobile && (
-                    <p className="error-field-message">{errors.mobile}</p>
-                  )}
+                  {errors.mobile && <p className="error-field-message">{errors.mobile}</p>}
                 </div>
 
                 <div className="confirm-number-label">
-                  <input
-                    className="confirm-number-check"
-                    type="checkbox"
-                    value=""
-                    id="flexCheckChecked"
-                    checked={isChecked}
-                    onChange={handleCheckboxChange}
-                  />
+                  <input className="confirm-number-check" type="checkbox" value="" id="flexCheckChecked" checked={isChecked} onChange={handleCheckboxChange} />
                   <label className="confirm-number-label" htmlFor="flexCheckChecked">
                     Make sure this number is registered on WhatsApp
                   </label>
@@ -225,63 +174,37 @@ const handleClick = async () => {
                   WhatsApp Number<span className="star">*</span>
                 </label>
                 <div className="register-field">
-                  <div className="password-field" style={{ position: "relative" }}>
-                    <button
-                      onClick={(e) => setAnchorEl(e.currentTarget)}
-                      className="mobile-button"
-                    >
-                      <Flag
-                        code={selectedCountry.flag}
-                        className="country-flag me-1"
-                      />
-                      <span style={{ marginRight: "5px", fontSize: "small" }}>
+                  <div className="password-field" style={{
+                  position: "relative"
+                }}>
+                    <button onClick={e => setAnchorEl(e.currentTarget)} className="mobile-button">
+                      <Flag code={selectedCountry.flag} className="country-flag me-1" />
+                      <span style={{
+                      marginRight: "5px",
+                      fontSize: "small"
+                    }}>
                         {selectedCountry.flag} ({selectedCountry.code})
                       </span>
                       <AiFillCaretDown />
                     </button>
 
-                    <Menu
-                      anchorEl={anchorEl}
-                      open={Boolean(anchorEl)}
-                      onClose={() => setAnchorEl(null)}
-                    >
-                      {countries.map((country) => (
-                        <MenuItem
-                          key={country.code}
-                          onClick={() => handleCountrySelect(country)}
-                        >
+                    <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
+                      {countries.map(country => <MenuItem key={country.code} onClick={() => handleCountrySelect(country)}>
                           <Flag code={country.flag} className="country-flag me-2" />
                           {country.name} ({country.code})
-                        </MenuItem>
-                      ))}
+                        </MenuItem>)}
                     </Menu>
 
-                    <input
-                      type="tel"
-                      className="form-control"
-                      ref={mobileInputRef}
-                      value={whatsapp}
-                      onChange={handleWhatsappChange}
-                      placeholder="Enter your mobile number"
-                      style={{ paddingLeft: "120px", border: "none" }}
-                      autoComplete="tel-national"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      disabled={isChecked}
-                    />
+                    <input type="tel" className="form-control" ref={mobileInputRef} value={whatsapp} onChange={handleWhatsappChange} placeholder="Enter your mobile number" style={{
+                    paddingLeft: "120px",
+                    border: "none"
+                  }} autoComplete="tel-national" inputMode="numeric" pattern="[0-9]*" disabled={isChecked} />
                   </div>
-                  {errors.whatsapp && (
-                    <p className="error-field-message">{errors.whatsapp}</p>
-                  )}
+                  {errors.whatsapp && <p className="error-field-message">{errors.whatsapp}</p>}
                 </div>
 
                 <div className="d-grid gap-2">
-                  <button
-                    type="button"
-                    className="register-btn"
-                    onClick={handleClick}
-                    disabled={isLoading}
-                  >
+                  <button type="button" className="register-btn" onClick={handleClick} disabled={isLoading}>
                     {isLoading ? "Confirming..." : "Confirm"}
                   </button>
                 </div>
@@ -290,8 +213,6 @@ const handleClick = async () => {
           </div>
         </div>
       </div>
-    </>
-  );
+    </>;
 };
-
 export default GoogleMobileNumber;

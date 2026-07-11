@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import KeyBenifit from "../../Assets/key.webp";
 // import KeyBenifit2 from "../../Assets/keynext.webp";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./Home.css";
 import key1 from "../../Assets/key1.webp";
 import key2 from "../../Assets/key2.webp";
@@ -10,8 +10,6 @@ import key4 from "../../Assets/key4.webp";
 import key5 from "../../Assets/key5.webp";
 
 const WhyChoose = () => {
-  const navigate = useNavigate();
-
   return (
     <div className="instructor-banner container">
       {/* Left side content */}
@@ -21,7 +19,7 @@ const WhyChoose = () => {
           Advance your career with Hachion’s expert-led IT training, trusted by learners worldwide for its unique features.
         </p>
         <div className="button-row">
-          <button className="border-button" onClick={() => navigate("/courses")}>Start Learning Today</button>
+          <Link className="border-button" to="/courses">Start Learning Today</Link>
         </div>
         <hr className="seperater" />
         <img
@@ -29,6 +27,8 @@ const WhyChoose = () => {
           alt="Key Benefit banner"
           className="key-image"
           fetchpriority="high"
+          width="656"
+          height="395"
         />
       </div>
 

@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import NoIndex from '../Common/NoIndex';
 import './Admin.css';
 import CourseQuery from './CourseQuery';
 import CorporateQuery from './CorporateQuery';
@@ -24,7 +25,8 @@ export default function Reports() {
     }
   };
   return (
-    <>   
+    <>
+    <NoIndex />
     <h3>Reports</h3>
     <div className="tabs-wrapper">
             <button className="tab-scroll-btn left" onClick={() => scrollTabs('left')}>

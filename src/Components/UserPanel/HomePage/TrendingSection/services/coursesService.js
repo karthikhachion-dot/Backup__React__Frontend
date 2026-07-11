@@ -1,12 +1,15 @@
+import { API_BASE_URL } from "../../../../../config/api";
 import axios from "axios";
-
 export const getTrendingCourses = async () => {
-  const { data } = await axios.get("https://api.hachion.co/trendingcourse");
+  const {
+    data
+  } = await axios.get(`${API_BASE_URL}/trendingcourse`);
   return data || [];
 };
-
 export const getCoursesSummary = async () => {
-  const { data } = await axios.get("https://api.hachion.co/courses/summary");
+  const {
+    data
+  } = await axios.get(`${API_BASE_URL}/courses/summary`);
   const raw = data || [];
   return raw.map(row => ({
     id: row[0],
@@ -21,6 +24,6 @@ export const getCoursesSummary = async () => {
     iamount: row[9],
     idiscount: row[10],
     itotal: row[11],
-    courseCategory: row[12],
+    courseCategory: row[12]
   }));
 };

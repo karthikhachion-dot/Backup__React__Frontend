@@ -1,10 +1,9 @@
 import React from "react";
 import "../Home.css";
 import PopupCourseCards from "./PopupCourseCards";
-import {  useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const BannerDeals = () => {
-  const navigate= useNavigate();
 
   return (
     <div className="discount-popup-component container">
@@ -17,7 +16,7 @@ const BannerDeals = () => {
         <p className="popup-content">Boost your career with the most in-demand courses near you.</p>
         <p className="popup-content"><span>🎓 200+ learners</span> from your city are already certified!</p>
         <div className="button-row">
-          <button className="limited-deal-button" onClick={() => {navigate("/discountdeals");}}>Explore Courses</button>
+          <Link className="limited-deal-button" to="/discountdeals">Explore Courses</Link>
         </div>
         </div>
 

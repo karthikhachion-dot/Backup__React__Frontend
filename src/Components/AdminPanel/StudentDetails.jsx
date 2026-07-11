@@ -1,6 +1,7 @@
-import  React, { useEffect } from 'react';
+import { API_BASE_URL } from "../../config/api";
+import React, { useEffect } from 'react';
 import { useState } from 'react';
-import { IoIosArrowForward } from 'react-icons/io'
+import { IoIosArrowForward } from 'react-icons/io';
 import { duration, styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -34,180 +35,157 @@ import axios from 'axios';
 import AdminPagination from './AdminPagination';
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { MdKeyboardArrowRight } from 'react-icons/md';
-
-const StyledTableCell = styled(TableCell)(({ theme }) => ({
-    [`&.${tableCellClasses.head}`]: {
-      backgroundColor: '#00AEEF',
-      color: theme.palette.common.white,
-      borderRight: '1px solid white',
-      padding: '3px 5px',
-    },
-    [`&.${tableCellClasses.body}`]: {
-      fontSize: 14,
-      padding: '3px 4px',
-      borderRight: '1px solid #e0e0e0',
-    },
-  }));
-  
-  const StyledTableRow = styled(TableRow)(({ theme }) => ({
-    '&:nth-of-type(odd)': {
-      backgroundColor: theme.palette.action.hover,
-    },
-    '&:last-child td, &:last-child th': {
-      border: 0,
-    },
-  }));
-
-  const staticData = [
-    {
-      id: 1,
-      name: 'John Doe',
-      email: 'john@example.com',
-      mobile: '123-456-7890',
-      country: 'USA',
-      date: '2025-01-01',
-      courseName: 'React Development',
-      timeZone: 'GMT-5',
-      visaStatus: 'Approved',
-    },
-    {
-      id: 2,
-      name: 'Jane Smith',
-      email: 'jane@example.com',
-      mobile: '987-654-3210',
-      country: 'Canada',
-      date: '2025-01-02',
-      courseName: 'Python Development',
-      timeZone: 'GMT-4',
-      visaStatus: 'Pending',
-    },
-  ];
-  
+const StyledTableCell = styled(TableCell)(({
+  theme
+}) => ({
+  [`&.${tableCellClasses.head}`]: {
+    backgroundColor: '#00AEEF',
+    color: theme.palette.common.white,
+    borderRight: '1px solid white',
+    padding: '3px 5px'
+  },
+  [`&.${tableCellClasses.body}`]: {
+    fontSize: 14,
+    padding: '3px 4px',
+    borderRight: '1px solid #e0e0e0'
+  }
+}));
+const StyledTableRow = styled(TableRow)(({
+  theme
+}) => ({
+  '&:nth-of-type(odd)': {
+    backgroundColor: theme.palette.action.hover
+  },
+  '&:last-child td, &:last-child th': {
+    border: 0
+  }
+}));
+const staticData = [{
+  id: 1,
+  name: 'John Doe',
+  email: 'john@example.com',
+  mobile: '123-456-7890',
+  country: 'USA',
+  date: '2025-01-01',
+  courseName: 'React Development',
+  timeZone: 'GMT-5',
+  visaStatus: 'Approved'
+}, {
+  id: 2,
+  name: 'Jane Smith',
+  email: 'jane@example.com',
+  mobile: '987-654-3210',
+  country: 'Canada',
+  date: '2025-01-02',
+  courseName: 'Python Development',
+  timeZone: 'GMT-4',
+  visaStatus: 'Pending'
+}];
 const StudentDetails = () => {
-const[registerStudent,setRegisterStudent]=useState([]);
- const [startDate, setStartDate] = useState(null);
- const[filteredStudent,setFilteredStudent]=useState([]);
-    const [endDate, setEndDate] = useState(null);
-    const [searchTerm,setSearchTerm]=useState("");
-    const[filteredDemo,setFilteredDemo]=useState([]);
-    const[filteredClass,setFilteredClass]=useState([]);
-    const[filteredMentor,setFilteredMentor]=useState([]);
-    const[filteredSelf,setFilteredSelf]=useState([]);
-    const [showDemoTable, setShowDemoTable] = useState(false);
+  const [registerStudent, setRegisterStudent] = useState([]);
+  const [startDate, setStartDate] = useState(null);
+  const [filteredStudent, setFilteredStudent] = useState([]);
+  const [endDate, setEndDate] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filteredDemo, setFilteredDemo] = useState([]);
+  const [filteredClass, setFilteredClass] = useState([]);
+  const [filteredMentor, setFilteredMentor] = useState([]);
+  const [filteredSelf, setFilteredSelf] = useState([]);
+  const [showDemoTable, setShowDemoTable] = useState(false);
   const [showClassTable, setShowClassTable] = useState(false);
   const [showMentoringTable, setShowMentoringTable] = useState(false);
   const [showSelfPlacedTable, setShowSelfPlacedTable] = useState(false);
-
   const handleViewDemo = () => {
     setShowDemoTable(true);
     setShowClassTable(false);
     setShowMentoringTable(false);
     setShowSelfPlacedTable(false);
   };
-
   const handleViewClass = () => {
     setShowDemoTable(false);
     setShowClassTable(true);
     setShowMentoringTable(false);
     setShowSelfPlacedTable(false);
   };
-
   const handleViewMentoring = () => {
     setShowDemoTable(false);
     setShowClassTable(false);
     setShowMentoringTable(true);
     setShowSelfPlacedTable(false);
   };
-
   const handleViewSelfPlaced = () => {
     setShowDemoTable(false);
     setShowClassTable(false);
     setShowMentoringTable(false);
     setShowSelfPlacedTable(true);
   };
-
-    useEffect(() => {
-      const fetchStudent = async () => {
-          try {
-              const response = await axios.get('https://api.hachion.co/registerstudent');
-              setRegisterStudent(response.data); // Use the curriculum state
-          } catch (error) {
-              console.error("Error fetching student list:", error.message);
-          }
-      };
-      fetchStudent();
-     
-      setFilteredStudent(registerStudent)
-      console.log(registerStudent);
+  useEffect(() => {
+    const fetchStudent = async () => {
+      try {
+        const response = await axios.get(`${API_BASE_URL}/registerstudent`);
+        setRegisterStudent(response.data); // Use the curriculum state
+      } catch (error) {
+        console.error("Error fetching student list:", error.message);
+      }
+    };
+    fetchStudent();
+    setFilteredStudent(registerStudent);
+    console.log(registerStudent);
   }, []);
-
   const [currentPage, setCurrentPage] = useState(1);
-              const [rowsPerPage, setRowsPerPage] = useState(10);
-              
-              const handlePageChange = (page) => {
-               setCurrentPage(page);
-               window.scrollTo(0, window.scrollY);
-             };
-             // Inside your CourseCategory component
-           
-           const handleRowsPerPageChange = (rows) => {
-             setRowsPerPage(rows);
-             setCurrentPage(1); // Reset to the first page whenever rows per page changes
-           };
-  
-           const displayedCourse = registerStudent.slice(
-            (currentPage - 1) * rowsPerPage,
-            currentPage * rowsPerPage
-          );
-    
-const handleDateFilter = () => {
-  const filtered = registerStudent.filter((item) => {
-    const Date = new Date(item.date); // Parse the date field
-    const start = startDate ? new Date(startDate).setHours(0, 0, 0, 0) : null;
-    const end = endDate ? new Date(endDate).setHours(23, 59, 59, 999) : null;
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+  const handlePageChange = page => {
+    setCurrentPage(page);
+    window.scrollTo(0, window.scrollY);
+  };
+  // Inside your CourseCategory component
 
-    return (
-      (!start || Date >= start) &&
-      (!end || Date <= end)
-    );
-  });
-
-  setFilteredStudent(filtered);
-};
-  return (
-    <>
+  const handleRowsPerPageChange = rows => {
+    setRowsPerPage(rows);
+    setCurrentPage(1); // Reset to the first page whenever rows per page changes
+  };
+  const displayedCourse = registerStudent.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);
+  const handleDateFilter = () => {
+    const filtered = registerStudent.filter(item => {
+      const Date = new Date(item.date); // Parse the date field
+      const start = startDate ? new Date(startDate).setHours(0, 0, 0, 0) : null;
+      const end = endDate ? new Date(endDate).setHours(23, 59, 59, 999) : null;
+      return (!start || Date >= start) && (!end || Date <= end);
+    });
+    setFilteredStudent(filtered);
+  };
+  return <>
     <div>
        <LocalizationProvider dateAdapter={AdapterDayjs}>
           <div className='course-category'>
            
             <div className='category'>
               <div className='category-header'>
-                <p style={{ marginBottom: 0 }}>Student Details</p>
+                <p style={{
+                marginBottom: 0
+              }}>Student Details</p>
               </div>
               <div className='date-schedule'>
                 Start Date
-                <DatePicker 
-        selected={startDate} 
-        onChange={(date) => setStartDate(date)} 
-        isClearable 
-        sx={{
-          '& .MuiIconButton-root':{color: '#00aeef'}
-       }}/>
+                <DatePicker selected={startDate} onChange={date => setStartDate(date)} isClearable sx={{
+                '& .MuiIconButton-root': {
+                  color: '#00aeef'
+                }
+              }} />
                 End Date
-                <DatePicker 
-        selected={endDate} 
-        onChange={(date) => setEndDate(date)} 
-        isClearable 
-        sx={{
-          '& .MuiIconButton-root':{color: '#00aeef'}
-       }}
-      />
-                <button className='filter' onClick={handleDateFilter} >Filter</button>
+                <DatePicker selected={endDate} onChange={date => setEndDate(date)} isClearable sx={{
+                '& .MuiIconButton-root': {
+                  color: '#00aeef'
+                }
+              }} />
+                <button className='filter' onClick={handleDateFilter}>Filter</button>
                
               </div>
               <div className='entries'>
                 <div className='entries-left'>
-                <p style={{ marginBottom: '0' }}>Show</p>
+                <p style={{
+                  marginBottom: '0'
+                }}>Show</p>
   <div className="btn-group">
     <button type="button" className="btn-number dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
       {rowsPerPage}
@@ -218,14 +196,18 @@ const handleDateFilter = () => {
       <li><a className="dropdown-item" href="#!" onClick={() => handleRowsPerPageChange(50)}>50</a></li>
     </ul>
   </div>
-  <p style={{ marginBottom: '0' }}>entries</p>
-</div>
+  <p style={{
+                  marginBottom: '0'
+                }}>entries</p>
+              </div>
                 <div className='entries-right'>
-                  <div className="search-div" role="search" style={{ border: '1px solid #d3d3d3' }}>
-                    <input className="search-input" type="search" placeholder="Enter Courses, Category or Keywords" aria-label="Search"
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}/>
-                    <button className="btn-search" type="submit"  ><IoSearch style={{ fontSize: '2rem' }} /></button>
+                  <div className="search-div" role="search" style={{
+                  border: '1px solid #d3d3d3'
+                }}>
+                    <input className="search-input" type="search" placeholder="Enter Courses, Category or Keywords" aria-label="Search" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+                    <button className="btn-search" type="submit"><IoSearch style={{
+                      fontSize: '2rem'
+                    }} /></button>
                   </div>
                 </div>
               </div>
@@ -233,7 +215,9 @@ const handleDateFilter = () => {
           </div>
         </LocalizationProvider>
       <TableContainer component={Paper}>
-          <Table sx={{ minWidth: 700 }} aria-label="customized table">
+          <Table sx={{
+          minWidth: 700
+        }} aria-label="customized table">
             <TableHead>
               <TableRow>
                 <StyledTableCell align='center'>
@@ -259,9 +243,7 @@ const handleDateFilter = () => {
               </TableRow>
             </TableHead>
             <TableBody>
-      {displayedCourse.length > 0
-    ? displayedCourse.map((row, index) => (
-        <StyledTableRow key={row.student_id}>
+      {displayedCourse.length > 0 ? displayedCourse.map((row, index) => <StyledTableRow key={row.student_id}>
           <StyledTableCell align='center'>
             <Checkbox />
           </StyledTableCell>
@@ -281,28 +263,19 @@ const handleDateFilter = () => {
                 <StyledTableCell align="center"><MdOutlineRemoveRedEye onClick={handleViewSelfPlaced} /></StyledTableCell>
                
          
-        </StyledTableRow>
-       ))
-         : (
-           <StyledTableRow>
+        </StyledTableRow>) : <StyledTableRow>
              <StyledTableCell colSpan={18} align="center">
                No data available.
              </StyledTableCell>
-           </StyledTableRow>
-         )}
+           </StyledTableRow>}
     </TableBody>
         </Table>
         </TableContainer>
         <div className='pagination-container'>
-                      <AdminPagination
-                  currentPage={currentPage}
-                  rowsPerPage={rowsPerPage}
-                  totalRows={registerStudent.length} // Use the full list for pagination
-                  onPageChange={handlePageChange}
-                />
+                      <AdminPagination currentPage={currentPage} rowsPerPage={rowsPerPage} totalRows={registerStudent.length} // Use the full list for pagination
+        onPageChange={handlePageChange} />
         </div>
-        {showDemoTable && (
-          <div>
+        {showDemoTable && <div>
           <LocalizationProvider dateAdapter={AdapterDayjs}>
            <div className='course-category'>
           <nav aria-label="breadcrumb">
@@ -317,32 +290,31 @@ const handleDateFilter = () => {
         </nav>    
             <div className='category'>
               <div className='category-header'>
-                <p style={{ marginBottom: 0 }}>View Live Demo</p>
+                <p style={{
+                  marginBottom: 0
+                }}>View Live Demo</p>
               </div>
               <div className='date-schedule'>
                 Start Date
-                <DatePicker 
-        selected={startDate} 
-        onChange={(date) => setStartDate(date)} 
-        isClearable 
-        sx={{
-          '& .MuiIconButton-root':{color: '#00aeef'}
-       }}/>
+                <DatePicker selected={startDate} onChange={date => setStartDate(date)} isClearable sx={{
+                  '& .MuiIconButton-root': {
+                    color: '#00aeef'
+                  }
+                }} />
                 End Date
-                <DatePicker 
-        selected={endDate} 
-        onChange={(date) => setEndDate(date)} 
-        isClearable 
-        sx={{
-          '& .MuiIconButton-root':{color: '#00aeef'}
-       }}
-      />
-                <button className='filter' onClick={handleDateFilter} >Filter</button>
+                <DatePicker selected={endDate} onChange={date => setEndDate(date)} isClearable sx={{
+                  '& .MuiIconButton-root': {
+                    color: '#00aeef'
+                  }
+                }} />
+                <button className='filter' onClick={handleDateFilter}>Filter</button>
                
               </div>
               <div className='entries'>
                 <div className='entries-left'>
-                <p style={{ marginBottom: '0' }}>Show</p>
+                <p style={{
+                    marginBottom: '0'
+                  }}>Show</p>
   <div className="btn-group">
     <button type="button" className="btn-number dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
       {rowsPerPage}
@@ -353,14 +325,18 @@ const handleDateFilter = () => {
       <li><a className="dropdown-item" href="#!" onClick={() => handleRowsPerPageChange(50)}>50</a></li>
     </ul>
   </div>
-  <p style={{ marginBottom: '0' }}>entries</p>
-</div>
+  <p style={{
+                    marginBottom: '0'
+                  }}>entries</p>
+                </div>
                 <div className='entries-right'>
-                  <div className="search-div" role="search" style={{ border: '1px solid #d3d3d3' }}>
-                    <input className="search-input" type="search" placeholder="Enter Courses, Category or Keywords" aria-label="Search"
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}/>
-                    <button className="btn-search" type="submit"  ><IoSearch style={{ fontSize: '2rem' }} /></button>
+                  <div className="search-div" role="search" style={{
+                    border: '1px solid #d3d3d3'
+                  }}>
+                    <input className="search-input" type="search" placeholder="Enter Courses, Category or Keywords" aria-label="Search" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+                    <button className="btn-search" type="submit"><IoSearch style={{
+                        fontSize: '2rem'
+                      }} /></button>
                   </div>
                   
                 </div>
@@ -385,9 +361,7 @@ const handleDateFilter = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-              {displayedCourse.length > 0
-    ? displayedCourse.map((row, index) => (
-                  <StyledTableRow key={row.id}>
+              {displayedCourse.length > 0 ? displayedCourse.map((row, index) => <StyledTableRow key={row.id}>
                     <StyledTableCell>{index + 1 + (currentPage - 1) * rowsPerPage}</StyledTableCell>
                     <StyledTableCell>1</StyledTableCell>
                   <StyledTableCell>02-01-2025</StyledTableCell>
@@ -398,32 +372,21 @@ const handleDateFilter = () => {
                   <StyledTableCell>1234</StyledTableCell>
                   <StyledTableCell>Active</StyledTableCell>
                   <StyledTableCell>01-01-2025</StyledTableCell>
-                  </StyledTableRow>
-                ))
-                : (
-                  <StyledTableRow>
+                  </StyledTableRow>) : <StyledTableRow>
                     <StyledTableCell colSpan={9} align="center">
                       No data available.
                     </StyledTableCell>
-                  </StyledTableRow>
-                )}
+                  </StyledTableRow>}
               </TableBody>
             </Table>
           </TableContainer>
           <div className='pagination-container'>
-                        <AdminPagination
-                    currentPage={currentPage}
-                    rowsPerPage={rowsPerPage}
-                    totalRows={filteredDemo.length} // Use the full list for pagination
-                    onPageChange={handlePageChange}
-                  />
+                        <AdminPagination currentPage={currentPage} rowsPerPage={rowsPerPage} totalRows={filteredDemo.length} // Use the full list for pagination
+          onPageChange={handlePageChange} />
              </div>
-        </div>
-      )}
+        </div>}
 
         </div>
-        </>
-  )
-}
-
-export default StudentDetails
+        </>;
+};
+export default StudentDetails;

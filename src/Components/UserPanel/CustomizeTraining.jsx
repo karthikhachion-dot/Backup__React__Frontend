@@ -65,7 +65,7 @@ const CustomizeTraining = () => {
         </div>
         </div>
         <div className="home-content">
-        <img src={training} alt='customized-training' className='key-image' fetchpriority="high"/>
+        <img src={training} alt='customized-training' className='key-image' fetchpriority="high" width="499" height="632"/>
       </div>
       </div>
       </div>

@@ -430,11 +430,12 @@
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.6s;
+  transform: translateX(-100%);
+  transition: transform 0.6s;
 }
 
 .enPayBtn:hover:not(.disabledBtn) {
@@ -443,7 +444,7 @@
 }
 
 .enPayBtn:hover:not(.disabledBtn)::before {
-  left: 100%;
+  transform: translateX(100%);
 }
 
 .enPayBtn:active:not(.disabledBtn) {
@@ -501,15 +502,16 @@
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.6s;
+  transform: translateX(-100%);
+  transition: transform 0.6s;
 }
 
 .paymentBtn:hover:not(:disabled)::before {
-  left: 100%;
+  transform: translateX(100%);
 }
 
 .paymentBtn:active:not(:disabled) {

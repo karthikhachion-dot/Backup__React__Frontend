@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
+import Canonical from '../../Common/Canonical';
 import '../Blogs.css';
 import { MdKeyboardArrowRight } from 'react-icons/md';
 
@@ -9,6 +11,25 @@ const RefundPolicy = () => {
 
     return (
         <>
+            <Canonical path="/refundpolicy" />
+            <Helmet>
+                <title>Refund Policy | Hachion</title>
+                <meta
+                    name="description"
+                    content="Read Hachion's refund policy for course enrollments, cancellations, and payment terms."
+                />
+                <meta name="robots" content="index, follow" />
+                <script type="application/ld+json">
+                  {JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.hachion.co" },
+                      { "@type": "ListItem", "position": 2, "name": "Refund Policy", "item": "https://www.hachion.co/refundpolicy" }
+                    ]
+                  })}
+                </script>
+            </Helmet>
             <div className='refund-container'>
                 {/* Breadcrumb */}
                 <div className='refund-header'>

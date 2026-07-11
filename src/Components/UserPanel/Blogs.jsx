@@ -1,5 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
+import { Link, useSearchParams } from "react-router-dom";
+import { API_BASE_URL } from "../../config/api";
 import BlogList from "./BlogList";
 import BlogsSidebar from "./BlogsSidebar";
 import LatestArticles from "./LatestArticles";
@@ -7,15 +9,41 @@ import WatchVideos from "./WatchVideos";
 import Pagination from "./Common/Pagination";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import { Helmet } from "react-helmet-async";
+import Canonical from "../Common/Canonical";
 import "./CoursePage/Course.css";
 import "./Bloglist.css";
 
 const Blogs = () => {
-  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [searchParams] = useSearchParams();
+  // Pre-selects a category when arriving via a "Blog Categories" link
+  // (?category=X) — reuses the same /blogs route and BlogList/filter API
+  // BlogsSidebar's own checkboxes already drive, no new page.
+  const categoryFromUrl = searchParams.get("category");
+  const [selectedCategories, setSelectedCategories] = useState(
+    categoryFromUrl ? [categoryFromUrl] : []
+  );
   const [currentPage, setCurrentPage] = useState(1);
   const [cardsPerPage, setCardsPerPage] = useState(6);
   const [totalBlogs, setTotalBlogs] = useState(0);
+  const [blogCategories, setBlogCategories] = useState([]);
   const bannerRef = useRef(null);
+
+  // Blog Categories browse row — same /blog/categories endpoint
+  // BlogsSidebar already fetches, kept independent so the existing sidebar
+  // filter component is left untouched.
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await axios.get(`${API_BASE_URL}/blog/categories`);
+        if (Array.isArray(response.data)) {
+          setBlogCategories(response.data);
+        }
+      } catch (error) {
+        console.error("Error fetching blog categories:", error);
+      }
+    };
+    fetchCategories();
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -45,13 +73,13 @@ const Blogs = () => {
 
   return (
     <>
+      <Canonical path="/blogs" />
       <Helmet>
         <title>Hachion's Blog | Online learning news, trends & insights</title>
         <meta
           name="description"
           content="Get the latest from Hachion, a global online learning platform offering world-class learning experiences to transform lives worldwide."
         />
-        <link rel="canonical" href="https://hachion.co/blogs" />
       </Helmet>
 
       <div className="blogs-header">
@@ -73,6 +101,34 @@ const Blogs = () => {
           <p className="learner-title-tag text-center mb-4">
             Discover useful resources and insights across tech categories
           </p>
+
+        {/* Reserves this row's height up front — it used to mount only once
+            blogCategories.length > 0, so the whole nav appeared out of
+            nowhere and pushed everything below it down (measured via
+            Lighthouse as this page's largest layout shift). */}
+        <nav aria-label="Blog categories" style={{ margin: "0 0 24px", padding: "0 16px", minHeight: blogCategories.length > 0 ? undefined : "37px" }}>
+          {blogCategories.length > 0 && (
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px" }}>
+              {blogCategories.map((cat) => (
+                <Link
+                  key={cat}
+                  to={`/blogs?category=${encodeURIComponent(cat)}`}
+                  style={{
+                    textDecoration: "none",
+                    color: "#000",
+                    border: "1px solid #000",
+                    borderRadius: "50px",
+                    padding: "8px 20px",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                  }}
+                >
+                  {cat}
+                </Link>
+              ))}
+            </div>
+          )}
+        </nav>
 
         <div className="course-content container">
           <BlogsSidebar onFilterChange={setSelectedCategories} />

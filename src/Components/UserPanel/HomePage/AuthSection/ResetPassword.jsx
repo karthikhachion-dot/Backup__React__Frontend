@@ -1,10 +1,10 @@
+import { API_BASE_URL } from "../../../../config/api";
 import React, { useState } from 'react';
 import "./LoginSection/Login.css";
 import { AiFillEye, AiFillEyeInvisible } from 'react-icons/ai';
 import { useNavigate } from 'react-router-dom';
 import LoginBanner from '../../../../Assets/loginbackground.webp';
 import { MdKeyboardArrowRight } from 'react-icons/md';
-
 const ResetPassword = () => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -13,57 +13,48 @@ const ResetPassword = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [registerMessage, setRegisterMessage] = useState('');
   const [messageType, setMessageType] = useState('');
-
   const navigate = useNavigate();
-
-  
   const userDataString = localStorage.getItem('registeruserData');
-  const registeruserData = userDataString ? JSON.parse(userDataString) : { email: '' };
+  const registeruserData = userDataString ? JSON.parse(userDataString) : {
+    email: ''
+  };
   const email = registeruserData.email || '';
-
-  
   const togglePasswordVisibility = () => {
     setPasswordType(passwordType === 'password' ? 'text' : 'password');
   };
-
   const toggleConfirmPasswordVisibility = () => {
     setConfirmPasswordType(confirmPasswordType === 'password' ? 'text' : 'password');
   };
-
-  
   const handleResetPassword = async () => {
     if (!newPassword || !confirmPassword) {
       setRegisterMessage('Please fill in all fields.');
       setMessageType('error');
       return;
     }
-
     if (newPassword !== confirmPassword) {
       setRegisterMessage('Passwords do not match.');
       setMessageType('error');
       return;
     }
-
     setIsLoading(true);
     setRegisterMessage('');
     setMessageType('');
-
     try {
-      const response = await fetch('https://api.hachion.co/api/v1/user/reset-password', {
-        method: 'POST', 
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch(`${API_BASE_URL}/api/v1/user/reset-password`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify({
           email: email,
-          newPassword: newPassword,       
+          newPassword: newPassword,
           confirmPassword: confirmPassword
-        }),
+        })
       });
-
       const text = await response.text();
       if (response.ok) {
         setRegisterMessage('Password reset successfully!');
         setMessageType('success');
-
         setTimeout(() => navigate('/login'), 1500);
       } else {
         setRegisterMessage(text || 'Failed to reset password.');
@@ -77,9 +68,7 @@ const ResetPassword = () => {
       setIsLoading(false);
     }
   };
-
-  return (
-    <>
+  return <>
       <div className='home-background'>
         <div className='container'>
           <nav aria-label="breadcrumb">
@@ -104,13 +93,7 @@ const ResetPassword = () => {
               <div className="login-mid">
                 <label className="login-label">New Password</label>
                 <div className="password-field">
-                  <input
-                    type={passwordType}
-                    className="form-control"
-                    placeholder="Enter new password"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                  />
+                  <input type={passwordType} className="form-control" placeholder="Enter new password" value={newPassword} onChange={e => setNewPassword(e.target.value)} />
                   <span className="eye-icon" onClick={togglePasswordVisibility}>
                     {passwordType === 'password' ? <AiFillEye /> : <AiFillEyeInvisible />}
                   </span>
@@ -118,49 +101,32 @@ const ResetPassword = () => {
 
                 <label className="login-label">Confirm Password</label>
                 <div className="password-field">
-                  <input
-                    type={confirmPasswordType}
-                    className="form-control"
-                    placeholder="Confirm new password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                  />
+                  <input type={confirmPasswordType} className="form-control" placeholder="Confirm new password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
                   <span className="eye-icon" onClick={toggleConfirmPasswordVisibility}>
                     {confirmPasswordType === 'password' ? <AiFillEye /> : <AiFillEyeInvisible />}
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  className="register-btn"
-                  onClick={handleResetPassword}   
-                  disabled={isLoading}
-                >
+                <button type="button" className="register-btn" onClick={handleResetPassword} disabled={isLoading}>
                   {isLoading ? 'Saving...' : 'Save Password'}
                 </button>
 
-                {registerMessage && (
-                  <div
-                    style={{
-                      color: messageType === 'success' ? 'green' : 'red',
-                      marginTop: '8px',
-                      fontSize: '13px',
-                      textAlign: 'center',
-                    }}
-                  >
+                {registerMessage && <div style={{
+                color: messageType === 'success' ? 'green' : 'red',
+                marginTop: '8px',
+                fontSize: '13px',
+                textAlign: 'center'
+              }}>
                     {registerMessage}
-                  </div>
-                )}
+                  </div>}
               </div>
             </div>
           </div>
         </div>
 
         {/* <Footer />
-        <StickyBar /> */}
+         <StickyBar /> */}
       </div>
-    </>
-  );
+    </>;
 };
-
 export default ResetPassword;

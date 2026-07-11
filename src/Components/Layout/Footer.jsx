@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import FooterLogo from '../../Assets/Logowhite.webp';
 import { IoIosMail, IoIosArrowForward } from "react-icons/io";
 import { FaPhone } from "react-icons/fa6";
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useParams, Link } from 'react-router-dom';
 import whatsapp from '../../Assets/logos_whatsapp-icon.webp';
 import facebook from '../../Assets/facebook.webp';
 import twitter from '../../Assets/twitter.webp';
@@ -31,7 +31,6 @@ const normalizeCourseNameFromSlug = (slug) => {
 };
 
 const Footer = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   const isCourseDetailPage = location.pathname.startsWith("/courses/");
 
@@ -72,8 +71,7 @@ const Footer = () => {
       "noopener,noreferrer"
     );
   };
-const handleNavigation = (course) => {
-
+const getCourseUrl = (course) => {
   const courseSlug = course?.course_name
     ?.toLowerCase()
     ?.replace(/\s+/g, "-");
@@ -84,10 +82,10 @@ const handleNavigation = (course) => {
 
   if (!courseSlug || !categorySlug) {
     console.error("Missing course/category", course);
-    return;
+    return null;
   }
 
-  navigate(`/courses/${categorySlug}/${courseSlug}`);
+  return `/courses/${categorySlug}/${courseSlug}`;
 };
 
   return (
@@ -199,15 +197,23 @@ const handleNavigation = (course) => {
                 {isLoading ? (
                   <p>Loading...</p>
                 ) : trendingCourses.length > 0 ? (
-                  trendingCourses.map(course => (
-                    <p
-                      key={course.trendingcourse_id}
-                      className="footer-content"
-                      onClick={() => handleNavigation(course)}
-                    >
-                      {course.course_name}
-                    </p>
-                  ))
+                  trendingCourses.map(course => {
+                    const courseUrl = getCourseUrl(course);
+                    return courseUrl ? (
+                      <Link
+                        key={course.trendingcourse_id}
+                        to={courseUrl}
+                        className="footer-content"
+                        style={{ textDecoration: "none", color: "inherit", display: "block" }}
+                      >
+                        {course.course_name}
+                      </Link>
+                    ) : (
+                      <p key={course.trendingcourse_id} className="footer-content">
+                        {course.course_name}
+                      </p>
+                    );
+                  })
                 ) : (
                   <p>No active courses</p>
                 )}
@@ -218,14 +224,14 @@ const handleNavigation = (course) => {
             <div className="footer-head">
               <p className="footer-heading">Hachion</p>
               <div className="footer-column">
-                <p className="footer-content" onClick={() => navigate('/aboutus')}>About us</p>
-                <p className="footer-content" onClick={() => navigate('/contactus')}>Contact us</p>
-                <p className="footer-content" onClick={() => navigate('/blogs')}>Blog</p>
-                <p className="footer-content" onClick={() => navigate('/sitemap')}>Sitemap</p>
+                <Link className="footer-content" style={{ textDecoration: "none", color: "inherit", display: "block" }} to='/aboutus'>About us</Link>
+                <Link className="footer-content" style={{ textDecoration: "none", color: "inherit", display: "block" }} to='/contactus'>Contact us</Link>
+                <Link className="footer-content" style={{ textDecoration: "none", color: "inherit", display: "block" }} to='/blogs'>Blog</Link>
+                <Link className="footer-content" style={{ textDecoration: "none", color: "inherit", display: "block" }} to='/sitemap'>Sitemap</Link>
                 {/* <p className="footer-content" onClick={() => navigate('/workshop')}>Workshop</p> */}
-                <p className="footer-content" onClick={() => navigate('/summer-tech-bootcamp-for-teens')}>
+                <Link className="footer-content" style={{ textDecoration: "none", color: "inherit", display: "block" }} to='/summer-tech-bootcamp-for-teens'>
                   Kids Summer Training
-                </p>
+                </Link>
               </div>
             </div>
 
@@ -233,10 +239,10 @@ const handleNavigation = (course) => {
             <div className="footer-head">
               <p className="footer-heading">Legal</p>
               <div className="footer-column">
-                <p className="footer-content" onClick={() => navigate('/terms')}>Terms & Conditions</p>
-                <p className="footer-content" onClick={() => navigate('/privacy')}>Privacy Policy</p>
-                <p className="footer-content" onClick={() => navigate('/refundpolicy')}>Refund Policy</p>
-                <p className="footer-content" onClick={() => navigate('/unsubscribe')}>Unsubscribe</p>
+                <Link className="footer-content" style={{ textDecoration: "none", color: "inherit", display: "block" }} to='/terms'>Terms & Conditions</Link>
+                <Link className="footer-content" style={{ textDecoration: "none", color: "inherit", display: "block" }} to='/privacy'>Privacy Policy</Link>
+                <Link className="footer-content" style={{ textDecoration: "none", color: "inherit", display: "block" }} to='/refundpolicy'>Refund Policy</Link>
+                <Link className="footer-content" style={{ textDecoration: "none", color: "inherit", display: "block" }} to='/unsubscribe'>Unsubscribe</Link>
               </div>
             </div>
 

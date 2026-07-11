@@ -7,6 +7,8 @@ const Loader = () => {
           src="/HachionLogo.png"
           alt="Loading..."
           className="loading-logo"
+          width="180"
+          height="180"
         />
         <div className="spinner"></div>
     </div>

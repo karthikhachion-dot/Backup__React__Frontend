@@ -1,11 +1,9 @@
+import { API_BASE_URL } from "../../../config/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
-
-const API_URL = "https://api.hachion.co/api/tools/item";
-
+const API_URL = `${API_BASE_URL}/api/tools/item`;
 export function useUpdateToolItem() {
   const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: async ({
       itemId,
@@ -13,35 +11,26 @@ export function useUpdateToolItem() {
       courseName,
       toolsName,
       toolsLink,
-      toolImage,
+      toolImage
     }) => {
       const formData = new FormData();
-
       formData.append("category_name", category_name);
       formData.append("courseName", courseName);
       formData.append("toolsName", toolsName);
       formData.append("toolsLink", toolsLink);
-
       if (toolImage) {
         formData.append("toolImage", toolImage);
       }
-
-      const res = await axios.put(
-        `${API_URL}/${itemId}`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
+      const res = await axios.put(`${API_URL}/${itemId}`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data"
         }
-      );
-
+      });
       return res.data;
     },
-
     onSuccess: () => {
       // 🔥 refresh table after update
       queryClient.invalidateQueries(["admin-tools-flat"]);
-    },
+    }
   });
 }

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { TbShare3 } from "react-icons/tb";
 import { MdBookmarkBorder, MdBookmark } from "react-icons/md";
 import fallbackImg from "../../../../Assets/18.webp";
@@ -55,6 +55,12 @@ const handleNavigation = () => {
     }
   );
 };
+
+// Same URL handleNavigation() computes, exposed so the "View Details"
+// button can render as a real crawlable <a href> via Link.
+const courseDetailsUrl = formattedCategory && formattedName
+  ? `/courses/${formattedCategory}/${formattedName}`
+  : null;
 
   const handleShare = async (e) => {
     e.stopPropagation();
@@ -151,15 +157,30 @@ const handleNavigation = () => {
 </div>
 
 
-        <button
-          className={`card-view-btn ${status === "Completed" ? "completed-btn" : ""}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleNavigation();
-          }}
-        >
-          {getButtonLabel()}
-        </button>
+        {courseDetailsUrl ? (
+          <Link
+            to={courseDetailsUrl}
+            state={{ courseData, activeTab }}
+            onClick={(e) => e.stopPropagation()}
+            style={{ textDecoration: "none" }}
+          >
+            <button
+              className={`card-view-btn ${status === "Completed" ? "completed-btn" : ""}`}
+            >
+              {getButtonLabel()}
+            </button>
+          </Link>
+        ) : (
+          <button
+            className={`card-view-btn ${status === "Completed" ? "completed-btn" : ""}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleNavigation();
+            }}
+          >
+            {getButtonLabel()}
+          </button>
+        )}
       </div>
     </div>
   );

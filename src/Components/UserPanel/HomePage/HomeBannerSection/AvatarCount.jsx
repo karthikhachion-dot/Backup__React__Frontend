@@ -54,6 +54,8 @@ export default function CustomSurplusAvatars() {
           src={src}
           alt={`Learner avatar ${index + 1}`}
           className="avatar-img"
+          width={150}
+          height={150}
         />
       ))}
 

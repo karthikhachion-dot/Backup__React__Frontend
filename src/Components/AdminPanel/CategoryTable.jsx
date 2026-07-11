@@ -1,4 +1,5 @@
 import * as React from 'react';
+import NoIndex from '../Common/NoIndex';
 import { styled } from '@mui/material/styles';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -79,6 +80,7 @@ export default function CategoryTable() {
   };
   return (
     <>
+      <NoIndex />
       <TableContainer component={Paper}>
         <Table sx={{ minWidth: 700 }} aria-label="customized table">
           <TableHead>

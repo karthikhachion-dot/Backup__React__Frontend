@@ -1,21 +1,20 @@
+import { API_BASE_URL } from "../../../config/api";
 import axios from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-
 export function useDeleteProject() {
   const queryClient = useQueryClient();
-
   return useMutation({
-    mutationFn: async (id) => {
-      const res = await axios.delete(
-        `https://api.hachion.co/projects/${id}`
-      );
-      return { id, message: res.data };
+    mutationFn: async id => {
+      const res = await axios.delete(`${API_BASE_URL}/projects/${id}`);
+      return {
+        id,
+        message: res.data
+      };
     },
-
-    onSuccess: ({ id }) => {
-      queryClient.setQueryData(["projects"], (oldProjects = []) =>
-        oldProjects.filter(project => project.projectId !== id)
-      );
-    },
+    onSuccess: ({
+      id
+    }) => {
+      queryClient.setQueryData(["projects"], (oldProjects = []) => oldProjects.filter(project => project.projectId !== id));
+    }
   });
 }

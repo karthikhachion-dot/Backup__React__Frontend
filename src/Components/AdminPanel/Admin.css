@@ -1565,3 +1565,165 @@ input:checked+.slider:before {
     font-size: 0.9rem;
   }
 }
+
+/* ============ ADMIN LOGIN / REGISTER PAGE ============ */
+/* Self-contained so this page renders correctly even if the
+   unrelated UserPanel Login.css chunk isn't loaded. */
+
+.login {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 40px;
+  height: 100%;
+  min-height: 100vh;
+  width: 100%;
+  background-image: url('../../Assets/loginbackground.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex-wrap: wrap;
+}
+
+.login-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  padding: 40px;
+  margin: 10px;
+  border-radius: 4px;
+  background-color: #EEEEEE;
+  width: 440px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.login-top {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  width: 100%;
+}
+
+.welcome-back {
+  font-size: 20px;
+  font-weight: 500;
+  color: #000;
+  width: 100%;
+}
+
+.login-continue {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #000;
+  width: 100%;
+}
+
+.login-mid {
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+.login-label {
+  margin: 6px 0 4px 0 !important;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+  display: block;
+  width: 100%;
+}
+
+.star {
+  color: #dc3545;
+  margin-left: 2px;
+}
+
+.login input.form-control {
+  background-color: #fff !important;
+  color: #000;
+  width: 100% !important;
+  height: 48px !important;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+.login input.form-control:focus {
+  outline: none;
+  border-color: #00AEEF;
+  box-shadow: 0 0 0 2px rgba(0, 174, 239, 0.25);
+}
+
+.login .input-group-text {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  color: #00AEEF;
+  transform: translateY(-50%);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.login .input-group {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.forgot-password {
+  display: inline;
+  font-size: 12px !important;
+  font-weight: 500;
+  color: #00AEEF;
+  cursor: pointer;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.forgot-password:hover {
+  text-decoration: none;
+}
+
+.go-to-register {
+  text-align: center;
+  margin-top: 20px;
+  color: #666;
+  font-size: 14px;
+  width: 100%;
+}
+
+.link-to-register {
+  color: #00AEEF;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.link-to-register:hover {
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .login {
+    justify-content: center;
+    padding: 20px;
+    background-color: #f5f5f5;
+  }
+
+  .login-left {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px 20px;
+  }
+}

@@ -1,4 +1,7 @@
+import { API_BASE_URL } from "../../../config/api";
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import { Helmet } from "react-helmet-async";
+import Canonical from "../../Common/Canonical";
 import "../Style.css";
 import "../Home.css";
 import { TbSlashes } from "react-icons/tb";
@@ -10,56 +13,30 @@ import axios from "axios";
 import Pagination from "../Common/Pagination";
 import { IoSearch } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
-
 import { useCourses } from "../../../Api/hooks/HomePageApi/NavbarApi/useCourses";
 import { useTrainersByCourse } from "../../../Api/hooks/CourseApi/useTrainersByCourse";
 import { useTrainers } from "../../../Api/hooks/HomePageApi/TrainingApi/useTrainers";
 import Loader from "../Common/Loader/Loader";
 import { useTrainerOptions } from "../../../Api/hooks/InstructorSection/useTrainerOptions";
-
 import TrainingEvents from '../HomePage/TrainingSection/TrainingEvents';
 import Learners from "../HomePage/LearnerSection/Learners";
-
-const isCourseOpen = (courseName) => {
+const isCourseOpen = courseName => {
   if (!courseName) return false;
-
   const blockedCourses = ["az-500", "az-900", "az-5000"];
-
   return !blockedCourses.includes(courseName.toLowerCase().trim());
 };
-
-const makeEnrollKey = (trainerName, courseName) =>
-  `${trainerName?.trim().toLowerCase()}::${courseName
-    ?.replace(/\+/g, " ")
-    ?.trim()
-    .toLowerCase()}`;
-
+const makeEnrollKey = (trainerName, courseName) => `${trainerName?.trim().toLowerCase()}::${courseName?.replace(/\+/g, " ")?.trim().toLowerCase()}`;
 const getTrainerCourseCount = (allTrainers, trainerName) => {
-  return new Set(
-    allTrainers
-      .filter(
-        (t) =>
-          t.trainer_name?.trim().toLowerCase() ===
-          trainerName?.trim().toLowerCase()
-      )
-      .map((t) => t.course_name?.replace(/\+/g, " ")?.trim().toLowerCase())
-  ).size;
+  return new Set(allTrainers.filter(t => t.trainer_name?.trim().toLowerCase() === trainerName?.trim().toLowerCase()).map(t => t.course_name?.replace(/\+/g, " ")?.trim().toLowerCase())).size;
 };
-
-
-const normalize = (str) => str?.trim().toLowerCase() ?? "";
-const decodeHtml = (html) => {
+const normalize = str => str?.trim().toLowerCase() ?? "";
+const decodeHtml = html => {
   if (!html) return "";
-
-  return html
-    .replace(/\\u003C/g, "<")
-    .replace(/\\u003E/g, ">")
-    .replace(/\\u0026/g, "&");
+  return html.replace(/\\u003C/g, "<").replace(/\\u003E/g, ">").replace(/\\u0026/g, "&");
 };
 const Instructors = () => {
   const titleRef = useRef(null);
   const navigate = useNavigate();
-
   const [courses, setCourses] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [cardsPerPage, setCardsPerPage] = useState(16);
@@ -68,32 +45,41 @@ const Instructors = () => {
   const [selectedTeacher, setSelectedTeacher] = useState("");
   const [showAllSummaries, setShowAllSummaries] = useState({});
   const [enrollCounts, setEnrollCounts] = useState({});
-
-  const { data: coursesData = [] } = useCourses();
-  const { data: trainers = [], isLoading, isError, error } = useTrainers();
- 
-  const { data: teacherOptions = [] } = useTrainerOptions();
-  const { data: trainersByCourse = [] } = useTrainersByCourse(selectedCourse);
+  const {
+    data: coursesData = []
+  } = useCourses();
+  const {
+    data: trainers = [],
+    isLoading,
+    isError,
+    error
+  } = useTrainers();
+  const {
+    data: teacherOptions = []
+  } = useTrainerOptions();
+  const {
+    data: trainersByCourse = []
+  } = useTrainersByCourse(selectedCourse);
 
   /* -----------------------------
      Courses list
   ----------------------------- */
   useEffect(() => {
     if (Array.isArray(coursesData)) {
-      setCourses(coursesData.map((c) => c.courseName));
+      setCourses(coursesData.map(c => c.courseName));
     }
   }, [coursesData]);
-
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth"
+    });
   }, []);
-
   useEffect(() => {
     setSelectedTeacher("");
     setCurrentPage(1);
   }, [selectedCourse]);
-
-  
   useEffect(() => {
     setCurrentPage(1);
   }, [searchTerm, selectedTeacher]);
@@ -102,75 +88,43 @@ const Instructors = () => {
      Filters
   ----------------------------- */
   const summaryMap = useMemo(() => {
-  const map = {};
-
-  teacherOptions.forEach((t) => {
-    map[t.trainer_name?.trim().toLowerCase()] = t.summary;
-  });
-
-  return map;
-}, [teacherOptions]);
-const filteredTrainers = useMemo(() => {
-  return trainers
-    .map((t) => {
+    const map = {};
+    teacherOptions.forEach(t => {
+      map[t.trainer_name?.trim().toLowerCase()] = t.summary;
+    });
+    return map;
+  }, [teacherOptions]);
+  const filteredTrainers = useMemo(() => {
+    return trainers.map(t => {
       const trainerName = t.trainer_name || t.trainerName;
       const courseName = t.course_name || t.courseName;
-
       const key = trainerName?.trim().toLowerCase();
-
       return {
         ...t,
         trainer_name: trainerName,
         course_name: courseName,
-
         // ✅ SUMMARY MERGE (MAIN FIX)
-        summary: summaryMap[key] || "",
+        summary: summaryMap[key] || ""
       };
-    })
-    .filter((trainer) => {
+    }).filter(trainer => {
       const term = normalize(searchTerm);
-
-      const matchesSearch =
-        term === "" ||
-        normalize(trainer.trainer_name).includes(term) ||
-        normalize(trainer.course_name).includes(term);
-
-      const matchesTeacher = selectedTeacher
-        ? normalize(trainer.trainer_name) === normalize(selectedTeacher)
-        : true;
-
-      const matchesCourse = selectedCourse
-        ? normalize(trainer.course_name) === normalize(selectedCourse)
-        : true;
-
+      const matchesSearch = term === "" || normalize(trainer.trainer_name).includes(term) || normalize(trainer.course_name).includes(term);
+      const matchesTeacher = selectedTeacher ? normalize(trainer.trainer_name) === normalize(selectedTeacher) : true;
+      const matchesCourse = selectedCourse ? normalize(trainer.course_name) === normalize(selectedCourse) : true;
       return matchesSearch && matchesCourse && matchesTeacher;
     });
-}, [trainers, searchTerm, selectedTeacher, selectedCourse, summaryMap]);
+  }, [trainers, searchTerm, selectedTeacher, selectedCourse, summaryMap]);
   const teacherDropdownOptions = useMemo(() => {
     if (selectedCourse) {
-      
-      const names = [
-        ...new Set(
-          trainers
-            .filter(
-              (t) => normalize(t.course_name) === normalize(selectedCourse)
-            )
-            .map((t) => t.trainer_name?.trim())
-            .filter(Boolean)
-        ),
-      ];
+      const names = [...new Set(trainers.filter(t => normalize(t.course_name) === normalize(selectedCourse)).map(t => t.trainer_name?.trim()).filter(Boolean))];
       return names;
     }
-    
-    return teacherOptions.map((t) =>
-      typeof t === "string" ? t : t.trainer_name
-    );
+    return teacherOptions.map(t => typeof t === "string" ? t : t.trainer_name);
   }, [selectedCourse, trainers, teacherOptions]);
-
-  const toggleShowAll = (trainerId) => {
-    setShowAllSummaries((prev) => ({
+  const toggleShowAll = trainerId => {
+    setShowAllSummaries(prev => ({
       ...prev,
-      [trainerId]: !prev[trainerId],
+      [trainerId]: !prev[trainerId]
     }));
   };
 
@@ -180,11 +134,8 @@ const filteredTrainers = useMemo(() => {
   useEffect(() => {
     const updateCardsPerPage = () => {
       const width = window.innerWidth;
-      if (width <= 768) setCardsPerPage(4);
-      else if (width <= 1024) setCardsPerPage(12);
-      else setCardsPerPage(4); 
+      if (width <= 768) setCardsPerPage(4);else if (width <= 1024) setCardsPerPage(12);else setCardsPerPage(4);
     };
-
     updateCardsPerPage();
     window.addEventListener("resize", updateCardsPerPage);
     return () => window.removeEventListener("resize", updateCardsPerPage);
@@ -195,95 +146,93 @@ const filteredTrainers = useMemo(() => {
   ----------------------------- */
   useEffect(() => {
     if (!filteredTrainers.length) return;
-
     const fetchCounts = async () => {
       const counts = {};
-
-      await Promise.all(
-        filteredTrainers.map(async (trainer) => {
-          if (!isCourseOpen(trainer.course_name)) return;
-
-          try {
-            const res = await axios.get(
-              "https://api.hachion.co/enroll/count",
-              {
-                params: {
-                  trainerName: trainer.trainer_name,
-                  courseName: trainer.course_name.replace(/\s+/g, "+"),
-                },
-              }
-            );
-
-            const key = makeEnrollKey(trainer.trainer_name, trainer.course_name);
-            counts[key] = res.data?.count ?? 0;
-          } catch (err) {
-            console.error("Enroll count error", err);
-          }
-        })
-      );
-
+      await Promise.all(filteredTrainers.map(async trainer => {
+        if (!isCourseOpen(trainer.course_name)) return;
+        try {
+          const res = await axios.get(`${API_BASE_URL}/enroll/count`, {
+            params: {
+              trainerName: trainer.trainer_name,
+              courseName: trainer.course_name.replace(/\s+/g, "+")
+            }
+          });
+          const key = makeEnrollKey(trainer.trainer_name, trainer.course_name);
+          counts[key] = res.data?.count ?? 0;
+        } catch (err) {
+          console.error("Enroll count error", err);
+        }
+      }));
       setEnrollCounts(counts);
     };
-
     fetchCounts();
   }, [filteredTrainers]);
-
-  const formatForUrl = (str) => str.toLowerCase().replace(/\s+/g, "-");
-
-  const handlePageChange = (page) => {
+  const formatForUrl = str => str.toLowerCase().replace(/\s+/g, "-");
+  const handlePageChange = page => {
     setCurrentPage(page);
     if (titleRef.current) {
       const offsetTop = titleRef.current.offsetTop - 20;
-      window.scrollTo({ top: offsetTop, behavior: "smooth" });
+      window.scrollTo({
+        top: offsetTop,
+        behavior: "smooth"
+      });
     }
   };
-
-  const renderStarRating = (rating) => (
-    <div className="rating-display">
+  const renderStarRating = rating => <div className="rating-display">
       <MdOutlineStar className="star-icon" />
       <span className="rating-number">{rating || 0}</span>
-    </div>
-  );
+    </div>;
+  const seoHead = <>
+      <Canonical path="/instructor-profiles" />
+      <Helmet>
+        <title>Meet Our Instructors | Hachion</title>
+        <meta name="description" content="Meet Hachion's expert instructors — industry professionals bringing real-world experience to every IT certification course." />
+        <meta name="robots" content="index, follow" />
+      </Helmet>
+    </>;
 
-  if (isLoading) return <Loader />;
-  if (isError) return <div>{error?.message || "Something went wrong"}</div>;
-
-  
-const groupedTrainers = Object.values(
-  filteredTrainers.reduce((acc, trainer) => {
+  // Title/canonical must render even while trainer data is loading (or if
+  // it fails to load) — otherwise a slow/broken data fetch leaves the page
+  // with no SEO signal at all for as long as it's stuck in this state.
+  if (isLoading) return <>{seoHead}<Loader /></>;
+  if (isError) return <>{seoHead}<div>{error?.message || "Something went wrong"}</div></>;
+  const groupedTrainers = Object.values(filteredTrainers.reduce((acc, trainer) => {
     // const name = trainer.trainer_name?.trim().toLowerCase();
-const name = trainer.trainer_name?.trim().toLowerCase();
-
-if (!acc[name]) {
-  acc[name] = {
-    ...trainer,
-    summary: trainer.summary, // ✅ FORCE KEEP
-    courses: [trainer.course_name],
-  };
-}
+    const name = trainer.trainer_name?.trim().toLowerCase();
     if (!acc[name]) {
       acc[name] = {
         ...trainer,
-        courses: [trainer.course_name],
+        summary: trainer.summary,
+        // ✅ FORCE KEEP
+        courses: [trainer.course_name]
+      };
+    }
+    if (!acc[name]) {
+      acc[name] = {
+        ...trainer,
+        courses: [trainer.course_name]
       };
     } else {
       if (!acc[name].courses.includes(trainer.course_name)) {
         acc[name].courses.push(trainer.course_name);
       }
     }
-
     return acc;
-  }, {})
-);
-
-const indexOfLastCard = currentPage * cardsPerPage;
-const indexOfFirstCard = indexOfLastCard - cardsPerPage;
-const currentCards = groupedTrainers.slice(indexOfFirstCard, indexOfLastCard);
-const totalCards = groupedTrainers.length;
+  }, {}));
+  const indexOfLastCard = currentPage * cardsPerPage;
+  const indexOfFirstCard = indexOfLastCard - cardsPerPage;
+  const currentCards = groupedTrainers.slice(indexOfFirstCard, indexOfLastCard);
+  const totalCards = groupedTrainers.length;
   /* -----------------------------
      UI
   ----------------------------- */
-  return (
+  return <>
+    <Canonical path="/instructor-profiles" />
+    <Helmet>
+      <title>Meet Our Instructors | Hachion</title>
+      <meta name="description" content="Meet Hachion's expert instructors — industry professionals bringing real-world experience to every IT certification course." />
+      <meta name="robots" content="index, follow" />
+    </Helmet>
     <div className="course-top">
       {/* Banner */}
       <div className="instructor-profile-banner">
@@ -313,61 +262,40 @@ const totalCards = groupedTrainers.length;
             <label htmlFor="search">Search:</label>
             <div className="search-input-wrapper">
               <IoSearch className="expert-search-icon" />
-              <input
-                type="text"
-                id="search"
-                placeholder="Search in your teachers..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
+              <input type="text" id="search" placeholder="Search in your teachers..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
             </div>
           </div>
 
           {/* Courses */}
           <div className="expert-filter-item">
             <label htmlFor="course">Courses:</label>
-            <select
-              id="course"
-              value={selectedCourse}
-              onChange={(e) => setSelectedCourse(e.target.value)}
-            >
+            <select id="course" value={selectedCourse} onChange={e => setSelectedCourse(e.target.value)}>
               <option value="">All Courses</option>
-              {courses.map((course, idx) => (
-                <option key={idx} value={course}>
+              {courses.map((course, idx) => <option key={idx} value={course}>
                   {course}
-                </option>
-              ))}
+                </option>)}
             </select>
           </div>
 
           {/* Teachers */}
           <div className="expert-filter-item">
             <label htmlFor="teacher">Teacher:</label>
-            <select
-              id="teacher"
-              value={selectedTeacher}
-              onChange={(e) => setSelectedTeacher(e.target.value)}
-            >
+            <select id="teacher" value={selectedTeacher} onChange={e => setSelectedTeacher(e.target.value)}>
               <option value="">All Teachers</option>
               {/* ✅ Uses derived options based on selected course */}
-              {teacherDropdownOptions.map((name) => (
-                <option key={name} value={name}>
+              {teacherDropdownOptions.map(name => <option key={name} value={name}>
                   {name}
-                </option>
-              ))}
+                </option>)}
             </select>
           </div>
 
           {/* Reset Button */}
           <div className="expert-filter-item">
-            <button
-              className="btn btn-secondary"
-              onClick={() => {
-                setSearchTerm("");
-                setSelectedCourse("");
-                setSelectedTeacher("");
-              }}
-            >
+            <button className="btn btn-secondary" onClick={() => {
+              setSearchTerm("");
+              setSelectedCourse("");
+              setSelectedTeacher("");
+            }}>
               Reset Filters
             </button>
           </div>
@@ -376,80 +304,48 @@ const totalCards = groupedTrainers.length;
         {/* Trainer Cards */}
         <div className="recent-entries-container">
           <div className="profiles-grid">
-            {currentCards.length > 0 ? (
-              currentCards.map((trainer) => {
-                console.log("RAW SUMMARY:", trainer.summary);
-try {
-  console.log("PARSED:", JSON.parse(`"${trainer.summary}"`));
-} catch (e) {
-  console.log("JSON PARSE ERROR:", e);
-}
-console.log("DECODED:", decodeHtml(trainer.summary));
-const courseCount = trainer.courses
-  ? trainer.courses.length
-  : getTrainerCourseCount(trainers, trainer.trainer_name);
-                const enrollKey = makeEnrollKey(
-                  trainer.trainer_name,
-                  trainer.course_name
-                );
-
-                const studentCount = enrollCounts[enrollKey] ?? 0;
-
-                const trainerKey =
-                  trainer.id || `${trainer.trainer_name}-${trainer.course_name}`;
-                const isSummaryExpanded = showAllSummaries[trainerKey];
-
-                return (
-                  <div className="instructor-card" key={trainerKey}>
+            {currentCards.length > 0 ? currentCards.map(trainer => {
+              console.log("RAW SUMMARY:", trainer.summary);
+              try {
+                console.log("PARSED:", JSON.parse(`"${trainer.summary}"`));
+              } catch (e) {
+                console.log("JSON PARSE ERROR:", e);
+              }
+              console.log("DECODED:", decodeHtml(trainer.summary));
+              const courseCount = trainer.courses ? trainer.courses.length : getTrainerCourseCount(trainers, trainer.trainer_name);
+              const enrollKey = makeEnrollKey(trainer.trainer_name, trainer.course_name);
+              const studentCount = enrollCounts[enrollKey] ?? 0;
+              const trainerKey = trainer.id || `${trainer.trainer_name}-${trainer.course_name}`;
+              const isSummaryExpanded = showAllSummaries[trainerKey];
+              return <div className="instructor-card" key={trainerKey}>
                     <div className="card-course-details">
                       <div className="instructor-image">
-                        <img
-                          alt={trainer.trainer_name}
-                          src={
-                            trainer.trainerImage
-                              ? `https://api.hachion.co/${trainer.trainerImage}`
-                              : "defaulttrainer.jpg"
-                          }
-                          className="instructor-image-single"
-                        />
+                        <img alt={trainer.trainer_name} src={trainer.trainerImage ? `${API_BASE_URL}/${trainer.trainerImage}` : "defaulttrainer.jpg"} className="instructor-image-single" />
                       </div>
 
                       <div className="instrctor-content">
                         <p className="expert-name">{trainer.trainer_name}</p>
                         {/* <p className="expert-course">{trainer.course_name}</p> */}
                         {/* <p className="expert-course">
+                         {trainer.courses ? trainer.courses.join(", ") : trainer.course_name}
+                         </p> */}
+                    <p className="expert-course" style={{
+                      whiteSpace: "normal",
+                      overflow: "visible",
+                      textOverflow: "unset",
+                      display: "block"
+                    }}>
   {trainer.courses ? trainer.courses.join(", ") : trainer.course_name}
-</p> */}
-<p
-  className="expert-course"
-  style={{
-    whiteSpace: "normal",
-    overflow: "visible",
-    textOverflow: "unset",
-    display: "block",
-  }}
->
-  {trainer.courses ? trainer.courses.join(", ") : trainer.course_name}
-</p>
+                    </p>
 
                         <div className="expert-about">
                           <p className="expert-me">About Me</p>
-                         <div
-  className={`expert-detail ${
-    isSummaryExpanded ? "expanded" : "collapsed"
-  }`}
-  dangerouslySetInnerHTML={{
-  __html: decodeHtml(trainer.summary || "No summary available"),
-}}
-/>
-                          {trainer.summary && (
-                            <button
-                              className="read-more-btn"
-                              onClick={() => toggleShowAll(trainerKey)}
-                            >
+                         <div className={`expert-detail ${isSummaryExpanded ? "expanded" : "collapsed"}`} dangerouslySetInnerHTML={{
+                        __html: decodeHtml(trainer.summary || "No summary available")
+                      }} />
+                          {trainer.summary && <button className="read-more-btn" onClick={() => toggleShowAll(trainerKey)}>
                               {isSummaryExpanded ? "Read Less ↑" : "Read More ↓"}
-                            </button>
-                          )}
+                            </button>}
                         </div>
 
                         <hr className="faq-seperater" />
@@ -459,15 +355,13 @@ const courseCount = trainer.courses
                             {renderStarRating(trainer.trainerUserRating || 5)}
                           </div>
 
-                          {isCourseOpen(trainer.course_name) && (
-                            <p className="student-count">
+                          {isCourseOpen(trainer.course_name) && <p className="student-count">
                               <FiUsers className="student-count-icon" />
                               <span className="student-count-number">
                                 {studentCount}
                               </span>
                               <span className="student-count-text">Students</span>
-                            </p>
-                          )}
+                            </p>}
 
                           <div className="course-count">
                             <HiPlayCircle className="course-count-icon" />
@@ -489,39 +383,26 @@ const courseCount = trainer.courses
                               }
                             )
                           }
-                        >
+                         >
                           View Profile
-                        </button> */}
+                         </button> */}
                       </div>
                     </div>
-                  </div>
-                );
-              })
-            ) : (
-              
-              <p className="no-results-message">No instructors found.</p>
-            )}
+                  </div>;
+            }) : <p className="no-results-message">No instructors found.</p>}
           </div>
 
           {/* Pagination */}
-          {totalCards > cardsPerPage && (
-            <div className="pagination-container">
-              <Pagination
-                currentPage={currentPage}
-                totalCards={totalCards}
-                cardsPerPage={cardsPerPage}
-                onPageChange={handlePageChange}
-              />
-            </div>
-          )}
+          {totalCards > cardsPerPage && <div className="pagination-container">
+              <Pagination currentPage={currentPage} totalCards={totalCards} cardsPerPage={cardsPerPage} onPageChange={handlePageChange} />
+            </div>}
         </div>
 
         <TrainingEvents />
-        
+
         <Learners page="corporate" />
       </div>
     </div>
-  );
+    </>;
 };
-
 export default Instructors;

@@ -5,9 +5,19 @@ import SidebarRight from './components/SidebarRight';
 import Pagination from '../Common/Pagination';
 import './Course.css';
 import { Helmet } from 'react-helmet-async';
+import Canonical from '../../Common/Canonical';
 import TrendingCourseNames from './components/TrendingCourseNames';
 import InstructorProfile from './components/InstructorProfile';
 import { MdKeyboardArrowRight } from 'react-icons/md';
+import { useCategories } from '../../../Api/hooks/SitemapPageApi/useCategories';
+
+// Same slug format Sidebar.jsx already uses to link to this same
+// /courses/:categoryName route — duplicated locally (not exported there)
+// so this stays a plain reference, not a cross-component dependency.
+const slugifyCategory = (text = "") =>
+  text.toString().trim().toLowerCase()
+    .replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "-")
+    .replace(/-+/g, "-").replace(/^-+|-+$/g, "");
 
 const Course = () => {
   const location = useLocation();
@@ -21,6 +31,9 @@ const Course = () => {
     price: []
   });
   const [isInitialized, setIsInitialized] = useState(false);
+  // Browse-by-category links below the listing — dynamic, same categories
+  // Sidebar's filter already uses, no new API call/component duplication.
+  const { data: categoriesData = [] } = useCategories();
 
   const bannerRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -111,6 +124,7 @@ const displayCategories = getBreadcrumbCategories();
 
   return (
     <>
+      <Canonical path={categoryName ? `/courses/${categoryName}` : "/courses"} />
       <Helmet>
         <title>Best Online IT Certification Courses & Programs | Hachion</title>
         <meta
@@ -171,6 +185,36 @@ const displayCategories = getBreadcrumbCategories();
             </div>
           </div>
         </div>
+
+        {/* Course Categories: dynamic (useCategories), real <a href> links
+            to the same category-filtered listing route Sidebar's checkbox
+            filter already uses — a separate browse row, not a change to
+            Sidebar's existing filter widget. */}
+        {categoriesData.length > 0 && (
+          <nav aria-label="Course categories" style={{ margin: "24px 0", padding: "0 16px" }}>
+            <h2 style={{ fontSize: "16px", fontWeight: 600, marginBottom: "12px" }}>Browse by Category</h2>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+              {categoriesData.map((cat) => (
+                <Link
+                  key={cat.id}
+                  to={`/courses/${slugifyCategory(cat.name)}`}
+                  style={{
+                    textDecoration: "none",
+                    color: "#000",
+                    border: "1px solid #000",
+                    borderRadius: "50px",
+                    padding: "8px 20px",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                  }}
+                >
+                  {cat.name}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
+
         <TrendingCourseNames />
         <InstructorProfile />
       </div>

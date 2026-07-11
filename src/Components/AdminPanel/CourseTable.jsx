@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config/api";
 import React, { useState } from 'react';
 import axios from 'axios';
 import { styled } from '@mui/material/styles';
@@ -18,31 +19,38 @@ import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import { FaEdit } from 'react-icons/fa';
 import { RiDeleteBin6Line } from 'react-icons/ri';
-const StyledTableCell = styled(TableCell)(({ theme }) => ({
+const StyledTableCell = styled(TableCell)(({
+  theme
+}) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: '#00AEEF',
-    color: theme.palette.common.white,
+    color: theme.palette.common.white
   },
   [`&.${tableCellClasses.body}`]: {
-    fontSize: 14,
-  },
+    fontSize: 14
+  }
 }));
-const StyledTableRow = styled(TableRow)(({ theme }) => ({
+const StyledTableRow = styled(TableRow)(({
+  theme
+}) => ({
   '&:nth-of-type(odd)': {
-    backgroundColor: theme.palette.action.hover,
-  },
+    backgroundColor: theme.palette.action.hover
+  }
 }));
-const CourseTable = ({ courses, fetchCourses }) => {
+const CourseTable = ({
+  courses,
+  fetchCourses
+}) => {
   const [open, setOpen] = useState(false);
   const [selectedRow, setSelectedRow] = useState(null);
   const [successMessage, setSuccessMessage] = useState('');
-  const handleEdit = (row) => {
+  const handleEdit = row => {
     setSelectedRow(row);
     setOpen(true);
   };
-  const handleDelete = async (id) => {
+  const handleDelete = async id => {
     try {
-      await axios.delete(`https://api.hachion.co/courses/all/${id}`);
+      await axios.delete(`${API_BASE_URL}/courses/all/${id}`);
       setSuccessMessage('Course deleted successfully!');
       fetchCourses();
     } catch (error) {
@@ -51,7 +59,7 @@ const CourseTable = ({ courses, fetchCourses }) => {
   };
   const handleSave = async () => {
     try {
-      await axios.put(`https://api.hachion.co/courses/all/${selectedRow.id}`, selectedRow);
+      await axios.put(`${API_BASE_URL}/courses/all/${selectedRow.id}`, selectedRow);
       setSuccessMessage('Course updated successfully!');
       fetchCourses();
       setOpen(false);
@@ -59,13 +67,20 @@ const CourseTable = ({ courses, fetchCourses }) => {
       console.error('Failed to update course:', error);
     }
   };
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setSelectedRow((prev) => ({ ...prev, [name]: value }));
+  const handleInputChange = e => {
+    const {
+      name,
+      value
+    } = e.target;
+    setSelectedRow(prev => ({
+      ...prev,
+      [name]: value
+    }));
   };
-return (
-    <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 700 }}>
+  return <TableContainer component={Paper}>
+      <Table sx={{
+      minWidth: 700
+    }}>
         <TableHead>
           <TableRow>
             <StyledTableCell>
@@ -79,8 +94,7 @@ return (
           </TableRow>
         </TableHead>
         <TableBody>
-          {courses.map((row, index) => (
-            <StyledTableRow key={row.id}>
+          {courses.map((row, index) => <StyledTableRow key={row.id}>
               <StyledTableCell>
                 <Checkbox />
               </StyledTableCell>
@@ -91,26 +105,25 @@ return (
               <StyledTableCell align="center">{row.courseName}</StyledTableCell>
               <StyledTableCell align="center">{row.date}</StyledTableCell>
               <StyledTableCell align="center">
-                <FaEdit onClick={() => handleEdit(row)} style={{ cursor: 'pointer', marginRight: '10px' }} />
-                <RiDeleteBin6Line onClick={() => handleDelete(row.id)} style={{ cursor: 'pointer' }} />
+                <FaEdit onClick={() => handleEdit(row)} style={{
+              cursor: 'pointer',
+              marginRight: '10px'
+            }} />
+                <RiDeleteBin6Line onClick={() => handleDelete(row.id)} style={{
+              cursor: 'pointer'
+            }} />
               </StyledTableCell>
-            </StyledTableRow>
-          ))}
+            </StyledTableRow>)}
         </TableBody>
       </Table>
-      <Pagination count={10} style={{ marginTop: '20px' }} />
+      <Pagination count={10} style={{
+      marginTop: '20px'
+    }} />
 
       <Dialog open={open} onClose={() => setOpen(false)}>
         <DialogTitle>Edit Course</DialogTitle>
         <DialogContent>
-          <TextField
-            margin="dense"
-            label="Course Name"
-            name="courseName"
-            fullWidth
-            value={selectedRow?.courseName || ''}
-            onChange={handleInputChange}
-          />
+          <TextField margin="dense" label="Course Name" name="courseName" fullWidth value={selectedRow?.courseName || ''} onChange={handleInputChange} />
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setOpen(false)}>Cancel</Button>
@@ -119,7 +132,6 @@ return (
           </Button>
         </DialogActions>
       </Dialog>
-    </TableContainer>
-  );
+    </TableContainer>;
 };
 export default CourseTable;

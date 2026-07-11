@@ -1,8 +1,7 @@
+import { API_BASE_URL } from "../../../config/api";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-
-const API_URL = "https://api.hachion.co/api/tools/all/flat";
-
+const API_URL = `${API_BASE_URL}/api/tools/all/flat`;
 export function useGetAllToolsFlat() {
   return useQuery({
     queryKey: ["admin-tools-flat"],
@@ -10,7 +9,8 @@ export function useGetAllToolsFlat() {
       const res = await axios.get(API_URL);
       return Array.isArray(res.data) ? res.data : [];
     },
-    staleTime: 5 * 60 * 1000, // 5 mins
-    refetchOnWindowFocus: false,
+    staleTime: 5 * 60 * 1000,
+    // 5 mins
+    refetchOnWindowFocus: false
   });
 }

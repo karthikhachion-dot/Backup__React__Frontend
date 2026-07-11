@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../../config/api";
 import React, { useEffect, useState } from "react";
 import styles from "./DemoClassSection.module.css";
 import { cn } from "../../../../utils";
@@ -9,8 +10,6 @@ import { useResendLiveClassEnrollEmail } from "../../../../Api/hooks/CourseApi/u
 import LoginModal from "../../Common/Loginmodal";
 import { useInstallmentStatus } from "../../../../Api/hooks/CourseApi/useInstallmentStatus";
 import axios from "axios";
-
-
 function DemoClassSectionLiveTab({
   scheduleLoading,
   scheduleError,
@@ -39,11 +38,7 @@ function DemoClassSectionLiveTab({
   onResendClick,
   resetLiveSubmitting
 }) {
-
-  const liveContent =
-    liveTraining && liveTraining.trim().length > 0
-      ? liveTraining
-      : `Join real-time instructor-led sessions from anywhere. This mode includes interactive classes, hands-on exercises, and live Q&A to ensure in-depth learning.
+  const liveContent = liveTraining && liveTraining.trim().length > 0 ? liveTraining : `Join real-time instructor-led sessions from anywhere. This mode includes interactive classes, hands-on exercises, and live Q&A to ensure in-depth learning.
 
 What's Included:
 • 80+ hours of video content
@@ -53,183 +48,125 @@ What's Included:
 • English
 • Lifetime access with free updates
 • No prior programming experience required`;
-
-  const { data: checkedSessions = [] } = useCheckEnrollmentForSessions(
-    selectedGroup?.sessions || [],
-    userProfile?.studentId || "",
-    courseName || ""
-  );
-
-  const sessionsToRender =
-    userProfile?.studentId && checkedSessions.length > 0
-      ? checkedSessions
-      : selectedGroup?.sessions || [];
+  const {
+    data: checkedSessions = []
+  } = useCheckEnrollmentForSessions(selectedGroup?.sessions || [], userProfile?.studentId || "", courseName || "");
+  const sessionsToRender = userProfile?.studentId && checkedSessions.length > 0 ? checkedSessions : selectedGroup?.sessions || [];
 
   // const { data: installmentStatusData, isLoading: installmentStatusLoading } =
   //   useInstallmentStatus(userProfile?.studentId, courseName);
 
-
-  const { data: installmentStatusData, isLoading: installmentStatusLoading } =
-  useInstallmentStatus(
-    userProfile?.studentId,
-    courseName,
-    selectedGroup?.batchId
-  );
-
+  const {
+    data: installmentStatusData,
+    isLoading: installmentStatusLoading
+  } = useInstallmentStatus(userProfile?.studentId, courseName, selectedGroup?.batchId);
   const navigate = useNavigate();
-  const { mutate: resendDemoEmail } = useResendEnrollEmail();
-  const { mutate: resendLiveClassEmail } = useResendLiveClassEnrollEmail();
-
+  const {
+    mutate: resendDemoEmail
+  } = useResendEnrollEmail();
+  const {
+    mutate: resendLiveClassEmail
+  } = useResendLiveClassEnrollEmail();
   const [sendingBatchId, setSendingBatchId] = React.useState(null);
   const [resendMessage, setResendMessage] = React.useState("");
   const [resendError, setResendError] = React.useState("");
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [notifyViaMap, setNotifyViaMap] = useState({});
-
   useEffect(() => {
     if (!resendMessage && !resendError) return;
-
     const t = setTimeout(() => {
       setResendMessage("");
       setResendError("");
     }, 10000);
-
     return () => clearTimeout(t);
   }, [resendMessage, resendError]);
-
   useEffect(() => {
     if (isRequestBatchSuccess || requestBatchError) {
       setIsSubmitting(false);
     }
   }, [isRequestBatchSuccess, requestBatchError]);
-
   useEffect(() => {
     setIsSubmitting(false);
   }, [resetLiveSubmitting]);
-
   const handleNotifyChange = (sessionId, type, checked) => {
-    setNotifyViaMap((prev) => ({
+    setNotifyViaMap(prev => ({
       ...prev,
       [sessionId]: {
         email: type === "email" ? checked : prev[sessionId]?.email ?? true,
-        whatsapp: type === "whatsapp" ? checked : prev[sessionId]?.whatsapp ?? false,
-      },
+        whatsapp: type === "whatsapp" ? checked : prev[sessionId]?.whatsapp ?? false
+      }
     }));
   };
-  const handleEnrollWithLoginCheck = async (sess) => {
-  console.log("CLICK Enroll for sess:", sess);
-
-  if (isProfileLoading) return;
-
-  if (!userProfile || !userProfile.studentId) {
-    onCloseRegisterPrompt && onCloseRegisterPrompt();
-    setIsSubmitting(false);
-
-    saveRedirectUrl();
-    setShowRegisterPrompt(true);
-    return;
-  }
-
-  try {
-    console.log("Calling checkInstallment API with:", {
-      studentId: userProfile.studentId,
-      courseName,
-      batchId: sess.batchId,
-    });
-
-    const res = await axios.get(
-      "https://api.hachion.co/razorpay/checkInstallment",
-      {
+  const handleEnrollWithLoginCheck = async sess => {
+    console.log("CLICK Enroll for sess:", sess);
+    if (isProfileLoading) return;
+    if (!userProfile || !userProfile.studentId) {
+      onCloseRegisterPrompt && onCloseRegisterPrompt();
+      setIsSubmitting(false);
+      saveRedirectUrl();
+      setShowRegisterPrompt(true);
+      return;
+    }
+    try {
+      console.log("Calling checkInstallment API with:", {
+        studentId: userProfile.studentId,
+        courseName,
+        batchId: sess.batchId
+      });
+      const res = await axios.get(`${API_BASE_URL}/razorpay/checkInstallment`, {
         params: {
           studentId: userProfile.studentId,
           courseName: courseName,
-          batchId: sess.batchId, // ✅ IMPORTANT: pass batchId
-        },
-      }
-    );
-
-    const installmentStatusData = res.data;
-
-    console.log("Installment API response:", installmentStatusData);
-    console.log("Clicked sess.batchId:", sess.batchId);
-
-    if (
-      installmentStatusData?.requestStatus === "approved" &&
-      installmentStatusData?.batchId === sess.batchId
-    ) {
-      const slug = courseName?.toLowerCase().replace(/\s+/g, "-");
-
-      navigate(`/installments/${slug}`, {
-        state: {
-          selectedBatchData: {
-            ...sess,
-            schedule_course_name: courseName,
-            courseName: courseName,
-          },
-          numSelectedInstallments:
-            installmentStatusData.numSelectedInstallments,
-        },
+          batchId: sess.batchId // ✅ IMPORTANT: pass batchId
+        }
       });
-
-      return; // ⛔ stop normal enroll flow
+      const installmentStatusData = res.data;
+      console.log("Installment API response:", installmentStatusData);
+      console.log("Clicked sess.batchId:", sess.batchId);
+      if (installmentStatusData?.requestStatus === "approved" && installmentStatusData?.batchId === sess.batchId) {
+        const slug = courseName?.toLowerCase().replace(/\s+/g, "-");
+        navigate(`/installments/${slug}`, {
+          state: {
+            selectedBatchData: {
+              ...sess,
+              schedule_course_name: courseName,
+              courseName: courseName
+            },
+            numSelectedInstallments: installmentStatusData.numSelectedInstallments
+          }
+        });
+        return; // ⛔ stop normal enroll flow
+      }
+    } catch (err) {
+      console.error("Error checking installment status:", err);
+      // If API fails, just continue normal enroll flow
     }
-  } catch (err) {
-    console.error("Error checking installment status:", err);
-    // If API fails, just continue normal enroll flow
-  }
 
-  // ✅ Else → continue EXISTING flow (NewEnrollNow)
-  onEnrollClick(sess, {
-    email: notifyViaMap[sess.id]?.email ?? true,
-    whatsapp: notifyViaMap[sess.id]?.whatsapp ?? false,
-    requestInstallment: true,
-  });
-};
-
-
-
-  return (
-    <div className={styles.dcgrid}>
+    // ✅ Else → continue EXISTING flow (NewEnrollNow)
+    onEnrollClick(sess, {
+      email: notifyViaMap[sess.id]?.email ?? true,
+      whatsapp: notifyViaMap[sess.id]?.whatsapp ?? false,
+      requestInstallment: true
+    });
+  };
+  return <div className={styles.dcgrid}>
       <div>
         <div className={styles.dcrequestImage}>
           <img src="/live-training.jpg" alt="Student" />
         </div>
-        <div
-          className={
-            liveGroups && liveGroups.length > 0
-              ? styles.dcslots
-              : ""
-          }
-        >
+        <div className={liveGroups && liveGroups.length > 0 ? styles.dcslots : ""}>
 
-          {scheduleLoading && (
-            <div className={styles.dcslot}>
+          {scheduleLoading && <div className={styles.dcslot}>
               <div className={styles.dcslotdate}>Loading slots...</div>
-            </div>
-          )}
+            </div>}
 
-          {!scheduleLoading && scheduleError && (
-            <div className={styles.dcslot}>
+          {!scheduleLoading && scheduleError && <div className={styles.dcslot}>
               <div className={styles.dcslotdate}>
                 Failed to load schedule. Please try again.
               </div>
-            </div>
-          )}
+            </div>}
 
-          {!scheduleLoading &&
-            !scheduleError &&
-            liveGroups &&
-            liveGroups.length > 0 &&
-            liveGroups.map((g) => (
-              <div
-                key={g.key}
-                className={cn(
-                  styles.dcslot,
-                  selectedGroupKey === g.key && styles.dcslotActive,
-                  selectedGroupKey === g.key && `${styles.dcslotActive} ${g.type === "live" ? styles['live-active'] : styles['demo-active']}`
-                )}
-                onClick={() => setSelectedGroupKey(g.key)}
-              >
+          {!scheduleLoading && !scheduleError && liveGroups && liveGroups.length > 0 && liveGroups.map(g => <div key={g.key} className={cn(styles.dcslot, selectedGroupKey === g.key && styles.dcslotActive, selectedGroupKey === g.key && `${styles.dcslotActive} ${g.type === "live" ? styles['live-active'] : styles['demo-active']}`)} onClick={() => setSelectedGroupKey(g.key)}>
                 <div className={styles.dcslotdate}>{g.day}</div>
 
                 <div className={styles.dcslotcount}>
@@ -238,38 +175,19 @@ What's Included:
                   </strong>
                 </div>
 
-                <div
-                  className={cn(
-                    styles.dcslotbadge,
-                    g.type === "live"
-                      ? styles.dcslotbadgeislive
-                      : styles.dcslotbadgeisdemo
-                  )}
-                >
+                <div className={cn(styles.dcslotbadge, g.type === "live" ? styles.dcslotbadgeislive : styles.dcslotbadgeisdemo)}>
                   {g.totalSlots}{" "}
-                  {g.type === "live"
-                    ? "Live Class" + (g.totalSlots === 1 ? "" : "es")
-                    : g.totalSlots === 1
-                      ? "demo"
-                      : "demos"}
+                  {g.type === "live" ? "Live Class" + (g.totalSlots === 1 ? "" : "es") : g.totalSlots === 1 ? "demo" : "demos"}
                 </div>
-              </div>
-            ))}
+              </div>)}
 
-          {!scheduleLoading &&
-            !scheduleError &&
-            (!liveGroups || liveGroups.length === 0) && (
-              <div className={styles.noLiveSlotsContainer}>
+          {!scheduleLoading && !scheduleError && (!liveGroups || liveGroups.length === 0) && <div className={styles.noLiveSlotsContainer}>
                 <div className={cn(liveGroups && liveGroups.length > 0 ? styles.dcslot : styles.noLiveSlot)}>
                   <div className={styles.dcslotdate}>
                     No live batches scheduled
                   </div>
                 </div>
-                <div
-                  className={cn(
-                    liveGroups && liveGroups.length > 0 ? styles.dcempty : styles.noLiveClass
-                  )}
-                >
+                <div className={cn(liveGroups && liveGroups.length > 0 ? styles.dcempty : styles.noLiveClass)}>
                   <div className={styles.dcemptyicon}>
                     <img src="/calendar.png" alt="calendar" />
                   </div>
@@ -279,106 +197,86 @@ What's Included:
                     time
                   </p>
 
-                  <button
-                    className={styles.dclink}
-                    disabled={isSubmitting || isRequestBatchLoading || isProfileLoading}
-                    onClick={() => {
-                      if (isSubmitting || isRequestBatchLoading) return;
-
-
-                      if (!userProfile || !userProfile.studentId) {
-
-                        saveRedirectUrl();
-
-                        setShowRegisterPrompt(true);
-                        return;
-                      }
-
-                      setIsSubmitting(true);
-                      onRequestClick();
-                    }}
-                  >
+                  <button className={styles.dclink} disabled={isSubmitting || isRequestBatchLoading || isProfileLoading} onClick={() => {
+              if (isSubmitting || isRequestBatchLoading) return;
+              if (!userProfile || !userProfile.studentId) {
+                saveRedirectUrl();
+                setShowRegisterPrompt(true);
+                return;
+              }
+              setIsSubmitting(true);
+              onRequestClick();
+            }}>
                     {isSubmitting || isRequestBatchLoading ? "Submitting..." : "Request Batch"}
                   </button>
-                  {enrollSuccessMessage && (
-                    <p style={{ color: "green", fontSize: "14px", marginTop: "6px" }}>
+                  {enrollSuccessMessage && <p style={{
+              color: "green",
+              fontSize: "14px",
+              marginTop: "6px"
+            }}>
                       {enrollSuccessMessage}
-                    </p>
-                  )}
+                    </p>}
 
-                  {enrollErrorMessage && (
-                    <p style={{ color: "red", fontSize: "14px", marginTop: "6px" }}>
+                  {enrollErrorMessage && <p style={{
+              color: "red",
+              fontSize: "14px",
+              marginTop: "6px"
+            }}>
                       {enrollErrorMessage}
-                    </p>
-                  )}
+                    </p>}
 
-                  {showMessage && isRequestBatchSuccess && (
-                    <p
-                      style={{
-                        color: "#0A8754",
-                        fontSize: "14px",
-                        marginTop: "6px",
-                        lineHeight: "1.4",
-                      }}
-                    >
+                  {showMessage && isRequestBatchSuccess && <p style={{
+              color: "#0A8754",
+              fontSize: "14px",
+              marginTop: "6px",
+              lineHeight: "1.4"
+            }}>
                       Your request has been submitted successfully.
                       <br />
                       Our team will contact you shortly with batch details.
-                    </p>
-                  )}
+                    </p>}
 
-                  {showMessage && requestBatchError && (
-                    <p
-                      style={{
-                        color: "#D93025",
-                        fontSize: "14px",
-                        marginTop: "6px",
-                        lineHeight: "1.4",
-                      }}
-                    >
+                  {showMessage && requestBatchError && <p style={{
+              color: "#D93025",
+              fontSize: "14px",
+              marginTop: "6px",
+              lineHeight: "1.4"
+            }}>
                       Unable to submit your request right now.
                       <br />
                       Please try again in a few minutes.
-                    </p>
-                  )}
+                    </p>}
 
-                  {resendMessage && (
-                    <p style={{ color: "green", fontSize: "13px" }}>
+                  {resendMessage && <p style={{
+              color: "green",
+              fontSize: "13px"
+            }}>
                       {resendMessage}
-                    </p>
-                  )}
+                    </p>}
 
-                  {resendError && (
-                    <p style={{ color: "red", fontSize: "13px" }}>
+                  {resendError && <p style={{
+              color: "red",
+              fontSize: "13px"
+            }}>
                       {resendError}
-                    </p>
-                  )}
+                    </p>}
                 </div>
-              </div>
-            )}
+              </div>}
         </div>
 
-        {selectedGroup && (
-          <div className={styles.dcdetails}>
+        {selectedGroup && <div className={styles.dcdetails}>
             <div className={styles.dcdetailscol}>
               <h4>Class Details</h4>
 
-              <div
-                style={{
-                  maxHeight: "240px",
-                  overflowY:
-                    selectedGroup.sessions.length > 1 ? "auto" : "hidden",
-                  paddingRight:
-                    selectedGroup.sessions.length > 1 ? "8px" : "0",
-                  boxSizing: "border-box",
-                }}
-              >
-                {sessionsToRender.map((sess) => {
-                  const isEnrolled = sess._isEnrolled ?? false;
-
-                  return (
-
-                    <div key={sess.id} className={styles.dcdetailrow}>
+              <div style={{
+            maxHeight: "240px",
+            overflowY: selectedGroup.sessions.length > 1 ? "auto" : "hidden",
+            paddingRight: selectedGroup.sessions.length > 1 ? "8px" : "0",
+            boxSizing: "border-box"
+          }}>
+                {sessionsToRender.map(sess => {
+              const isEnrolled = sess._isEnrolled ?? false;
+              return <div key={sess.id} className={styles.dcdetailrow}>
                       <div>
                         <div className={styles.dcmuted}>
                           {sess.mode === "Live Demo" ? "Demo Session" : "Live Class"}
@@ -389,130 +287,87 @@ What's Included:
 
                        <div className={styles.dcdetailmeta}>
   {sess.duration || "60 min"}
-</div>
+                  </div>
                       </div>
                       {sess.mode === "Live Demo" && isEnrolled ? (
-                        /* =========================
-                           LIVE DEMO → OLD BEHAVIOR
-                           ========================= */
-                        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                /* =========================
+                   LIVE DEMO → OLD BEHAVIOR
+                   ========================= */
+                <div style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px"
+                }}>
 
-                          <button
-                            className={styles.dcbtnDisabled}
-                            disabled
-                          >
+                          <button className={styles.dcbtnDisabled} disabled>
                             Enrolled
                           </button>
 
-                          <button
-                            className={styles.dclink}
-                            disabled={sess.resendCount >= 3 || sendingBatchId === sess.batchId}
-                            onClick={() => {
-                              setSendingBatchId(sess.batchId);
-                              const isLiveClass = sess.mode === "Live Class";
-
-                              const resendFn = isLiveClass
-                                ? resendLiveClassEmail
-                                : resendDemoEmail;
-
-                              resendFn(
-                                {
-                                  email: userProfile.email,
-                                  batchId: sess.batchId,
-                                },
-                                {
-                                  onSuccess: (msg) => {
-                                    setSendingBatchId(null);
-                                    setResendError("");
-                                    setResendMessage(typeof msg === "string" ? msg : msg?.message);
-                                  },
-                                  onError: (err) => {
-                                    setSendingBatchId(null);
-                                    const backendMsg =
-                                      typeof err?.response?.data === "string"
-                                        ? err.response.data
-                                        : err?.response?.data?.message;
-
-                                    setResendMessage("");
-                                    setResendError(backendMsg || "Failed to resend email");
-                                  },
-                                }
-                              );
-
-                            }}
-                          >
-                            {sess.resendCount >= 3
-                              ? "Limit Reached"
-                              : sendingBatchId === sess.batchId
-                                ? "Sending..."
-                                : "Resend"}
+                          <button className={styles.dclink} disabled={sess.resendCount >= 3 || sendingBatchId === sess.batchId} onClick={() => {
+                    setSendingBatchId(sess.batchId);
+                    const isLiveClass = sess.mode === "Live Class";
+                    const resendFn = isLiveClass ? resendLiveClassEmail : resendDemoEmail;
+                    resendFn({
+                      email: userProfile.email,
+                      batchId: sess.batchId
+                    }, {
+                      onSuccess: msg => {
+                        setSendingBatchId(null);
+                        setResendError("");
+                        setResendMessage(typeof msg === "string" ? msg : msg?.message);
+                      },
+                      onError: err => {
+                        setSendingBatchId(null);
+                        const backendMsg = typeof err?.response?.data === "string" ? err.response.data : err?.response?.data?.message;
+                        setResendMessage("");
+                        setResendError(backendMsg || "Failed to resend email");
+                      }
+                    });
+                  }}>
+                            {sess.resendCount >= 3 ? "Limit Reached" : sendingBatchId === sess.batchId ? "Sending..." : "Resend"}
                           </button>
-                        </div>
-                      ) : sess.mode === "Live Class" && isEnrolled && (Number(sess.amount) > 0 || sess._installmentsCompleted)
-
-                        ? (
-                          /* =========================
-                             LIVE CLASS → PAID → ENROLLED
-                             ========================= */
-                          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                        </div>) : sess.mode === "Live Class" && isEnrolled && (Number(sess.amount) > 0 || sess._installmentsCompleted) ? (
+                /* =========================
+                   LIVE CLASS → PAID → ENROLLED
+                   ========================= */
+                <div style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px"
+                }}>
                             <button className={styles.dcbtnDisabled} disabled>
                               Enrolled
                             </button>
-                            <button
-                              className={styles.dclink}
-                              disabled={sess.resendCount >= 3 || sendingBatchId === sess.batchId}
-                              onClick={() => {
-                                setSendingBatchId(sess.batchId);
-                                const isLiveClass = sess.mode === "Live Class";
-
-                                const resendFn = isLiveClass
-                                  ? resendLiveClassEmail
-                                  : resendDemoEmail;
-
-                                resendFn(
-                                  {
-                                    email: userProfile.email,
-                                    batchId: sess.batchId,
-                                  },
-                                  {
-                                    onSuccess: (msg) => {
-                                      setSendingBatchId(null);
-                                      setResendError("");
-                                      setResendMessage(typeof msg === "string" ? msg : msg?.message);
-                                    },
-                                    onError: (err) => {
-                                      setSendingBatchId(null);
-                                      const backendMsg =
-                                        typeof err?.response?.data === "string"
-                                          ? err.response.data
-                                          : err?.response?.data?.message;
-
-                                      setResendMessage("");
-                                      setResendError(backendMsg || "Failed to resend email");
-                                    },
-                                  }
-                                );
-
-                              }}
-                            >
-                              {sess.resendCount >= 3
-                                ? "Limit Reached"
-                                : sendingBatchId === sess.batchId
-                                  ? "Sending..."
-                                  : "Resend"}
+                            <button className={styles.dclink} disabled={sess.resendCount >= 3 || sendingBatchId === sess.batchId} onClick={() => {
+                    setSendingBatchId(sess.batchId);
+                    const isLiveClass = sess.mode === "Live Class";
+                    const resendFn = isLiveClass ? resendLiveClassEmail : resendDemoEmail;
+                    resendFn({
+                      email: userProfile.email,
+                      batchId: sess.batchId
+                    }, {
+                      onSuccess: msg => {
+                        setSendingBatchId(null);
+                        setResendError("");
+                        setResendMessage(typeof msg === "string" ? msg : msg?.message);
+                      },
+                      onError: err => {
+                        setSendingBatchId(null);
+                        const backendMsg = typeof err?.response?.data === "string" ? err.response.data : err?.response?.data?.message;
+                        setResendMessage("");
+                        setResendError(backendMsg || "Failed to resend email");
+                      }
+                    });
+                  }}>
+                              {sess.resendCount >= 3 ? "Limit Reached" : sendingBatchId === sess.batchId ? "Sending..." : "Resend"}
                             </button>
 
-                          </div>
-                        ) : (
-
-                          /* =========================
-                             LIVE CLASS → NOT PAID → ENROLL
-                             ========================= */
-                          <div className={styles.enrollActions}>
-                            <button
-                              className={styles.dcbtn}
-                              onClick={() => handleEnrollWithLoginCheck(sess)}
-                            >
+                          </div>) : (
+                /* =========================
+                   LIVE CLASS → NOT PAID → ENROLL
+                   ========================= */
+                <div className={styles.enrollActions}>
+                            <button className={styles.dcbtn} onClick={() => handleEnrollWithLoginCheck(sess)}>
                               Enroll
                             </button>
 
@@ -522,37 +377,21 @@ What's Included:
 
                               <div className={styles.checkboxGroup}>
                                 <label className={styles.notifyLabel}>
-                                  <input
-                                    type="checkbox"
-                                    checked={notifyViaMap[sess.id]?.email ?? true}
-                                    onChange={(e) =>
-                                      handleNotifyChange(sess.id, "email", e.target.checked)
-                                    }
-                                    className={styles.checkboxInput}
-                                  />
+                                  <input type="checkbox" checked={notifyViaMap[sess.id]?.email ?? true} onChange={e => handleNotifyChange(sess.id, "email", e.target.checked)} className={styles.checkboxInput} />
                                   <span className={styles.checkboxText}>Email</span>
                                 </label>
 
                                 <label className={styles.notifyLabel}>
-                                  <input
-                                    type="checkbox"
-                                    checked={notifyViaMap[sess.id]?.whatsapp ?? false}
-                                    onChange={(e) =>
-                                      handleNotifyChange(sess.id, "whatsapp", e.target.checked)
-                                    }
-                                    className={styles.checkboxInput}
-                                  />
+                                  <input type="checkbox" checked={notifyViaMap[sess.id]?.whatsapp ?? false} onChange={e => handleNotifyChange(sess.id, "whatsapp", e.target.checked)} className={styles.checkboxInput} />
                                   <span className={styles.checkboxText}>WhatsApp</span>
                                 </label>
                               </div>
                             </div>
-                          </div>
-                        )}
+                          </div>)}
 
 
-                    </div>
-                  );
-                })}
+                    </div>;
+            })}
 
 
 
@@ -570,82 +409,73 @@ What's Included:
                 time
               </p>
 
-              <button
-                className={styles.dclink}
-                disabled={isSubmitting || isRequestBatchLoading || isProfileLoading}
-                onClick={() => {
-                  if (isSubmitting || isRequestBatchLoading) return;
-
-                  setIsSubmitting(true);
-                  onRequestClick();
-                }}
-              >
+              <button className={styles.dclink} disabled={isSubmitting || isRequestBatchLoading || isProfileLoading} onClick={() => {
+            if (isSubmitting || isRequestBatchLoading) return;
+            setIsSubmitting(true);
+            onRequestClick();
+          }}>
                 {isSubmitting || isRequestBatchLoading ? "Submitting..." : "Request Batch"}
               </button>
 
 
-              {enrollSuccessMessage && (
-                <p style={{ color: "green", fontSize: "14px", marginTop: "6px" }}>
+              {enrollSuccessMessage && <p style={{
+            color: "green",
+            fontSize: "14px",
+            marginTop: "6px"
+          }}>
                   {enrollSuccessMessage}
-                </p>
-              )}
+                </p>}
 
-              {enrollErrorMessage && (
-                <p style={{ color: "red", fontSize: "14px", marginTop: "6px" }}>
+              {enrollErrorMessage && <p style={{
+            color: "red",
+            fontSize: "14px",
+            marginTop: "6px"
+          }}>
                   {enrollErrorMessage}
-                </p>
-              )}
+                </p>}
 
-              {showMessage && isRequestBatchSuccess && (
-                <p
-                  style={{
-                    color: "#0A8754",
-                    fontSize: "14px",
-                    marginTop: "6px",
-                    lineHeight: "1.4",
-                  }}
-                >
+              {showMessage && isRequestBatchSuccess && <p style={{
+            color: "#0A8754",
+            fontSize: "14px",
+            marginTop: "6px",
+            lineHeight: "1.4"
+          }}>
                   Your request has been submitted successfully.
                   <br />
                   Our team will contact you shortly with batch details.
-                </p>
-              )}
+                </p>}
 
-              {showMessage && requestBatchError && (
-                <p
-                  style={{
-                    color: "#D93025",
-                    fontSize: "14px",
-                    marginTop: "6px",
-                    lineHeight: "1.4",
-                  }}
-                >
+              {showMessage && requestBatchError && <p style={{
+            color: "#D93025",
+            fontSize: "14px",
+            marginTop: "6px",
+            lineHeight: "1.4"
+          }}>
                   Unable to submit your request right now.
                   <br />
                   Please try again in a few minutes.
-                </p>
-              )}
+                </p>}
 
-              {resendMessage && (
-                <p style={{ color: "green", fontSize: "13px" }}>
+              {resendMessage && <p style={{
+            color: "green",
+            fontSize: "13px"
+          }}>
                   {resendMessage}
-                </p>
-              )}
+                </p>}
 
-              {resendError && (
-                <p style={{ color: "red", fontSize: "13px" }}>
+              {resendError && <p style={{
+            color: "red",
+            fontSize: "13px"
+          }}>
                   {resendError}
-                </p>
-              )}
+                </p>}
             </div>
-          </div>
-        )}
+          </div>}
       </div>
 
-      {showRegisterPrompt && (
-        <>
+      {showRegisterPrompt && <>
           {/* <div
-          style={{
+           style={{
             position: "fixed",
             top: 0,
             left: 0,
@@ -656,9 +486,9 @@ What's Included:
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-          }}
-        >
-          <div
+           }}
+           >
+           <div
             style={{
               width: "520px",
               background: "#fff",
@@ -667,7 +497,7 @@ What's Included:
               padding: "20px",
               boxShadow: "0 10px 35px rgba(0,0,0,0.28)",
             }}
-          >
+           >
             <div
               style={{
                 width: "42%",
@@ -686,10 +516,8 @@ What's Included:
                   transform: "scaleX(-1)"
                 }}
               />
-
-            </div>
-
-            <div
+              </div>
+              <div
               style={{
                 width: "58%",
                 paddingLeft: "14px",
@@ -708,8 +536,7 @@ What's Included:
               >
                 Please Login
               </h3>
-
-              <p
+                <p
                 style={{
                   fontSize: "14px",
                   marginBottom: "20px",
@@ -719,8 +546,7 @@ What's Included:
               >
                 Before proceeding, please login into our Hachion.
               </p>
-
-              <div style={{ display: "flex", gap: "10px" }}>
+                <div style={{ display: "flex", gap: "10px" }}>
                 <button
                   style={{
                     padding: "8px 14px",
@@ -738,8 +564,7 @@ What's Included:
                 >
                   Login
                 </button>
-
-                <button
+                  <button
                   style={{
                     padding: "8px 14px",
                     background: "#f1f5f9",
@@ -755,19 +580,13 @@ What's Included:
                 </button>
               </div>
             </div>
-          </div>
-        </div> */}
-          <LoginModal
-            isOpen={showRegisterPrompt}
-            description="Before proceeding, please login into our Hachion."
-            onClose={() => onCloseRegisterPrompt && onCloseRegisterPrompt()}
-            onLogin={() => {
-              navigate("/login");
-              onCloseRegisterPrompt && onCloseRegisterPrompt();
-            }}
-          />
-        </>
-      )}
+           </div>
+           </div> */}
+          <LoginModal isOpen={showRegisterPrompt} description="Before proceeding, please login into our Hachion." onClose={() => onCloseRegisterPrompt && onCloseRegisterPrompt()} onLogin={() => {
+        navigate("/login");
+        onCloseRegisterPrompt && onCloseRegisterPrompt();
+      }} />
+        </>}
 
       {/* RIGHT: Dynamic Info Card */}
       <aside className={styles.dcinfo}>
@@ -782,32 +601,27 @@ What's Included:
         </div>
 
         {/* {isCourseLoading ? (
-  <div className={styles.dcinfotext}>
-    Loading live training details...
-  </div>
-) : (
-  <div className={styles.dcinfotext}>
-    {liveTraining && liveTraining.trim() ? (
-      <div
-        dangerouslySetInnerHTML={{ __html: liveTraining }}
-      />
-    ) : (
-      <p>
-        Live instructor-led training with real-time interaction and hands-on
-        practice.
-      </p>
-    )}
-  </div>
-)} */}
+         <div className={styles.dcinfotext}>
+         Loading live training details...
+         </div>
+         ) : (
+         <div className={styles.dcinfotext}>
+         {liveTraining && liveTraining.trim() ? (
+         <div
+         dangerouslySetInnerHTML={{ __html: liveTraining }}
+         />
+         ) : (
+         <p>
+         Live instructor-led training with real-time interaction and hands-on
+         practice.
+         </p>
+         )}
+         </div>
+         )} */}
 
-        {isCourseLoading ? (
-          <div
-            className={styles.dcinfotext}
-          >
+        {isCourseLoading ? <div className={styles.dcinfotext}>
             Loading live training details...
-          </div>
-        ) : (
-          <div className={styles.dcinfotext}>
+          </div> : <div className={styles.dcinfotext}>
             <style>
               {`
       .liveTrainingHtml h1,
@@ -856,23 +670,16 @@ What's Included:
     `}
             </style>
 
-            {liveTraining && liveTraining.trim() ? (
-              <div
-                className="liveTrainingHtml"
-                dangerouslySetInnerHTML={{ __html: liveTraining }}
-              />
-            ) : (
-              <p style={{ margin: 0 }}>
+            {liveTraining && liveTraining.trim() ? <div className="liveTrainingHtml" dangerouslySetInnerHTML={{
+          __html: liveTraining
+        }} /> : <p style={{
+          margin: 0
+        }}>
                 Live instructor-led training with real-time interaction and hands-on practice.
-              </p>
-            )}
-          </div>
-
-        )}
+              </p>}
+          </div>}
 
       </aside>
-    </div>
-  );
+    </div>;
 }
-
 export default DemoClassSectionLiveTab;

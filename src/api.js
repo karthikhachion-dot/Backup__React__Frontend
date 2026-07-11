@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "./config/api";
 // api.js
 import axios from 'axios';
 
@@ -6,11 +7,10 @@ const token = localStorage.getItem('authToken');
 
 // Create an Axios instance
 const api = axios.create({
-  baseURL: 'https://api.hachion.co/',
+  baseURL: `${API_BASE_URL}/`,
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': `Bearer ${token}`,
-  },
+    'Authorization': `Bearer ${token}`
+  }
 });
-
 export default api;

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import '../../Home.css';
 import { FaCircle } from "react-icons/fa";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { TbShare3 } from "react-icons/tb";
 import fallbackImg from "../../../../Assets/18.webp";
 
@@ -42,6 +42,13 @@ const TrainingCard = ({ mode, heading, month, date, time, duration, discountPerc
     }
   );
 };
+
+// Same URL navigateToCourse() computes, exposed so the "View Details"
+// button can render as a real crawlable <a href> via Link instead of only
+// being reachable through onClick + navigate().
+const courseDetailsUrl = heading && courseCategory
+  ? `/courses/${courseCategory.toLowerCase().replace(/\s+/g, '-')}/${heading.toLowerCase().replace(/\s+/g, '-')}`
+  : null;
   const handleShare = async (e) => {
     e.stopPropagation();
 
@@ -160,15 +167,28 @@ const courseUrl =
         </div>
 
         <div className="more-schedules">
-          <button
-            className="card-view-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              navigateToCourse();
-            }}
-          >
-            {scheduleCount > 1 ? `View ${scheduleCount - 1} More Schedules` : 'View Details'}
-          </button>
+          {courseDetailsUrl ? (
+            <Link
+              to={courseDetailsUrl}
+              state={{ scrollTo: 'upcoming-batch' }}
+              onClick={(e) => e.stopPropagation()}
+              style={{ textDecoration: "none" }}
+            >
+              <button className="card-view-btn">
+                {scheduleCount > 1 ? `View ${scheduleCount - 1} More Schedules` : 'View Details'}
+              </button>
+            </Link>
+          ) : (
+            <button
+              className="card-view-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigateToCourse();
+              }}
+            >
+              {scheduleCount > 1 ? `View ${scheduleCount - 1} More Schedules` : 'View Details'}
+            </button>
+          )}
         </div>
       </div>
     </div>

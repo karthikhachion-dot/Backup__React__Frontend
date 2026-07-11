@@ -1,29 +1,20 @@
+import { API_BASE_URL } from "../../../config/api";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-
-const API = "https://api.hachion.co";
-
+const API = `${API_BASE_URL}`;
 export function useCurriculumAll(courseName) {
-  const normalizedCourse = decodeURIComponent(courseName || "")
-    .toLowerCase()
-    .replace(/[\s\-_]/g, "");
-
+  const normalizedCourse = decodeURIComponent(courseName || "").toLowerCase().replace(/[\s\-_]/g, "");
   return useQuery({
     queryKey: ["curriculumAll", normalizedCourse],
-
     queryFn: async () => {
-      const res = await axios.get(
-        `${API}/curriculum/course/${normalizedCourse}`
-      );
-
+      const res = await axios.get(`${API}/curriculum/course/${normalizedCourse}`);
       return {
         uiCurriculum: res.data,
-        curriculum: res.data,
+        curriculum: res.data
       };
     },
-
     enabled: !!normalizedCourse,
     staleTime: 10 * 60 * 1000,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: false
   });
 }

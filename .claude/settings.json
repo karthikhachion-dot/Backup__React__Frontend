@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Process node -ErrorAction SilentlyContinue)",
+      "Bash(pkill -f \"static-server.mjs\")",
+      "Bash(rm -f /tmp/build_task3.txt /tmp/server.log)",
+      "Bash(curl -s \"https://www.hachion.co/\" -o /tmp/root.html)",
+      "Bash(curl -s \"https://www.hachion.co/aboutus\" -o /tmp/aboutus.html)",
+      "Bash(curl -s \"https://www.hachion.co/courses\" -o /tmp/courses.html)",
+      "Bash(curl -s \"https://api.hachion.co/blogs\")",
+      "Bash(curl -s \"https://api.test.hachion.co/blogs\")",
+      "Bash(node -e ' *)"
+    ]
+  }
+}

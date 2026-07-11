@@ -1,27 +1,26 @@
+import { API_BASE_URL } from "../../../../config/api";
 import React, { useState, useEffect, useRef } from 'react';
 import './LoginSection/Login.css';
 import { useNavigate } from 'react-router-dom';
 import LoginBanner from '../../../../Assets/loginbackground.webp';
 import { MdKeyboardArrowRight } from 'react-icons/md';
-
 const ConfirmOtp = () => {
   const [otp, setOtp] = useState(Array(4).fill(""));
   const [isLoading, setIsLoading] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
   const [messageType, setMessageType] = useState("");
   const [registerMessage, setRegisterMessage] = useState("");
-
-  const inputRefs = useRef([]);            // <-- refs for the 4 inputs
+  const inputRefs = useRef([]); // <-- refs for the 4 inputs
   const navigate = useNavigate();
-
   const userDataString = localStorage.getItem('registeruserData');
-  const registeruserData = userDataString ? JSON.parse(userDataString) : { email: '' };
+  const registeruserData = userDataString ? JSON.parse(userDataString) : {
+    email: ''
+  };
 
   // Focus first OTP box on mount
   useEffect(() => {
     inputRefs.current[0]?.focus();
   }, []);
-
   const handleOtpChange = (e, index) => {
     const value = e.target.value.replace(/\D/g, "").slice(0, 1);
     setOtp(prev => {
@@ -35,33 +34,30 @@ const ConfirmOtp = () => {
       inputRefs.current[index + 1]?.focus();
     }
   };
-
   const handleKeyDown = (e, index) => {
     if (e.key === "Backspace" && !otp[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
     }
   };
-
-  const verifyAccount = async (otpArray) => {
+  const verifyAccount = async otpArray => {
     const joined = otpArray.join("");
     if (joined.length < 4) {
       setRegisterMessage("Please enter all 4 digits.");
       setMessageType("error");
       return;
     }
-
     setIsLoading(true);
-
     try {
-      const verifyResponse = await fetch("https://api.hachion.co/api/v1/user/verify-otp", {
+      const verifyResponse = await fetch(`${API_BASE_URL}/api/v1/user/verify-otp`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
           email: registeruserData.email,
-          otp: joined,
-        }),
+          otp: joined
+        })
       });
-
       if (!verifyResponse.ok) {
         // Read server message but present a single, clean error
         // (prevents duplicates like "Invalid OTP: Invalid OTP.")
@@ -78,11 +74,9 @@ const ConfirmOtp = () => {
       // ✅ Success
       setRegisterMessage("OTP Verified Successfully!");
       setMessageType("success");
-
       setTimeout(() => {
         navigate("/resetpassword");
       }, 1500);
-
     } catch (error) {
       console.error("Verify error:", error);
       setRegisterMessage("Something went wrong. Please try again.");
@@ -91,17 +85,13 @@ const ConfirmOtp = () => {
       setIsLoading(false);
     }
   };
-
   const resendOtp = async () => {
     if (resendLoading) return;
     setResendLoading(true);
-
     try {
-      const response = await fetch(
-        `https://api.hachion.co/api/v1/user/regenerate-otp?email=${registeruserData.email}`,
-        { method: "PUT" }
-      );
-
+      const response = await fetch(`${API_BASE_URL}/api/v1/user/regenerate-otp?email=${registeruserData.email}`, {
+        method: "PUT"
+      });
       if (response.ok) {
         setRegisterMessage("OTP sent successfully!");
         setMessageType("success");
@@ -116,9 +106,7 @@ const ConfirmOtp = () => {
       setResendLoading(false);
     }
   };
-
-  return (
-    <>
+  return <>
       <div className='home-background'>
         <div className='container'>
           <nav aria-label="breadcrumb">
@@ -142,42 +130,20 @@ const ConfirmOtp = () => {
                 <p className='tag'>We will send you OTP in given email to reset your password.</p>
 
                 <div className="otp">
-                  {otp.map((digit, index) => (
-                    <input
-                      key={index}
-                      id={`otp-input-${index}`}
-                      className="otp-number"
-                      type="text"
-                      inputMode="numeric"
-                      maxLength="1"
-                      value={digit}
-                      onChange={(e) => handleOtpChange(e, index)}
-                      onKeyDown={(e) => handleKeyDown(e, index)}
-                      ref={(el) => (inputRefs.current[index] = el)}
-                    />
-                  ))}
+                  {otp.map((digit, index) => <input key={index} id={`otp-input-${index}`} className="otp-number" type="text" inputMode="numeric" maxLength="1" value={digit} onChange={e => handleOtpChange(e, index)} onKeyDown={e => handleKeyDown(e, index)} ref={el => inputRefs.current[index] = el} />)}
                 </div>
 
-                <button
-                  type="button"
-                  className="register-btn"
-                  onClick={() => verifyAccount(otp)}
-                  disabled={isLoading}
-                >
+                <button type="button" className="register-btn" onClick={() => verifyAccount(otp)} disabled={isLoading}>
                   {isLoading ? "Verifying..." : "Confirm OTP"}
                 </button>
 
-                {registerMessage && (
-                  <div
-                    style={{
-                      color: messageType === "success" ? "green" : "red",
-                      marginTop: "5px",
-                      fontSize: "12px",
-                    }}
-                  >
+                {registerMessage && <div style={{
+                color: messageType === "success" ? "green" : "red",
+                marginTop: "5px",
+                fontSize: "12px"
+              }}>
                     {registerMessage}
-                  </div>
-                )}
+                  </div>}
 
                 <div className='go-to-register'>
                   <span className='link-to-register' onClick={resendOtp}>
@@ -194,10 +160,8 @@ const ConfirmOtp = () => {
         </div>
 
         {/* <Footer />
-        <StickyBar /> */}
+         <StickyBar /> */}
       </div>
-    </>
-  );
+    </>;
 };
-
 export default ConfirmOtp;

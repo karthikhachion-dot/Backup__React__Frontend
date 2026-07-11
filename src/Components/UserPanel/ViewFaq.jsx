@@ -1,4 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
+import { Helmet } from "react-helmet-async";
+import Canonical from "../Common/Canonical";
 import Address from "../../Assets/addressicon.webp";
 import Contact from "../../Assets/contacticon.webp";
 import Time from "../../Assets/timeicon.webp";
@@ -30,12 +32,24 @@ useEffect(() => {
 }, []);
 
   return (
+    <>
+    <Canonical path="/viewfaqs" />
+    <Helmet>
+      <title>Frequently Asked Questions | Hachion</title>
+      <meta
+        name="description"
+        content="Find answers to common questions about Hachion's IT certification courses, enrollment, payments, and job assistance programs."
+      />
+      <meta name="robots" content="index, follow" />
+    </Helmet>
     <div className="course-top">
         <img
         className="faq-banner"
         src={FaqBanner}
         alt="Faq banner"
         fetchpriority="high"
+        width="1440"
+        height="365"
       />
     <div className="home-faq-data container">
       {/* Left side content */}
@@ -79,7 +93,7 @@ useEffect(() => {
       <p>Friday - Sat: 8:00 am - 12:30 pm</p>
     </div>
     </div> */}
-    <div className="faq-part">
+    <div className="faq-part faq-address-part">
   <img src={Address} alt="Address" className="icon" />
   <div>
     <h3>Address :</h3>
@@ -145,6 +159,7 @@ useEffect(() => {
 </div>
     {showPopup && <FaqFormPopup onClose={() => setShowPopup(false)} />}
     </div>
+    </>
   );
 };
 

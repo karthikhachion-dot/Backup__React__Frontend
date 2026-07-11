@@ -262,7 +262,7 @@ const breadcrumbSchema = {
   ]
 };
   const ogImage = course.courseImage
-    ? `https://api.hachion.co/${course.courseImage}`
+    ? `https://api.test.hachion.co/${course.courseImage}`
     : heroImage;
 
   const author =
@@ -468,7 +468,7 @@ const breadcrumbSchema = {
 
     if (brochureItem) {
       const filename = brochureItem.brochure_pdf.split("/").pop();
-      const url = `https://api.hachion.co/uploads/test/curriculum/pdfs/brochurepdf/${filename}`;
+      const url = `https://api.test.hachion.co/ uploads/prod/curriculum/pdfs/brochurepdf/${filename}`;
       window.open(url, "_blank");
       return;
     }
@@ -480,7 +480,7 @@ const breadcrumbSchema = {
 
     if (curriculumItem) {
       const filename = curriculumItem.curriculum_pdf.split("/").pop();
-      const url = `https://api.hachion.co/uploads/test/curriculum/pdfs/${filename}`;
+      const url = `https://api.test.hachion.co/ uploads/prod/curriculum/pdfs/${filename}`;
       window.open(url, "_blank");
       return;
     }
@@ -568,7 +568,7 @@ const faqSchema = {
   "name": "${stripHtml(course.metaTitle) || stripHtml(course.courseName)}",
   "description": "${course.metaDescription}",
   "inLanguage": "en",
-  "primaryImageOfPage": "https://api.hachion.co/${course.courseImage}",
+  "primaryImageOfPage": "https://api.test.hachion.co/${course.courseImage}",
   "breadcrumb": {
     "@id": "${canonicalUrl}"
   },
@@ -594,7 +594,7 @@ ${JSON.stringify(breadcrumbSchema)}
   "name": "${stripHtml(course.metaTitle) || stripHtml(course.courseName)}",
   "description": "${course.metaDescription}",
   "url": "${canonicalUrl}",
-  "image": "https://api.hachion.co/${course.courseImage}",
+  "image": "https://api.test.hachion.co/${course.courseImage}",
   "courseMode": "Online",
   "inLanguage": "en",
 

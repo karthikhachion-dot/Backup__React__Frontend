@@ -1,11 +1,9 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import TrainingEvents from "../../../UserPanel/HomePage/TrainingSection/TrainingEvents";
 import styles from "./StudentsAlsoEnrolled.module.css"; // Import CSS module
 
-export default function StudentsAlsoEnrolled() {
-  const navigate = useNavigate();
-
+export default function StudentsAlsoEnrolled({ preferCategory }) {
   return (
     <section className={styles.saewrap}>
       <div className="container">
@@ -21,25 +19,21 @@ export default function StudentsAlsoEnrolled() {
           </p>
         </div>
 
-        {/* TRAINING EVENTS */}
+        {/* TRAINING EVENTS — same-category courses first ("Related
+            Courses"), backfilled with the rest if there aren't enough */}
         <TrainingEvents
           limit={4}
           hideHeader={true}
           hideFilters={false}
           hideViewMore={false}
+          preferCategory={preferCategory}
         />
 
         {/* ACTION ROW */}
         <div className={styles.saeActionRow}>
-          {/* Optional button */}
-          {/* 
-          <button
-            onClick={() => navigate("/courses")}
-            className={styles.homeStartButton}
-          >
-            Explore courses
-          </button> 
-          */}
+          <Link to="/courses" className={styles.saectabtn} style={{ textDecoration: "none", display: "inline-block" }}>
+            ← Back to Courses
+          </Link>
         </div>
 
       </div>

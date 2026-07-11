@@ -24,7 +24,11 @@ const MeetInstructorBanner = () => {
         className="corporate-image"
         src={Instructorbanner}
         alt="Instructor banner"
+        loading="lazy"
+        decoding="async"
         fetchpriority="high"
+        width="544"
+        height="552"
       />
       <button className="mobile-border-button" onClick={() => navigate("/instructor-profiles")}>Meet All Our Experts</button>
     </div>

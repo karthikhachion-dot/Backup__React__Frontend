@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config/api";
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -9,9 +10,13 @@ import './CoursePage/Course.css';
 import loginPopupImg from '../../Assets/loginpopup.webp';
 import logo from '../../Assets/logo.webp';
 import truncate from 'html-truncate';
-
-const CourseDetailsTop = ({ onVideoButtonClick, onEnrollButtonClick }) => {
-  const { courseName } = useParams();
+const CourseDetailsTop = ({
+  onVideoButtonClick,
+  onEnrollButtonClick
+}) => {
+  const {
+    courseName
+  } = useParams();
   const navigate = useNavigate();
   const [curriculum, setCurriculum] = useState([]);
   const [course, setCourse] = useState(null);
@@ -25,14 +30,13 @@ const CourseDetailsTop = ({ onVideoButtonClick, onEnrollButtonClick }) => {
   const [isLoginModalVisible, setIsLoginModalVisible] = useState(false);
   const [currency, setCurrency] = useState('USD');
   const [exchangeRate, setExchangeRate] = useState(1);
-
   useEffect(() => {
     const fetchGeolocationData = async () => {
       try {
         const geoResponse = await axios.get('https://ipinfo.io?token=9da91c409ab4b2');
         console.log('Geolocation Data:', geoResponse.data);
         const currencyMap = {
-         'IN': 'INR',
+          'IN': 'INR',
           'US': 'USD',
           'GB': 'GBP',
           'AU': 'AUD',
@@ -52,14 +56,10 @@ const CourseDetailsTop = ({ onVideoButtonClick, onEnrollButtonClick }) => {
           'ZA': 'ZAR',
           'NL': 'EUR'
         };
-        
         const countryCode = geoResponse.data.country?.toUpperCase() || 'US';
         const userCurrency = currencyMap[countryCode] || 'USD';
-         
         console.log('Detected Currency:', userCurrency);
         setCurrency(userCurrency);
-  
-    
         const cachedRates = localStorage.getItem('exchangeRates');
         if (cachedRates) {
           const rates = JSON.parse(cachedRates);
@@ -72,23 +72,20 @@ const CourseDetailsTop = ({ onVideoButtonClick, onEnrollButtonClick }) => {
             setExchangeRate(rates[userCurrency] || 1);
           } catch (error) {
             console.warn('Exchange rate API failed. Using default USD rate.');
-            setExchangeRate(1); 
+            setExchangeRate(1);
           }
-        };
-  
+        }
+        ;
       } catch (error) {
         console.error('Error fetching geolocation or exchange rate data:', error);
-        setCurrency('USD'); 
+        setCurrency('USD');
       }
     };
-
     fetchGeolocationData();
   }, []);
-
   const showLoginModal = () => {
     setIsLoginModalVisible(true);
   };
-
   const hideLoginModal = () => {
     setIsLoginModalVisible(false);
   };
@@ -96,24 +93,15 @@ const CourseDetailsTop = ({ onVideoButtonClick, onEnrollButtonClick }) => {
     const fetchCourse = async () => {
       try {
         setLoading(true);
-        const response = await axios.get('https://api.hachion.co/courses/all');
-
+        const response = await axios.get(`${API_BASE_URL}/courses/all`);
         const courseNameFromUrl = courseName?.toLowerCase()?.replace(/\s+/g, '-');
-        const matchedCourse = response.data.find(
-          (c) => c.courseName.toLowerCase().replace(/\s+/g, '-') === courseNameFromUrl
-        );
-
+        const matchedCourse = response.data.find(c => c.courseName.toLowerCase().replace(/\s+/g, '-') === courseNameFromUrl);
         if (matchedCourse) {
           setMatchedCourseName(matchedCourse.courseName.trim());
-
-          const curriculumResponse = await axios.get('https://api.hachion.co/curriculum');
-          const matchedCurriculum = curriculumResponse.data.find(
-            (item) =>
-              item.course_name?.trim().toLowerCase() === matchedCourse.courseName.trim().toLowerCase()
-          );
-
+          const curriculumResponse = await axios.get(`${API_BASE_URL}/curriculum`);
+          const matchedCurriculum = curriculumResponse.data.find(item => item.course_name?.trim().toLowerCase() === matchedCourse.courseName.trim().toLowerCase());
           if (matchedCurriculum && matchedCurriculum.curriculum_pdf) {
-            const fullPdfUrl = `https://api.hachion.co/curriculum/${matchedCurriculum.curriculum_pdf}`;
+            const fullPdfUrl = `${API_BASE_URL}/curriculum/${matchedCurriculum.curriculum_pdf}`;
             setPdfUrl(fullPdfUrl);
           }
           setCourse(matchedCourse);
@@ -127,68 +115,53 @@ const CourseDetailsTop = ({ onVideoButtonClick, onEnrollButtonClick }) => {
         setLoading(false);
       }
     };
-
     fetchCourse();
   }, [courseName]);
-
-    useEffect(() => {
-      if (!matchedCourseName) return;
-  
-      const fetchCurriculum = async () => {
-        try {
-          const response = await axios.get('https://api.hachion.co/curriculum');
-          const filteredCurriculum = response.data.filter(
-            (item) => item.course_name && item.course_name.trim().toLowerCase() === matchedCourseName.toLowerCase()
-          );
-          setCurriculum(filteredCurriculum);
-        } catch (error) {
-          console.error('Error fetching Curriculum:', error.message);
-          setError('Failed to load Curriculum.');
-        }
-      };
-  
-      fetchCurriculum();
-    }, [matchedCourseName]);
+  useEffect(() => {
+    if (!matchedCourseName) return;
+    const fetchCurriculum = async () => {
+      try {
+        const response = await axios.get(`${API_BASE_URL}/curriculum`);
+        const filteredCurriculum = response.data.filter(item => item.course_name && item.course_name.trim().toLowerCase() === matchedCourseName.toLowerCase());
+        setCurriculum(filteredCurriculum);
+      } catch (error) {
+        console.error('Error fetching Curriculum:', error.message);
+        setError('Failed to load Curriculum.');
+      }
+    };
+    fetchCurriculum();
+  }, [matchedCourseName]);
   const downloadPdf = () => {
-  
-  const userDataRaw = localStorage.getItem('loginuserData');
-
-  if (!userDataRaw) {
-    showLoginModal();
-    return;
-  }
-
-  let userData;
-  try {
-    userData = JSON.parse(userDataRaw);
-  } catch (e) {
-    
-    showLoginModal();
-    return;
-  }
-
-  if (!userData || !userData.email) {
-    showLoginModal();
-    return;
-  }
-  if (!curriculum || curriculum.length === 0) {
-    alert('No curriculum found for this course.');
-    return;
-  }
-
-  const curriculumWithPdf = curriculum.find(item => item.brochure_pdf);
-  if (curriculumWithPdf) {
-    const fullPdfUrl = `https://api.hachion.co/uploads/test/curriculum/${curriculumWithPdf.brochure_pdf}`;
-    window.open(fullPdfUrl, '_blank', 'noopener,noreferrer');
-  } else {
-    alert('No brochure available for this course.');
-  }
-};
- 
-
- if (loading) {
-  return (
-    <div className='qa-automation'>
+    const userDataRaw = localStorage.getItem('loginuserData');
+    if (!userDataRaw) {
+      showLoginModal();
+      return;
+    }
+    let userData;
+    try {
+      userData = JSON.parse(userDataRaw);
+    } catch (e) {
+      showLoginModal();
+      return;
+    }
+    if (!userData || !userData.email) {
+      showLoginModal();
+      return;
+    }
+    if (!curriculum || curriculum.length === 0) {
+      alert('No curriculum found for this course.');
+      return;
+    }
+    const curriculumWithPdf = curriculum.find(item => item.brochure_pdf);
+    if (curriculumWithPdf) {
+      const fullPdfUrl = `${API_BASE_URL}/uploads/prod/curriculum/${curriculumWithPdf.brochure_pdf}`;
+      window.open(fullPdfUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      alert('No brochure available for this course.');
+    }
+  };
+  if (loading) {
+    return <div className='qa-automation'>
       <div className="qa-automation-skeleton"></div>
     <div className="skeleton-box skeleton-title"></div>
       <div className='qa-inside'>
@@ -197,8 +170,12 @@ const CourseDetailsTop = ({ onVideoButtonClick, onEnrollButtonClick }) => {
           <div className='qa-automation-left'>
             <div className='skeleton skeleton-img'></div>
             <div className='qa-automation-middle'>
-              <div className='skeleton skeleton-text' style={{ width: '80%' }}></div>
-              <div className='skeleton skeleton-text' style={{ width: '60%' }}></div>
+              <div className='skeleton skeleton-text' style={{
+                width: '80%'
+              }}></div>
+              <div className='skeleton skeleton-text' style={{
+                width: '60%'
+              }}></div>
             </div>
           </div>
           <div className='skeleton skeleton-text'></div>
@@ -214,54 +191,29 @@ const CourseDetailsTop = ({ onVideoButtonClick, onEnrollButtonClick }) => {
         </div>
         <div className='skeleton skeleton-button'></div>
       </div>
-    </div>
-  );
-}
+    </div>;
+  }
   if (error) return <div>Error: {error}</div>;
   if (!course) return <div>Course details not available</div>;
-  const renderStars = (rating) => {
+  const renderStars = rating => {
     const stars = [];
     for (let i = 1; i <= 5; i++) {
-      stars.push(
-        <MdOutlineStar key={i} className={`star-icon ${i <= rating ? 'filled' : ''}`} />
-      );
+      stars.push(<MdOutlineStar key={i} className={`star-icon ${i <= rating ? 'filled' : ''}`} />);
     }
     return stars;
   };
-
-let convertedTotalFee, convertedOriginalFee;
-
-if (currency === 'INR') {
-  
-  const inrFees = [
-    course.itotal,
-    course.ictotal,
-    course.imtotal,
-    course.isqtotal,
-    course.istotal
-  ].filter(fee => fee != null && fee > 0); 
-
-  convertedTotalFee = inrFees.length > 0 ? Math.min(...inrFees) : 0;
-  convertedOriginalFee = course.iamount ?? 0;
-
-} else {
- 
-  const usdFees = [
-    course.total,
-    course.ctotal,
-    course.mtotal,
-    course.sqtotal,
-    course.stotal
-  ].filter(fee => fee != null && fee > 0); 
-
-  const convertedFees = usdFees.map(fee => fee * exchangeRate);
-  convertedTotalFee = convertedFees.length > 0 ? Math.min(...convertedFees).toFixed(2) : '0.00';
-  convertedOriginalFee = (course.amount != null ? course.amount * exchangeRate : 0).toFixed(2);
-}
-
-
-  return (
-    <>
+  let convertedTotalFee, convertedOriginalFee;
+  if (currency === 'INR') {
+    const inrFees = [course.itotal, course.ictotal, course.imtotal, course.isqtotal, course.istotal].filter(fee => fee != null && fee > 0);
+    convertedTotalFee = inrFees.length > 0 ? Math.min(...inrFees) : 0;
+    convertedOriginalFee = course.iamount ?? 0;
+  } else {
+    const usdFees = [course.total, course.ctotal, course.mtotal, course.sqtotal, course.stotal].filter(fee => fee != null && fee > 0);
+    const convertedFees = usdFees.map(fee => fee * exchangeRate);
+    convertedTotalFee = convertedFees.length > 0 ? Math.min(...convertedFees).toFixed(2) : '0.00';
+    convertedOriginalFee = (course.amount != null ? course.amount * exchangeRate : 0).toFixed(2);
+  }
+  return <>
       <div className='qa-automation'>
         <div className='qa-inside'>
           <div className='qa-left-part'>
@@ -271,7 +223,7 @@ if (currency === 'INR') {
               
             </div>
             <div className='qa-automation-left'>
-              <img src={`https://api.hachion.co/${course.courseImage}`} alt='qa-image' />
+              <img src={`${API_BASE_URL}/${course.courseImage}`} alt='qa-image' />
               <div className='qa-automation-middle'>
                 <p className='fee'>
               Fee:<span className='start-span'>Starts from </span> <span className='amount'>{currency} {Math.round(convertedTotalFee)}/-</span>
@@ -282,34 +234,26 @@ if (currency === 'INR') {
                 </p>
               </div>
             </div>
-            <div
-                className='qa-content'
-                dangerouslySetInnerHTML={{
-  __html: truncate(course.courseHighlight || '', 360, { ellipsis: '...' })
-}}
-
-              />
+            <div className='qa-content' dangerouslySetInnerHTML={{
+            __html: truncate(course.courseHighlight || '', 360, {
+              ellipsis: '...'
+            })
+          }} />
             <p className='cert'>{course.totalEnrollment}+ Certified Students</p>
           </div>
 
           <div className='qa-right'>
             {/* <p className='certified'>Certified-students: {course.totalEnrollment}</p> */}
             <div className="qa-video-container">
-              <img src={qaheader} alt='video-frame' className="qa-video-image" fetchpriority="high"/>
-              {course.youtubeLink && (
-                <button
-                  className="play-btn-overlay"
-                  onClick={() => {
-                    const firstVideo = course.youtubeLink.split('\n')[0].trim();
-                    const validUrl = firstVideo.startsWith('http') ? firstVideo : `https://${firstVideo}`;
-                    setSelectedVideoUrl(validUrl);
-                    setVideoPopupOpen(true);
-                  }}
-                  title="Introduction Video"
-                >
+              <img src={qaheader} alt='video-frame' className="qa-video-image" fetchpriority="high" width="512" height="351" />
+              {course.youtubeLink && <button className="play-btn-overlay" onClick={() => {
+              const firstVideo = course.youtubeLink.split('\n')[0].trim();
+              const validUrl = firstVideo.startsWith('http') ? firstVideo : `https://${firstVideo}`;
+              setSelectedVideoUrl(validUrl);
+              setVideoPopupOpen(true);
+            }} title="Introduction Video">
                   <BsFillPlayCircleFill size={64} color="#00AEEF" />
-                </button>
-              )}
+                </button>}
             </div>
           </div>
         </div>
@@ -329,38 +273,25 @@ if (currency === 'INR') {
       </div>
 
       {/* Video Modal Popup */}
-      {videoPopupOpen && selectedVideoUrl && (
-        <div className="video-modal-overlay" onClick={() => setVideoPopupOpen(false)}>
-          <div className="video-modal-content" onClick={(e) => e.stopPropagation()}>
-            <iframe
-              width="100%"
-              height="100%"
-              src={selectedVideoUrl.replace("watch?v=", "embed/")}
-              frameBorder="0"
-              allow="autoplay; encrypted-media"
-              allowFullScreen
-              title="Demo Video"
-            ></iframe>
+      {videoPopupOpen && selectedVideoUrl && <div className="video-modal-overlay" onClick={() => setVideoPopupOpen(false)}>
+          <div className="video-modal-content" onClick={e => e.stopPropagation()}>
+            <iframe width="100%" height="100%" src={selectedVideoUrl.replace("watch?v=", "embed/")} frameBorder="0" allow="autoplay; encrypted-media" allowFullScreen title="Demo Video"></iframe>
             <button className="close-modal" onClick={() => setVideoPopupOpen(false)}>✕</button>
           </div>
-        </div>
-      )}
+        </div>}
 
       {/* Login Modal */}
-      {isLoginModalVisible && (
-        <div className="login-modal" onClick={hideLoginModal}>
+      {isLoginModalVisible && <div className="login-modal" onClick={hideLoginModal}>
           <div className="login-modal-content" ref={modalRef}>
-            <img
-                          src={logo}
-                          alt="logo"
-                          className="hlogo"
-                        />
+            <img src={logo} alt="logo" className="hlogo" />
             <button className="close-modal-btn" onClick={hideLoginModal}>×</button>
             <h2 className="modal-title">Download Brochure</h2>
             <div className="modal-body-login">
               <div className="modal-left">
-              <h4 style={{color: '#000'}}>Don’t miss out!</h4>
-                    <br/>
+              <h4 style={{
+              color: '#000'
+            }}>Don’t miss out!</h4>
+                    <br />
                       <p>Just log in to the <span className="web-name">Hachion website</span> to unlock this feature.</p>
                 <button className="login-btn" onClick={() => window.location.href = '/login'}>Login</button>
                 <button className="cancel-btn" onClick={hideLoginModal}>Cancel</button>
@@ -370,10 +301,7 @@ if (currency === 'INR') {
               </div>
             </div>
           </div>
-        </div>
-      )}
-    </>
-  );
+        </div>}
+    </>;
 };
-
 export default CourseDetailsTop;

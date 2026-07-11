@@ -23,7 +23,11 @@ const ShareKnowledgeBanner = () => {
         className="corporate-image"
         src={Knowledgebanner}
         alt="Knowledge banner"
+        loading="lazy"
+        decoding="async"
         fetchpriority="high"
+        width="625"
+        height="556"
       />
       <button className="mobile-solid-button" onClick={() => {navigate("/become-instructor");}}>Start Teaching Today</button>
     </div>

@@ -4,10 +4,9 @@
 import { useState } from "react";
 import { 
   FaWhatsapp, 
-  FaLinkedin, 
-  FaTwitter, 
-  FaFacebook, 
-  FaYoutube, 
+  FaLinkedin,
+  FaTwitter,
+  FaFacebook,
   FaEnvelope,
   FaShareAlt,
   FaTimes,
@@ -18,7 +17,9 @@ import {
 const MobileShareButton = ({selectedBlog}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const blogUrl = window.location.href;
+  // Always share the production URL (never the localhost/staging host the
+  // app happens to be running on) so social crawlers can actually fetch it.
+  const blogUrl = `https://www.hachion.co${window.location.pathname}`;
   const blogTitle = selectedBlog?.title || document.title || "Hachion Blog";
 
   const handleCopyLink = () => {
@@ -27,16 +28,36 @@ const MobileShareButton = ({selectedBlog}) => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Share handlers for each platform
+  // Share handlers for each platform — open the platform's native share
+  // dialog for this blog (pre-filled with its URL/title), not Hachion's page
   const handleShare = {
-    facebook: () => window.open(`https://www.facebook.com/hachion.co`, "_blank"),
-    twitter: () => window.open(`https://x.com/hachion_co`, "_blank"),
-    linkedin: () => window.open(`https://www.linkedin.com/company/hachion`, "_blank"),
-    whatsapp: () => window.open(`https://whatsapp.com/channel/0029VbBClUlKbYMFEaRnjp28`, "_blank"),
-    youtube: () => window.open("https://www.youtube.com/@hachion", "_blank"),
+    facebook: () =>
+      window.open(
+        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(blogUrl)}`,
+        "_blank",
+        "noopener,noreferrer,width=600,height=400"
+      ),
+    twitter: () =>
+      window.open(
+        `https://twitter.com/intent/tweet?url=${encodeURIComponent(blogUrl)}&text=${encodeURIComponent(blogTitle)}&via=hachionofficial`,
+        "_blank",
+        "noopener,noreferrer,width=600,height=400"
+      ),
+    linkedin: () =>
+      window.open(
+        `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(blogUrl)}`,
+        "_blank",
+        "noopener,noreferrer,width=600,height=600"
+      ),
+    whatsapp: () =>
+      window.open(
+        `https://wa.me/?text=${encodeURIComponent(`${blogTitle} ${blogUrl}`)}`,
+        "_blank",
+        "noopener,noreferrer"
+      ),
     email: () => {
-      const emailSubject = "Check out this blog!";
-      const emailBody = `I thought you might like this blog: ${blogUrl}`;
+      const emailSubject = blogTitle;
+      const emailBody = `I thought you might like this blog: "${blogTitle}"\n\n${blogUrl}`;
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=&su=${encodeURIComponent(
         emailSubject
       )}&body=${encodeURIComponent(emailBody)}`;
@@ -128,18 +149,6 @@ const MobileShareButton = ({selectedBlog}) => {
                   <FaFacebook size={24} color="#fff" />
                 </div> 
                 Facebook
-              </div>
-
-              {/* YouTube */}
-              <div 
-                onClick={handleShare.youtube}
-                className="circle-icon"
-                style={{ cursor: 'pointer' }}
-              >
-                <div className="youtube circle">
-                  <FaYoutube size={24} color="#fff" />
-                </div> 
-                YouTube
               </div>
 
               {/* Email */}

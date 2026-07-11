@@ -1,4 +1,7 @@
+import { API_BASE_URL } from "../../../config/api";
 import React, { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
+import Canonical from "../../Common/Canonical";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Avatar from "@mui/material/Avatar";
 import { FaStar } from "react-icons/fa";
@@ -15,61 +18,72 @@ import Loader from "../Common/Loader/Loader";
 import { useTrainerCourseReviews } from "../../../Api/hooks/InstructorSection/useTrainerCourseReviews";
 import { useGeoData } from "../../../Api/hooks/HomePageApi/TrendingApi/useGeoData";
 import styles from './InstructorDetails.module.css';
-
 const countryToCurrencyMap = {
-  IN: "INR", US: "USD", GB: "GBP", AU: "AUD", CA: "CAD", AE: "AED", JP: "JPY",
-  EU: "EUR", TH: "THB", DE: "EUR", FR: "EUR", QA: "QAR", CN: "CNY", RU: "RUB",
-  KR: "KRW", BR: "BRL", MX: "MXN", ZA: "ZAR", NL: "EUR"
+  IN: "INR",
+  US: "USD",
+  GB: "GBP",
+  AU: "AUD",
+  CA: "CAD",
+  AE: "AED",
+  JP: "JPY",
+  EU: "EUR",
+  TH: "THB",
+  DE: "EUR",
+  FR: "EUR",
+  QA: "QAR",
+  CN: "CNY",
+  RU: "RUB",
+  KR: "KRW",
+  BR: "BRL",
+  MX: "MXN",
+  ZA: "ZAR",
+  NL: "EUR"
 };
-
 const InstructorDetails = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { trainer_name } = useParams();
-
+  const {
+    trainer_name
+  } = useParams();
   const [trainer, setTrainer] = useState(location.state?.trainer || null);
   const [enrollCount, setEnrollCount] = useState(location.state?.enrollCount ?? 0);
-
   const [allCourses, setAllCourses] = useState([]);
   // const [reviews, setReviews] = useState([]);
   // const [loading, setLoading] = useState(true);
   const [currency, setCurrency] = useState("INR");
   const [fxFromUSD, setFxFromUSD] = useState(1);
   const [country, setCountry] = useState("IN");
-  const { data: trainersData = [], isLoading: trainersLoading } = useTrainers();
-  const { data: allCoursesData = [], isLoading: coursesLoading } = useAllCourses();
+  const {
+    data: trainersData = [],
+    isLoading: trainersLoading
+  } = useTrainers();
+  const {
+    data: allCoursesData = [],
+    isLoading: coursesLoading
+  } = useAllCourses();
   const {
     data: reviews = [],
     isLoading: reviewsLoading,
-    isError: reviewsError,
-  } = useTrainerCourseReviews(
-    trainer?.trainer_name,
-    trainer?.course_name
-  );
-
-  const { data: geoData = {} } = useGeoData();
+    isError: reviewsError
+  } = useTrainerCourseReviews(trainer?.trainer_name, trainer?.course_name);
+  const {
+    data: geoData = {}
+  } = useGeoData();
 
   // const trainerCourses = allCourses.filter(course =>
   //   trainer?.trainer_name &&
   //   course.trainerName?.toLowerCase() === trainer.trainer_name.toLowerCase()
   // );
 
-  const trainerCourses = allCourses.filter(course =>
-    course.courseName?.trim().toLowerCase() ===
-    trainer.course_name?.trim().toLowerCase()
-  );
-
+  const trainerCourses = allCourses.filter(course => course.courseName?.trim().toLowerCase() === trainer.course_name?.trim().toLowerCase());
 
   // const fmt = (n) => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString();
-  const fmt = (n) => Math.round(Number(n) || 0).toLocaleString();
-
-
-
+  const fmt = n => Math.round(Number(n) || 0).toLocaleString();
   useEffect(() => {
     // const fetchTrainer = async () => {
     try {
       if (!trainer) {
-        // const res = await axios.get("https://api.hachion.co/trainers");
+        // const res = await axios.get("https://api.test.hachion.co/trainers");
         const foundTrainer = trainersData.find(t => t.trainer_name.toLowerCase() === trainer_name.toLowerCase());
         setTrainer(foundTrainer || null);
       }
@@ -79,8 +93,6 @@ const InstructorDetails = () => {
     // };
     // fetchTrainer();
   }, [trainer, trainer_name]);
-
-
   useEffect(() => {
     // Set loading based on hook states
     // setLoading(trainersLoading || coursesLoading);
@@ -89,30 +101,25 @@ const InstructorDetails = () => {
     if (!allCoursesData || !trainersData || trainersLoading || coursesLoading) {
       return;
     }
-
     try {
       const coursesWithTrainer = allCoursesData.map(course => {
-        const trainerData = trainersData.find(t =>
-          t.course_name?.trim().toLowerCase() === course.courseName?.trim().toLowerCase()
-        );
+        const trainerData = trainersData.find(t => t.course_name?.trim().toLowerCase() === course.courseName?.trim().toLowerCase());
         return {
           ...course,
-          trainerName: trainerData ? trainerData.trainer_name : "No Trainer",
+          trainerName: trainerData ? trainerData.trainer_name : "No Trainer"
         };
       });
-
       setAllCourses(coursesWithTrainer);
     } catch (err) {
       console.error("Error processing courses:", err);
     }
   }, [allCoursesData, trainersData, trainersLoading, coursesLoading]);
 
-
   // useEffect(() => {
   //   const fetchReviewsByCourse = async () => {
   //     if (!trainer?.course_name) return;
   //     try {
-  //       const url = `https://api.hachion.co/userreview/instructor/${encodeURIComponent(trainer.course_name)}`;
+  //       const url = `https://api.test.hachion.co/userreview/instructor/${encodeURIComponent(trainer.course_name)}`;
   //       const res = await axios.get(url);
   //       setReviews(Array.isArray(res.data) ? res.data : []);
   //     } catch (err) {
@@ -126,7 +133,7 @@ const InstructorDetails = () => {
   //   const fetchReviewsByTrainerAndCourse = async () => {
   //     if (!trainer?.trainer_name || !trainer?.course_name) return;
   //     try {
-  //       const url = `https://api.hachion.co/userreview/instructor/${encodeURIComponent(
+  //       const url = `https://api.test.hachion.co/userreview/instructor/${encodeURIComponent(
   //         trainer.trainer_name
   //       )}/${encodeURIComponent(trainer.course_name)}`;
   //       const res = await axios.get(url);
@@ -139,7 +146,6 @@ const InstructorDetails = () => {
   //   fetchReviewsByTrainerAndCourse();
   // }, [trainer?.trainer_name, trainer?.course_name]);
 
-
   useEffect(() => {
     (async () => {
       try {
@@ -148,14 +154,16 @@ const InstructorDetails = () => {
         setCountry(cc);
         const cur = countryToCurrencyMap[cc] || "USD";
         setCurrency(cur);
-
         const cached = JSON.parse(localStorage.getItem("fxRatesUSD") || "null");
-        const fresh = cached && (Date.now() - cached.t) < 6 * 60 * 60 * 1000;
+        const fresh = cached && Date.now() - cached.t < 6 * 60 * 60 * 1000;
         let rates = cached?.rates;
         if (!fresh) {
           const exchangeResponse = await axios.get("https://api.exchangerate-api.com/v4/latest/USD");
           rates = exchangeResponse.data.rates;
-          localStorage.setItem("fxRatesUSD", JSON.stringify({ t: Date.now(), rates }));
+          localStorage.setItem("fxRatesUSD", JSON.stringify({
+            t: Date.now(),
+            rates
+          }));
         }
         setFxFromUSD(rates[cur] || 1);
       } catch (err) {
@@ -163,36 +171,40 @@ const InstructorDetails = () => {
       }
     })();
   }, []);
-
   useEffect(() => {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: "smooth",
+      behavior: "smooth"
     });
   }, []);
-
- const handleCardClick = (course) => {
-
-  if (!course?.courseName || !course?.courseCategory) {
-    console.error("Missing category/course", course);
-    return;
+  const handleCardClick = course => {
+    if (!course?.courseName || !course?.courseCategory) {
+      console.error("Missing category/course", course);
+      return;
+    }
+    const courseSlug = course.courseName.toLowerCase().replace(/\s+/g, "-");
+    const categorySlug = course.courseCategory.toLowerCase().replace(/\s+/g, "-");
+    navigate(`/courses/${categorySlug}/${courseSlug}`);
+  };
+  if (trainersLoading && coursesLoading) {
+    return <>
+        <Canonical path={`/${trainer_name}-instructor-details`} />
+        <Loader />
+      </>;
   }
-
-  const courseSlug = course.courseName
-    .toLowerCase()
-    .replace(/\s+/g, "-");
-
-  const categorySlug = course.courseCategory
-    .toLowerCase()
-    .replace(/\s+/g, "-");
-
-  navigate(`/courses/${categorySlug}/${courseSlug}`);
-};
-  if (trainersLoading && coursesLoading) return <Loader />;
-  if (!trainer) return <div>No trainer found.</div>;
-
-  return (
+  if (!trainer) {
+    return <>
+        <Canonical path={`/${trainer_name}-instructor-details`} />
+        <div>No trainer found.</div>
+      </>;
+  }
+  return <>
+      <Canonical path={`/${trainer_name}-instructor-details`} />
+      <Helmet>
+        <title>{`${trainer.trainer_name} - Instructor Profile | Hachion`}</title>
+        <meta name="description" content={`Meet ${trainer.trainer_name}, an expert instructor at Hachion.`} />
+      </Helmet>
     <div className="course-top">
       {/* Breadcrumb */}
       <div className="blogs-header">
@@ -208,15 +220,7 @@ const InstructorDetails = () => {
       <div className="container">
         {/* Trainer Profile */}
         <div className={styles.container}>
-          <Avatar
-            alt={trainer.trainer_name}
-            src={
-              trainer.trainerImage
-                ? `https://api.hachion.co/${trainer.trainerImage}`
-                : ""
-            }
-            className={styles.avatar}
-          />
+          <Avatar alt={trainer.trainer_name} src={trainer.trainerImage ? `${API_BASE_URL}/${trainer.trainerImage}` : ""} className={styles.avatar} />
 
           <div className={styles.contentWrapper}>
             <div className={styles.mainContent}>
@@ -262,89 +266,47 @@ const InstructorDetails = () => {
 
             {/* Optional: Add action buttons here if needed */}
             {/* <div className={styles.rightSection}>
-          <button className={styles.actionButton}>
-            View Profile
-          </button>
-        </div> */}
+             <button className={styles.actionButton}>
+             View Profile
+             </button>
+             </div> */}
           </div>
         </div>
         {/* About Section */}
         <div className="mt-3">
           <h6 className="fw-semibold">ABOUT ME</h6>
-          <div
-            className="full-review"
-            dangerouslySetInnerHTML={{
-              __html:
-                trainer.summary?.trim() ||
-                "This trainer is highly skilled and has helped many students achieve their goals.",
-            }}
-          />
+          <div className="full-review" dangerouslySetInnerHTML={{
+            __html: trainer.summary?.trim() || "This trainer is highly skilled and has helped many students achieve their goals."
+          }} />
         </div>
 
         {/* Courses */}
         <p className="expert-title mt-3">Courses ({trainerCourses.length})</p>
         <div className="training-card-holder">
-          {trainerCourses.length > 0 ? trainerCourses.map((course, idx) => (
-            <CourseCard
-              key={idx}
-              heading={course.courseName}
-              courseCategory={course.courseCategory}
-              month={course.numberOfClasses || course.duration || 0}
-              image={`https://api.hachion.co/${course.courseImage || course.image}`}
-              trainer_name={trainer.trainer_name}
-              discountPercentage={
-                country === 'IN'
-                  ? (course.idiscount != null ? Number(course.idiscount) : 0)
-                  : (course.discount != null ? Number(course.discount) : 0)
-              }
-              amount={
-                (() => {
-                  const isIN = country === 'IN';
-                  const isUS = country === 'US';
-
-                  const rawNow = isIN ? course.itotal : course.total;
-                  const rawMrp = isIN ? course.iamount : course.amount;
-
-                  const valNow = isIN ? Number(rawNow) : (Number(rawNow) * (isUS ? 1 : fxFromUSD));
-                  return `${currency} ${fmt(valNow)}`;
-                })()
-              }
-              totalAmount={
-                (() => {
-                  const isIN = country === 'IN';
-                  const isUS = country === 'US';
-
-                  const rawNow = isIN ? course.itotal : course.total;
-                  const rawMrp = isIN ? course.iamount : course.amount;
-
-                  const valMrp = isIN ? Number(rawMrp) : (Number(rawMrp) * (isUS ? 1 : fxFromUSD));
-                  return `${fmt(valMrp)}`;
-                })()
-              }
-              level={course.levels || course.level}
-              onClick={() => handleCardClick(course)}
-              className="course-card"
-            />
-          )) : <p>No courses available for this trainer.</p>}
+          {trainerCourses.length > 0 ? trainerCourses.map((course, idx) => <CourseCard key={idx} heading={course.courseName} courseCategory={course.courseCategory} month={course.numberOfClasses || course.duration || 0} image={`${API_BASE_URL}/${course.courseImage || course.image}`} trainer_name={trainer.trainer_name} discountPercentage={country === 'IN' ? course.idiscount != null ? Number(course.idiscount) : 0 : course.discount != null ? Number(course.discount) : 0} amount={(() => {
+            const isIN = country === 'IN';
+            const isUS = country === 'US';
+            const rawNow = isIN ? course.itotal : course.total;
+            const rawMrp = isIN ? course.iamount : course.amount;
+            const valNow = isIN ? Number(rawNow) : Number(rawNow) * (isUS ? 1 : fxFromUSD);
+            return `${currency} ${fmt(valNow)}`;
+          })()} totalAmount={(() => {
+            const isIN = country === 'IN';
+            const isUS = country === 'US';
+            const rawNow = isIN ? course.itotal : course.total;
+            const rawMrp = isIN ? course.iamount : course.amount;
+            const valMrp = isIN ? Number(rawMrp) : Number(rawMrp) * (isUS ? 1 : fxFromUSD);
+            return `${fmt(valMrp)}`;
+          })()} level={course.levels || course.level} onClick={() => handleCardClick(course)} className="course-card" />) : <p>No courses available for this trainer.</p>}
         </div>
 
         {/* Reviews */}
         <p className="expert-title mt-3">Students Feedback</p>
         <div className="feedback-grid">
-          {reviews.length > 0 ? reviews.map(fb => (
-            <LearnerCard
-              key={fb.review_id}
-              name={fb.name}
-              location={fb.location}
-              content={fb.review}
-              rating={fb.rating}
-              profileImage={fb.user_image ? `https://api.hachion.co/userreview/${fb.user_image}` : ""}
-            />
-          )) : <p>No reviews available.</p>}
+          {reviews.length > 0 ? reviews.map(fb => <LearnerCard key={fb.review_id} name={fb.name} location={fb.location} content={fb.review} rating={fb.rating} profileImage={fb.user_image ? `${API_BASE_URL}/userreview/${fb.user_image}` : ""} />) : <p>No reviews available.</p>}
         </div>
       </div>
     </div>
-  );
+    </>;
 };
-
 export default InstructorDetails;

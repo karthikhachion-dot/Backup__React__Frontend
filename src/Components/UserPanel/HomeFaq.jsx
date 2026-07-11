@@ -27,7 +27,10 @@ const navigate= useNavigate();
         className="faq-image"
         src={Faq}
         alt="Faq banner"
+        decoding="async"
         fetchpriority="high"
+        width="461"
+        height="457"
       />
     </div>
     <button className="home-start-button" onClick={() => {navigate("/viewfaqs");}}>

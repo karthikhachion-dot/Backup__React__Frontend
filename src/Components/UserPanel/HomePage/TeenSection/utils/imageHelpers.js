@@ -1,5 +1,6 @@
-export const resolveImageUrl = (img) => {
+import { API_BASE_URL } from "../../../../../config/api";
+export const resolveImageUrl = img => {
   if (!img) return "";
   if (/^https?:\/\//i.test(img)) return img;
-  return `https://api.hachion.co/${img.replace(/^\/+/, "")}`;
+  return `${API_BASE_URL}/${img.replace(/^\/+/, "")}`;
 };

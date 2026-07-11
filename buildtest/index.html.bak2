@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2273582219716094');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2273582219716094&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <meta charset="utf-8" />
+  <link rel="icon" href="/Hachion-logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <title>Hachion: Your Learning Partner</title>
+
+  <!-- ✅ Fallback social share tags. Social crawlers don't run JS, so on
+       routes like /blogs/* where react-helmet-async normally overrides
+       these client-side, crawlers never see that override and fall back to
+       whatever is here — better a real Hachion image/title than none. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hachion" />
+  <meta property="og:title" content="Hachion: Your Learning Partner" />
+  <meta property="og:description" content="Transform your career with Hachion's Online IT Courses." />
+  <meta property="og:image" content="https://www.hachion.co/industry-recognized-it-certifications-social.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@hachionofficial" />
+  <meta name="twitter:title" content="Hachion: Your Learning Partner" />
+  <meta name="twitter:description" content="Transform your career with Hachion's Online IT Courses." />
+  <meta name="twitter:image" content="https://www.hachion.co/industry-recognized-it-certifications-social.jpg" />
+
+  <meta name="google-site-verification" content="dBOgAzEozfJineBPRfC5EDrqhdJbxrqUdTnNi5xcG4k" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TE1LPJJ75K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TE1LPJJ75K');
+</script>
+
+  <!-- iOS icon -->
+  <link rel="apple-touch-icon" href="/Hachion-logo.png" />
+
+  <!-- ✅ Preconnects for LCP/CDN performance -->
+
+  <!-- <link rel="preconnect" href="https://webchat.botpress.cloud" /> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://ipinfo.io" />
+  <link rel="preconnect" href="https://api.test.hachion.co" crossorigin />
+
+  <!-- ✅ Add Poppins font -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  </noscript>
+  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v12/UcC.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/css/main.423d1398.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="/css/main.423d1398.css">
+  </noscript>
+
+  <!-- Bootstrap CSS is bundled once via src/index.js — the CDN copy that
+       used to be here was a straight duplicate of the exact same
+       stylesheet already shipped in the app bundle (see index.js). -->
+
+  <link rel="preload" as="image" href="/industry-recognized-it-certifications.webp" fetchpriority="high">
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+
+  <!-- ✅ Defer Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- ✅ Defer Botpress Scripts -->
+  <!-- <script src="https://cdn.botpress.cloud/webchat/v2.3/inject.js" defer></script> -->
+  <!-- <script src="https://files.bpcontent.cloud/2025/04/24/12/20250424124701-H9CXE1T9.js" defer></script> -->
+
+  <!-- <script
+  id="chatway"
+  async
+  src="https://cdn.chatway.app/widget.js?id=YutPenTyZozv"
+></script> -->
+
+  <!-- ✅ IP/Visitor Tracking Script -->
+  <script>
+    async function getUserDetails() {
+      let shouldSkipTracking = false;
+      try {
+        const isDev = window.location.hostname === "localhost";
+        const res = await fetch("https://api.test.hachion.co/api/check-ip", {
+          method: "POST",
+          headers: isDev ? { "X-Forwarded-For": "152.57.170.218" } : {}
+        });
+        if (res.status === 403) shouldSkipTracking = true;
+      } catch (error) {
+        console.error("IP check failed", error);
+      }
+
+      if (shouldSkipTracking) {
+        console.log("IP is blocked from tracking. Skipping ipinfo + webhook.");
+        return;
+      }
+
+      let ip = 'Unknown', country = 'Unknown', location = 'Unknown';
+      try {
+        const res = await fetch('https://ipinfo.io/json?token=82aafc3ab8d25b');
+        const data = await res.json();
+        country = data.country || 'Unknown';
+        ip = data.ip || 'Unknown';
+        location = `${data.city || 'Unknown'}, ${data.region || 'Unknown'}`;
+      } catch (err) {
+        console.error("IP info failed", err);
+      }
+
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+      const deviceType = isMobile ? "Mobile" : "Desktop";
+      const os = getOS();
+      const pageUrl = window.location.href;
+      const referrer = document.referrer || "Direct Visit";
+
+      const payload = {
+        ip,
+        country,
+        location,
+        timezone,
+        deviceType,
+        os,
+        pageUrl,
+        referrer,
+        timestamp: new Date().toISOString()
+      };
+
+      try {
+        await fetch(
+          'https://chat.googleapis.com/v1/spaces/AAQAHyjBBRU/messages?key=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI&token=qGzEPAwWY31czsPPpSugSpneD4pEqnWKEnPu-LTqFTA',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: formatMessage(payload) })
+          }
+        );
+      } catch (error) {
+        console.warn("Google Chat webhook failed:", error);
+      }
+    }
+
+    function getOS() {
+      const ua = navigator.userAgent;
+      if (ua.includes("Windows NT")) return "Windows";
+      if (ua.includes("Mac OS X")) return "macOS";
+      if (ua.includes("Linux")) return "Linux";
+      if (/Android/.test(ua)) return "Android";
+      if (/iPhone|iPad/.test(ua)) return "iOS";
+      return "Unknown";
+    }
+
+    function formatMessage(data) {
+      const dateObj = new Date(data.timestamp);
+      const options = {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+        timeZone: data.timezone
+      };
+      const formattedDate = dateObj.toLocaleString('en-US', options);
+      return `🌐 New Visitor Info\n
+IP: ${data.ip}
+Country: ${data.country}
+Location: ${data.location}
+Timezone: ${data.timezone}
+Device: ${data.deviceType}
+OS: ${data.os}
+Visited Page: ${data.pageUrl}
+Referral Source: ${data.referrer}
+Visited at: ${formattedDate}`;
+    }
+
+    window.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => getUserDetails(), { timeout: 5000 });
+    } else {
+      setTimeout(getUserDetails, 4000);
+    }
+  });
+  </script>
+
+  <!-- ✅ Defer Web Vitals -->
+  <script src="https://unpkg.com/web-vitals@3" defer></script>
+  <script defer>
+    window.addEventListener("load", function () {
+      if (window.webVitals) {
+        window.webVitals.getCLS(sendToServer);
+        window.webVitals.getFID(sendToServer);
+        window.webVitals.getLCP(sendToServer);
+        window.webVitals.getINP(sendToServer);
+      } else {
+        console.warn("webVitals not loaded");
+      }
+    });
+
+    function sendToServer(metric) {
+      fetch('/analytics', {
+        method: 'POST',
+        body: JSON.stringify(metric),
+        headers: { 'Content-Type': 'application/json' }
+      }).catch(err => console.warn("Analytics error:", err));
+    }
+  </script>
+
+
+</body>
+
+</html>

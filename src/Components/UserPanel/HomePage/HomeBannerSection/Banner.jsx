@@ -185,6 +185,8 @@ const Banner = () => {
             src="/industry-recognized-it-certifications.webp"
             alt="Home banner"
             fetchpriority="high"
+            width={429}
+            height={521}
             initial={{ x: 150, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 2, ease: "easeOut" }}
@@ -195,6 +197,8 @@ const Banner = () => {
             src="/industry-recognized-it-certifications.webp"
             alt="Home banner"
             fetchpriority="high"
+            width={429}
+            height={521}
           />
         )}
 

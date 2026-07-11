@@ -1418,10 +1418,6 @@
     margin: 0px;
   }
 
-  .blogs-container {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
   .workshop-container {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   }

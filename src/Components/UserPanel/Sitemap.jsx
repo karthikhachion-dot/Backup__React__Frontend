@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config/api";
 //Duplicate
 
 import React, { useEffect, useState } from "react";
@@ -6,35 +7,31 @@ import "./Blogs.css";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import { FaArrowUp } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-
 const Sitemap = () => {
   const [Category, setCategory] = useState([]);
   const [courses, setCourses] = useState([]);
-  const API_URL = "https://api.hachion.co/course-categories/all";
+  const API_URL = `${API_BASE_URL}/course-categories/all`;
   const navigate = useNavigate();
-
   useEffect(() => {
     const fetchCategories = async () => {
       try {
         const response = await axios.get(API_URL, {
           headers: {
             Authorization: "Bearer 98A4V2IB5X6V7B671Y18QPWMU9Q5TG4S",
-            "Content-Type": "application/json",
-          },
+            "Content-Type": "application/json"
+          }
         });
         setCategory(response.data);
       } catch (error) {
         console.error("Error fetching categories:", error);
       }
     };
-
     fetchCategories();
   }, []);
-  
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const response = await axios.get("https://api.hachion.co/courses/all");
+        const response = await axios.get(`${API_BASE_URL}/courses/all`);
         if (Array.isArray(response.data)) {
           setCourses(response.data);
         } else {
@@ -46,32 +43,18 @@ const Sitemap = () => {
         setCourses([]);
       }
     };
-
     fetchCourses();
   }, []);
-
-  
-const handleCourseDetails = (course) => {
-
-  if (!course?.courseName || !course?.courseCategory) {
-    console.error("Missing category/course", course);
-    return;
-  }
-
-  const formattedName = course.courseName
-    .toLowerCase()
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9\-]/g, "");
-
-  const formattedCategory = course.courseCategory
-    .toLowerCase()
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9\-]/g, "");
-
-  navigate(`/courses/${formattedCategory}/${formattedName}`);
-};
-  return (
-    <>
+  const handleCourseDetails = course => {
+    if (!course?.courseName || !course?.courseCategory) {
+      console.error("Missing category/course", course);
+      return;
+    }
+    const formattedName = course.courseName.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9\-]/g, "");
+    const formattedCategory = course.courseCategory.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9\-]/g, "");
+    navigate(`/courses/${formattedCategory}/${formattedName}`);
+  };
+  return <>
       <div className="about-us container">
         <nav aria-label="breadcrumb">
           <ol className="breadcrumb">
@@ -90,45 +73,39 @@ const handleCourseDetails = (course) => {
           </div>
           <div className="sitemap-contenet container">
             <div class="div_category">
-              {Category.map((item, index) => (
-                <div key={index} class="col-12 col-md-6">
+              {Category.map((item, index) => <div key={index} class="col-12 col-md-6">
                   <p class="txtCategory mt-2">
                     <a href="/courses">{item.name}</a>
                   </p>
-                </div>
-              ))}
+                </div>)}
             </div>
           </div>
         </div>
-        <div className="about-us-content" style={{ marginTop: "20px" }}>
+        <div className="about-us-content" style={{
+        marginTop: "20px"
+      }}>
           <div className="about-us-left-content">
             <p className="title title_allcourse ">All Courses</p>
           </div>
           <div className="sitemap-contenet container">
             <div class="div_category">
-              {courses.map((item, index) => (
-                <div key={index} class="col-12 col-md-6 d-flex flex-column">
+              {courses.map((item, index) => <div key={index} class="col-12 col-md-6 d-flex flex-column">
                   <p class="txtCategory ">
                     {/* <a href="#" onClick={handleCourseDetails(item.courseName)}>
                       {item.courseName}
-                    </a> */}
-                    <button
-                      className="txtCoursebtn"
-                      onClick={(e) => {
-                        e.stopPropagation(); 
-                        handleCourseDetails(item);
-                      }}
-                    >
+                     </a> */}
+                    <button className="txtCoursebtn" onClick={e => {
+                  e.stopPropagation();
+                  handleCourseDetails(item);
+                }}>
                       {item.courseName}
                     </button>
                   </p>
-                </div>
-              ))}
+                </div>)}
             </div>
           </div>
         </div>
       </div>
-    </>
-  );
+    </>;
 };
 export default Sitemap;

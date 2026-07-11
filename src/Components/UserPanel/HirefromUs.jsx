@@ -57,7 +57,7 @@ const HirefromUs = () => {
                 <p className='hire-title-text'>Hachion helps you hire skilled talent faster and more affordably.</p>
                 <button className='post-job-button' onClick={() => postJobRef.current?.scrollIntoView({ behavior: 'smooth' })}>Post Job</button>
                 </div>
-                <img className='hire-banner-img' src={banner} alt='Hire banner' fetchpriority="high"/>
+                <img className='hire-banner-img' src={banner} alt='Hire banner' fetchpriority="high" width="500" height="500"/>
                 <div>
               </div>
               </div>

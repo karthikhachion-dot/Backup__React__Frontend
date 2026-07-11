@@ -1,0 +1,3254 @@
+{
+  "generatedAt": "2026-07-10T06:17:30.475Z",
+  "totalOriginal": 53765233,
+  "totalBrotli": 8107598,
+  "totalGzip": 10015204,
+  "files": [
+    {
+      "file": "static\\js\\6905.8fdd4a63.chunk.js",
+      "original": 3860510,
+      "brotli": 1062233,
+      "gzip": 1234540
+    },
+    {
+      "file": "blogs\\business-analyst\\it-business-analyst-interview-q-and-a\\index.html",
+      "original": 1263403,
+      "brotli": 877982,
+      "gzip": 901049
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\index.html",
+      "original": 676343,
+      "brotli": 13338,
+      "gzip": 21947
+    },
+    {
+      "file": "courses\\cloud-courses\\index.html",
+      "original": 676226,
+      "brotli": 13300,
+      "gzip": 21975
+    },
+    {
+      "file": "courses\\artificial-intelligence\\index.html",
+      "original": 676175,
+      "brotli": 13305,
+      "gzip": 21957
+    },
+    {
+      "file": "courses\\index.html",
+      "original": 676091,
+      "brotli": 13384,
+      "gzip": 22058
+    },
+    {
+      "file": "courses\\crm-courses\\index.html",
+      "original": 676069,
+      "brotli": 13319,
+      "gzip": 21951
+    },
+    {
+      "file": "courses\\qa-testing\\index.html",
+      "original": 673590,
+      "brotli": 13263,
+      "gzip": 21882
+    },
+    {
+      "file": "courses\\management-courses\\index.html",
+      "original": 670467,
+      "brotli": 13135,
+      "gzip": 21751
+    },
+    {
+      "file": "courses\\cyber-security\\index.html",
+      "original": 670397,
+      "brotli": 13123,
+      "gzip": 21802
+    },
+    {
+      "file": "courses\\programming\\index.html",
+      "original": 670206,
+      "brotli": 13071,
+      "gzip": 21715
+    },
+    {
+      "file": "courses\\web-development\\index.html",
+      "original": 668676,
+      "brotli": 13084,
+      "gzip": 21722
+    },
+    {
+      "file": "courses\\networking-courses\\index.html",
+      "original": 665420,
+      "brotli": 13017,
+      "gzip": 21584
+    },
+    {
+      "file": "courses\\mobile-app-development\\index.html",
+      "original": 665377,
+      "brotli": 13000,
+      "gzip": 21560
+    },
+    {
+      "file": "courses\\business-analyst\\index.html",
+      "original": 665358,
+      "brotli": 13019,
+      "gzip": 21583
+    },
+    {
+      "file": "courses\\business-intelligence\\index.html",
+      "original": 665304,
+      "brotli": 13005,
+      "gzip": 21572
+    },
+    {
+      "file": "courses\\linux-and-system-administration\\index.html",
+      "original": 663791,
+      "brotli": 12955,
+      "gzip": 21518
+    },
+    {
+      "file": "courses\\microsoft\\index.html",
+      "original": 663698,
+      "brotli": 12982,
+      "gzip": 21560
+    },
+    {
+      "file": "courses\\accounting-and-finance\\index.html",
+      "original": 663679,
+      "brotli": 12932,
+      "gzip": 21517
+    },
+    {
+      "file": "courses\\workday\\index.html",
+      "original": 663667,
+      "brotli": 12960,
+      "gzip": 21487
+    },
+    {
+      "file": "courses\\sap\\index.html",
+      "original": 663603,
+      "brotli": 12946,
+      "gzip": 21512
+    },
+    {
+      "file": "courses\\sat\\index.html",
+      "original": 663591,
+      "brotli": 13009,
+      "gzip": 21502
+    },
+    {
+      "file": "courses\\act\\index.html",
+      "original": 663584,
+      "brotli": 12976,
+      "gzip": 21485
+    },
+    {
+      "file": "courses\\career-development-and-professional-skills\\index.html",
+      "original": 662153,
+      "brotli": 12934,
+      "gzip": 21477
+    },
+    {
+      "file": "courses\\big-data-and-streaming-technologies\\index.html",
+      "original": 662078,
+      "brotli": 12917,
+      "gzip": 21451
+    },
+    {
+      "file": "courses\\marketing-and-business\\index.html",
+      "original": 662061,
+      "brotli": 12905,
+      "gzip": 21460
+    },
+    {
+      "file": "courses\\summer-training\\index.html",
+      "original": 662035,
+      "brotli": 12901,
+      "gzip": 21453
+    },
+    {
+      "file": "courses\\abcd\\index.html",
+      "original": 661968,
+      "brotli": 12874,
+      "gzip": 21442
+    },
+    {
+      "file": "static\\js\\main.abdc8905.js",
+      "original": 458030,
+      "brotli": 128927,
+      "gzip": 154654
+    },
+    {
+      "file": "static\\js\\2927.0b2da720.chunk.js",
+      "original": 246744,
+      "brotli": 30005,
+      "gzip": 39990
+    },
+    {
+      "file": "static\\js\\502.553072e5.chunk.js",
+      "original": 237304,
+      "brotli": 43535,
+      "gzip": 53127
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\data-engineering-vs-data-science\\index.html",
+      "original": 188287,
+      "brotli": 93061,
+      "gzip": 99096
+    },
+    {
+      "file": "static\\js\\1071.6a6a6df3.chunk.js",
+      "original": 175165,
+      "brotli": 48125,
+      "gzip": 56086
+    },
+    {
+      "file": "blogs\\machine-learning-with-ai\\aiops-vs-llmops-vs-mlops\\index.html",
+      "original": 173839,
+      "brotli": 72113,
+      "gzip": 79964
+    },
+    {
+      "file": "static\\js\\7902.45c9713f.chunk.js",
+      "original": 160198,
+      "brotli": 46665,
+      "gzip": 53100
+    },
+    {
+      "file": "blogs\\act\\sat-vs-act\\index.html",
+      "original": 149632,
+      "brotli": 64239,
+      "gzip": 69926
+    },
+    {
+      "file": "summer-tech-bootcamp-for-teens\\index.html",
+      "original": 133181,
+      "brotli": 11932,
+      "gzip": 15910
+    },
+    {
+      "file": "static\\css\\main.0c6024ef.css",
+      "original": 126343,
+      "brotli": 20301,
+      "gzip": 22955
+    },
+    {
+      "file": "workshop\\qa-testing-workshop\\index.html",
+      "original": 124456,
+      "brotli": 10461,
+      "gzip": 14211
+    },
+    {
+      "file": "workshop\\salesforce-workshop\\index.html",
+      "original": 123901,
+      "brotli": 10449,
+      "gzip": 14145
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\llm-interview-questions\\index.html",
+      "original": 104184,
+      "brotli": 15140,
+      "gzip": 19787
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\python-nlp-tutorial\\index.html",
+      "original": 103769,
+      "brotli": 16363,
+      "gzip": 21756
+    },
+    {
+      "file": "blogs\\business-analyst\\ai-in-business-analysis\\index.html",
+      "original": 103760,
+      "brotli": 16687,
+      "gzip": 23009
+    },
+    {
+      "file": "blogs\\business-intelligence\\tableau-desktop-interview-questions\\index.html",
+      "original": 103005,
+      "brotli": 14774,
+      "gzip": 19285
+    },
+    {
+      "file": "blogs\\big-data-and-streaming-technologies\\apache-kafka-interview-questions\\index.html",
+      "original": 102834,
+      "brotli": 14986,
+      "gzip": 19584
+    },
+    {
+      "file": "blogs\\business-analyst\\business-analysts-\\index.html",
+      "original": 102559,
+      "brotli": 14937,
+      "gzip": 19593
+    },
+    {
+      "file": "blogs\\career-development-and-professional-skills\\it-interview-questions-and-answers\\index.html",
+      "original": 101961,
+      "brotli": 15297,
+      "gzip": 20186
+    },
+    {
+      "file": "courses\\cloud-courses\\microsoft-azure-administrator-certification\\index.html",
+      "original": 99379,
+      "brotli": 13804,
+      "gzip": 17917
+    },
+    {
+      "file": "blogs\\microsoft\\azure-interview-q-and-a\\index.html",
+      "original": 98627,
+      "brotli": 16086,
+      "gzip": 20974
+    },
+    {
+      "file": "blogs\\business-intelligence\\big-data-interview-questions-and-answers\\index.html",
+      "original": 98307,
+      "brotli": 15433,
+      "gzip": 20288
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\wireless-communication\\index.html",
+      "original": 98197,
+      "brotli": 16060,
+      "gzip": 21646
+    },
+    {
+      "file": "blogs\\sat\\sat-grammar\\index.html",
+      "original": 98039,
+      "brotli": 14483,
+      "gzip": 18816
+    },
+    {
+      "file": "blogs\\cyber-security\\ethical-hacking-vs-cybersecurity\\index.html",
+      "original": 98015,
+      "brotli": 14754,
+      "gzip": 19368
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\hachion-black-friday-offers\\index.html",
+      "original": 97494,
+      "brotli": 15745,
+      "gzip": 20333
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-governance\\index.html",
+      "original": 97489,
+      "brotli": 16205,
+      "gzip": 21362
+    },
+    {
+      "file": "blogs\\business-analyst\\-top-ba-career-opportunities\\index.html",
+      "original": 97158,
+      "brotli": 15976,
+      "gzip": 21470
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\openai-and-chatgpt-work\\index.html",
+      "original": 97121,
+      "brotli": 16965,
+      "gzip": 22808
+    },
+    {
+      "file": "blogs\\cloud-courses\\top-devops-tools\\index.html",
+      "original": 97053,
+      "brotli": 14826,
+      "gzip": 18972
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-wars\\index.html",
+      "original": 96488,
+      "brotli": 15588,
+      "gzip": 20714
+    },
+    {
+      "file": "blogs\\business-analyst\\tech-job-market\\index.html",
+      "original": 95965,
+      "brotli": 15696,
+      "gzip": 19983
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-bot-governance\\index.html",
+      "original": 95407,
+      "brotli": 15355,
+      "gzip": 20173
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-chatgpt-course\\index.html",
+      "original": 95295,
+      "brotli": 16552,
+      "gzip": 21085
+    },
+    {
+      "file": "blogs\\cloud-courses\\cloud-engineer-interview-questions\\index.html",
+      "original": 94869,
+      "brotli": 15514,
+      "gzip": 19864
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\usa-cloud-and-ai-infrastructure\\index.html",
+      "original": 94664,
+      "brotli": 15783,
+      "gzip": 20391
+    },
+    {
+      "file": "blogs\\accounting-and-finance\\payroll-interview-questions\\index.html",
+      "original": 94547,
+      "brotli": 16141,
+      "gzip": 20727
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\machine-learning-roadmap\\index.html",
+      "original": 94535,
+      "brotli": 15537,
+      "gzip": 19944
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-admin-vs-ba\\index.html",
+      "original": 94398,
+      "brotli": 15383,
+      "gzip": 19669
+    },
+    {
+      "file": "blogs\\programming\\-python-interview-questions-and-answers\\index.html",
+      "original": 93944,
+      "brotli": 14739,
+      "gzip": 18872
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\top-trending-tech-news\\index.html",
+      "original": 93841,
+      "brotli": 15680,
+      "gzip": 20281
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-interview-questions-\\index.html",
+      "original": 93153,
+      "brotli": 14644,
+      "gzip": 18986
+    },
+    {
+      "file": "blogs\\accounting-and-finance\\advanced-excel-interview-questions\\index.html",
+      "original": 93033,
+      "brotli": 15163,
+      "gzip": 19356
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\machine-learning-interview-questions-\\index.html",
+      "original": 93030,
+      "brotli": 15573,
+      "gzip": 20078
+    },
+    {
+      "file": "blogs\\cloud-courses\\cloud-deployment-mistakes\\index.html",
+      "original": 93005,
+      "brotli": 15531,
+      "gzip": 19900
+    },
+    {
+      "file": "blogs\\machine-learning-with-ai\\machine-learning-interview-questions\\index.html",
+      "original": 92802,
+      "brotli": 15333,
+      "gzip": 19614
+    },
+    {
+      "file": "blogs\\crm-courses\\servicenow-admin\\index.html",
+      "original": 92527,
+      "brotli": 15503,
+      "gzip": 19801
+    },
+    {
+      "file": "blogs\\cloud-courses\\devops-tools\\index.html",
+      "original": 92484,
+      "brotli": 14306,
+      "gzip": 18794
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-architecture\\index.html",
+      "original": 92303,
+      "brotli": 14180,
+      "gzip": 18399
+    },
+    {
+      "file": "blogs\\machine-learning-with-ai\\social-media-ai-algorithm\\index.html",
+      "original": 91985,
+      "brotli": 16005,
+      "gzip": 20355
+    },
+    {
+      "file": "blogs\\cloud-courses\\databricks-interview-questions-and-answers\\index.html",
+      "original": 91959,
+      "brotli": 14123,
+      "gzip": 18129
+    },
+    {
+      "file": "blogs\\cloud-courses\\cybersecurity-and-cloud-careers\\index.html",
+      "original": 91722,
+      "brotli": 14642,
+      "gzip": 18921
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\top-software-engineering-updates\\index.html",
+      "original": 91535,
+      "brotli": 15162,
+      "gzip": 19234
+    },
+    {
+      "file": "blogs\\career-development-and-professional-skills\\soft-skills-training-in-usa\\index.html",
+      "original": 91454,
+      "brotli": 15598,
+      "gzip": 19927
+    },
+    {
+      "file": "blogs\\programming\\python-vs-javascript\\index.html",
+      "original": 91374,
+      "brotli": 14615,
+      "gzip": 18741
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\generative-ai-with-python\\index.html",
+      "original": 90990,
+      "brotli": 15199,
+      "gzip": 19500
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-music-generators\\index.html",
+      "original": 90609,
+      "brotli": 15088,
+      "gzip": 19284
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\llm-in-ai\\index.html",
+      "original": 90596,
+      "brotli": 15383,
+      "gzip": 19571
+    },
+    {
+      "file": "blogs\\marketing-and-business\\new-year-it-course-offers\\index.html",
+      "original": 90559,
+      "brotli": 14705,
+      "gzip": 18778
+    },
+    {
+      "file": "blogs\\sat\\sat-study-tips-and-strategies\\index.html",
+      "original": 90503,
+      "brotli": 14821,
+      "gzip": 18981
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\agentic-ai-vs-traditional-ai\\index.html",
+      "original": 90453,
+      "brotli": 15005,
+      "gzip": 19217
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\data-analytics\\index.html",
+      "original": 90376,
+      "brotli": 15230,
+      "gzip": 19430
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\python-for-data-science\\index.html",
+      "original": 90300,
+      "brotli": 14375,
+      "gzip": 18594
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\sql-interview-questions\\index.html",
+      "original": 90139,
+      "brotli": 13956,
+      "gzip": 17815
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-skills\\index.html",
+      "original": 90043,
+      "brotli": 15238,
+      "gzip": 19392
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-admin-interview-questions\\index.html",
+      "original": 90005,
+      "brotli": 14130,
+      "gzip": 18150
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\it-certifications\\index.html",
+      "original": 89936,
+      "brotli": 14086,
+      "gzip": 18034
+    },
+    {
+      "file": "blogs\\cloud-courses\\aws-interview-questions\\index.html",
+      "original": 89658,
+      "brotli": 14459,
+      "gzip": 18561
+    },
+    {
+      "file": "blogs\\programming\\python-projects-for-data-science\\index.html",
+      "original": 89623,
+      "brotli": 14874,
+      "gzip": 19189
+    },
+    {
+      "file": "blogs\\cyber-security\\soc-analyst-\\index.html",
+      "original": 89430,
+      "brotli": 15065,
+      "gzip": 19161
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-applications\\index.html",
+      "original": 89424,
+      "brotli": 14403,
+      "gzip": 18496
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\generative-ai-q-and-a-\\index.html",
+      "original": 89399,
+      "brotli": 15024,
+      "gzip": 19148
+    },
+    {
+      "file": "blogs\\cyber-security\\complete-tech-roadmap\\index.html",
+      "original": 89336,
+      "brotli": 14403,
+      "gzip": 18512
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\agentic-ai-explained\\index.html",
+      "original": 89171,
+      "brotli": 14927,
+      "gzip": 19184
+    },
+    {
+      "file": "blogs\\qa-testing\\automated-testing\\index.html",
+      "original": 89125,
+      "brotli": 15125,
+      "gzip": 19408
+    },
+    {
+      "file": "blogs\\cloud-courses\\datadog-interview-questions-and-answers\\index.html",
+      "original": 88953,
+      "brotli": 14230,
+      "gzip": 18252
+    },
+    {
+      "file": "blogs\\qa-testing\\qa-automation-engineer\\index.html",
+      "original": 88919,
+      "brotli": 14457,
+      "gzip": 18366
+    },
+    {
+      "file": "blogs\\cloud-courses\\snowflake-data-cloud\\index.html",
+      "original": 88768,
+      "brotli": 15222,
+      "gzip": 19389
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\nlp-interview-q-and-a\\index.html",
+      "original": 88705,
+      "brotli": 14560,
+      "gzip": 18583
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\power-bi-interview-q-and-a\\index.html",
+      "original": 88617,
+      "brotli": 15521,
+      "gzip": 19797
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\power-bi-dax-guide\\index.html",
+      "original": 88590,
+      "brotli": 14375,
+      "gzip": 18512
+    },
+    {
+      "file": "blogs\\cloud-courses\\modern-cloud-architecture\\index.html",
+      "original": 88516,
+      "brotli": 14475,
+      "gzip": 18571
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-agents-are-replacing-apps\\index.html",
+      "original": 88445,
+      "brotli": 15185,
+      "gzip": 19373
+    },
+    {
+      "file": "blogs\\cloud-courses\\kubernetes-tools\\index.html",
+      "original": 88369,
+      "brotli": 14734,
+      "gzip": 18712
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\best-ai-productivity-tools\\index.html",
+      "original": 87876,
+      "brotli": 14289,
+      "gzip": 18205
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\nlp-in-finance-and-healthcare\\index.html",
+      "original": 87808,
+      "brotli": 14338,
+      "gzip": 18514
+    },
+    {
+      "file": "blogs\\career-development-and-professional-skills\\soft-skills-ai\\index.html",
+      "original": 87720,
+      "brotli": 14166,
+      "gzip": 18318
+    },
+    {
+      "file": "blogs\\sat\\sat-quadratic-equations\\index.html",
+      "original": 87614,
+      "brotli": 14249,
+      "gzip": 18282
+    },
+    {
+      "file": "blogs\\cloud-courses\\ai-driven-cloud\\index.html",
+      "original": 87576,
+      "brotli": 14766,
+      "gzip": 18917
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-interview-questions\\index.html",
+      "original": 87441,
+      "brotli": 14995,
+      "gzip": 19259
+    },
+    {
+      "file": "blogs\\microsoft\\azure-devops-roadmap\\index.html",
+      "original": 87375,
+      "brotli": 13858,
+      "gzip": 17740
+    },
+    {
+      "file": "blogs\\business-analyst\\healthcare-business-analyst-\\index.html",
+      "original": 87350,
+      "brotli": 13942,
+      "gzip": 17875
+    },
+    {
+      "file": "blogs\\management-courses\\fresher-interview-questions-and-answers\\index.html",
+      "original": 87334,
+      "brotli": 14579,
+      "gzip": 18848
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-developer\\index.html",
+      "original": 87319,
+      "brotli": 14635,
+      "gzip": 18755
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-in-healthcare-\\index.html",
+      "original": 87070,
+      "brotli": 13743,
+      "gzip": 17616
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-admin-roadmap\\index.html",
+      "original": 87019,
+      "brotli": 14077,
+      "gzip": 18103
+    },
+    {
+      "file": "blogs\\business-analyst\\business-analyst-carrer-guide\\index.html",
+      "original": 86931,
+      "brotli": 15547,
+      "gzip": 19988
+    },
+    {
+      "file": "static\\js\\2459.c58243c6.chunk.js",
+      "original": 86775,
+      "brotli": 22763,
+      "gzip": 25750
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\chatgpt-interview-questions\\index.html",
+      "original": 86660,
+      "brotli": 13676,
+      "gzip": 17531
+    },
+    {
+      "file": "blogs\\management-courses\\project-management-tools\\index.html",
+      "original": 86524,
+      "brotli": 14501,
+      "gzip": 18636
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\top-data-science-questions-and-answers\\index.html",
+      "original": 86274,
+      "brotli": 14728,
+      "gzip": 18895
+    },
+    {
+      "file": "blogs\\cyber-security\\online-safety-tips\\index.html",
+      "original": 86189,
+      "brotli": 15664,
+      "gzip": 19981
+    },
+    {
+      "file": "blogs\\cyber-security\\agentic-ai-in-soc\\index.html",
+      "original": 86105,
+      "brotli": 14554,
+      "gzip": 18670
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\power-bi-training\\index.html",
+      "original": 86053,
+      "brotli": 15141,
+      "gzip": 19788
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\white-collar-jobs\\index.html",
+      "original": 86032,
+      "brotli": 14060,
+      "gzip": 18128
+    },
+    {
+      "file": "blogs\\cloud-courses\\databricks-interview-q-and-a\\index.html",
+      "original": 86009,
+      "brotli": 13821,
+      "gzip": 17742
+    },
+    {
+      "file": "blogs\\cloud-courses\\datadog-roadmap\\index.html",
+      "original": 85803,
+      "brotli": 13872,
+      "gzip": 17700
+    },
+    {
+      "file": "blogs\\accounting-and-finance\\quickbooks-interview-questions\\index.html",
+      "original": 85738,
+      "brotli": 15006,
+      "gzip": 19090
+    },
+    {
+      "file": "blogs\\cyber-security\\azure-ad\\index.html",
+      "original": 85600,
+      "brotli": 13977,
+      "gzip": 17860
+    },
+    {
+      "file": "blogs\\cloud-courses\\cloud-computing-salary-guide\\index.html",
+      "original": 85598,
+      "brotli": 14493,
+      "gzip": 18590
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\data-analytics-with-capstone-project\\index.html",
+      "original": 85534,
+      "brotli": 14084,
+      "gzip": 18061
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\capstone-project-benefits-for-data-analysts\\index.html",
+      "original": 85453,
+      "brotli": 14891,
+      "gzip": 19019
+    },
+    {
+      "file": "blogs\\big-data-and-streaming-technologies\\apache-kafka-architecture\\index.html",
+      "original": 85367,
+      "brotli": 14588,
+      "gzip": 18744
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-in-e-commerce\\index.html",
+      "original": 85226,
+      "brotli": 14399,
+      "gzip": 18450
+    },
+    {
+      "file": "blogs\\machine-learning-with-ai\\top-tech-gadgets\\index.html",
+      "original": 85089,
+      "brotli": 15113,
+      "gzip": 19237
+    },
+    {
+      "file": "blogs\\cyber-security\\cybersecurity-ai-threats\\index.html",
+      "original": 84930,
+      "brotli": 15302,
+      "gzip": 19583
+    },
+    {
+      "file": "blogs\\qa-testing\\performance-testing\\index.html",
+      "original": 84921,
+      "brotli": 14318,
+      "gzip": 18327
+    },
+    {
+      "file": "blogs\\act\\act-english-new-pattern\\index.html",
+      "original": 84892,
+      "brotli": 13950,
+      "gzip": 17813
+    },
+    {
+      "file": "blogs\\workday\\workday-jobs\\index.html",
+      "original": 84568,
+      "brotli": 13647,
+      "gzip": 17448
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\mlops-strategies\\index.html",
+      "original": 84542,
+      "brotli": 14376,
+      "gzip": 18427
+    },
+    {
+      "file": "courses\\qa-testing\\qa-manual-testing\\index.html",
+      "original": 84539,
+      "brotli": 15076,
+      "gzip": 19549
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\generative-ai-roadmap\\index.html",
+      "original": 84237,
+      "brotli": 14535,
+      "gzip": 18537
+    },
+    {
+      "file": "blogs\\accounting-and-finance\\high-paying-finance-jobs\\index.html",
+      "original": 84173,
+      "brotli": 13234,
+      "gzip": 16958
+    },
+    {
+      "file": "blogs\\qa-testing\\ai-in-software-testing\\index.html",
+      "original": 84154,
+      "brotli": 14406,
+      "gzip": 18431
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\data-analyst-job-interview-q-and-a\\index.html",
+      "original": 84094,
+      "brotli": 14173,
+      "gzip": 18187
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-automation\\index.html",
+      "original": 84038,
+      "brotli": 14817,
+      "gzip": 19035
+    },
+    {
+      "file": "static\\js\\8424.326c9361.chunk.js",
+      "original": 83944,
+      "brotli": 10663,
+      "gzip": 12577
+    },
+    {
+      "file": "blogs\\machine-learning-with-ai\\ml-trends\\index.html",
+      "original": 83741,
+      "brotli": 14951,
+      "gzip": 19182
+    },
+    {
+      "file": "courses\\business-analyst\\it-business-analyst\\index.html",
+      "original": 83730,
+      "brotli": 15070,
+      "gzip": 19684
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\silicon-valley\\index.html",
+      "original": 83653,
+      "brotli": 13939,
+      "gzip": 17996
+    },
+    {
+      "file": "blogs\\sat\\sat-vocabulary-words\\index.html",
+      "original": 83623,
+      "brotli": 13832,
+      "gzip": 17798
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-vs-creators\\index.html",
+      "original": 83495,
+      "brotli": 14350,
+      "gzip": 18551
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-and-ml-in-enterprise-architecture\\index.html",
+      "original": 83445,
+      "brotli": 13895,
+      "gzip": 17979
+    },
+    {
+      "file": "blogs\\business-intelligence\\power-bi-roadmap\\index.html",
+      "original": 83410,
+      "brotli": 15167,
+      "gzip": 19293
+    },
+    {
+      "file": "blogs\\cloud-courses\\devops-engineers\\index.html",
+      "original": 83250,
+      "brotli": 14098,
+      "gzip": 18147
+    },
+    {
+      "file": "courses\\programming\\python-programming-training\\index.html",
+      "original": 83103,
+      "brotli": 14917,
+      "gzip": 19490
+    },
+    {
+      "file": "blogs\\workday\\workday-hcm-q-and-a\\index.html",
+      "original": 83093,
+      "brotli": 14693,
+      "gzip": 18842
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ml-model-deployment\\index.html",
+      "original": 83087,
+      "brotli": 13746,
+      "gzip": 17547
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-and-ml-career-roadmap\\index.html",
+      "original": 83077,
+      "brotli": 14073,
+      "gzip": 18124
+    },
+    {
+      "file": "courses\\cloud-courses\\azure-devops-training\\index.html",
+      "original": 83015,
+      "brotli": 14510,
+      "gzip": 19081
+    },
+    {
+      "file": "courses\\artificial-intelligence\\machine-learning-training\\index.html",
+      "original": 82998,
+      "brotli": 14820,
+      "gzip": 19462
+    },
+    {
+      "file": "blogs\\big-data-and-streaming-technologies\\real-time-data-pipelines\\index.html",
+      "original": 82981,
+      "brotli": 13936,
+      "gzip": 17951
+    },
+    {
+      "file": "blogs\\cloud-courses\\top-highest-paying-it-certificate\\index.html",
+      "original": 82905,
+      "brotli": 14533,
+      "gzip": 18720
+    },
+    {
+      "file": "blogs\\web-development\\full-stack-developer-jobs-in-the-us-salary-skills-203\\index.html",
+      "original": 82808,
+      "brotli": 14067,
+      "gzip": 18012
+    },
+    {
+      "file": "blogs\\cloud-courses\\high-paying-remote-jobs\\index.html",
+      "original": 82803,
+      "brotli": 14266,
+      "gzip": 18505
+    },
+    {
+      "file": "courses\\artificial-intelligence\\ai-in-healthcare\\index.html",
+      "original": 82770,
+      "brotli": 14747,
+      "gzip": 19186
+    },
+    {
+      "file": "courses\\crm-courses\\salesforce-admin-development\\index.html",
+      "original": 82721,
+      "brotli": 14821,
+      "gzip": 19353
+    },
+    {
+      "file": "courses\\management-courses\\professional-scrum-master-certification\\index.html",
+      "original": 82671,
+      "brotli": 14922,
+      "gzip": 19107
+    },
+    {
+      "file": "blogs\\networking-courses\\network-security-guide\\index.html",
+      "original": 82584,
+      "brotli": 14815,
+      "gzip": 18865
+    },
+    {
+      "file": "blogs\\sat\\sat-math\\index.html",
+      "original": 82437,
+      "brotli": 13647,
+      "gzip": 17431
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\top-data-analytics-tools\\index.html",
+      "original": 82382,
+      "brotli": 13801,
+      "gzip": 17724
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\natural-language-processing-nlp\\index.html",
+      "original": 82356,
+      "brotli": 14737,
+      "gzip": 18844
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-cpq-interview-q-and-a\\index.html",
+      "original": 82304,
+      "brotli": 13713,
+      "gzip": 17684
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\autonomous-ai-agents\\index.html",
+      "original": 82213,
+      "brotli": 14247,
+      "gzip": 18359
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\data-science-with-python\\index.html",
+      "original": 82073,
+      "brotli": 14363,
+      "gzip": 18436
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\google-gemini-pro\\index.html",
+      "original": 81945,
+      "brotli": 14205,
+      "gzip": 18233
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\power-bi-dashboard\\index.html",
+      "original": 81894,
+      "brotli": 14667,
+      "gzip": 18797
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-admin-vs-dev\\index.html",
+      "original": 81857,
+      "brotli": 13690,
+      "gzip": 17515
+    },
+    {
+      "file": "blogs\\networking-courses\\network-training-usa\\index.html",
+      "original": 81810,
+      "brotli": 14789,
+      "gzip": 18911
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\data-analytics\\index.html",
+      "original": 81785,
+      "brotli": 14509,
+      "gzip": 18861
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\sql-vs-power-bi\\index.html",
+      "original": 81752,
+      "brotli": 14615,
+      "gzip": 18665
+    },
+    {
+      "file": "blogs\\programming\\vibe-coding-us\\index.html",
+      "original": 81735,
+      "brotli": 14523,
+      "gzip": 18561
+    },
+    {
+      "file": "blogs\\act\\act-english-exam-preparation\\index.html",
+      "original": 81712,
+      "brotli": 14020,
+      "gzip": 18116
+    },
+    {
+      "file": "blogs\\career-development-and-professional-skills\\highest-paying-jobs\\index.html",
+      "original": 81679,
+      "brotli": 13904,
+      "gzip": 17903
+    },
+    {
+      "file": "courses\\crm-courses\\salesforce-admin\\index.html",
+      "original": 81647,
+      "brotli": 14352,
+      "gzip": 18805
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\seo-generative-search\\index.html",
+      "original": 81618,
+      "brotli": 14411,
+      "gzip": 18430
+    },
+    {
+      "file": "static\\js\\3762.1bda1a34.chunk.js",
+      "original": 81612,
+      "brotli": 17217,
+      "gzip": 20633
+    },
+    {
+      "file": "blogs\\machine-learning-with-ai\\machine-learning-in-ott-platforms\\index.html",
+      "original": 81466,
+      "brotli": 14693,
+      "gzip": 18769
+    },
+    {
+      "file": "blogs\\career-development-and-professional-skills\\soft-skills\\index.html",
+      "original": 81419,
+      "brotli": 14446,
+      "gzip": 18528
+    },
+    {
+      "file": "courses\\accounting-and-finance\\quickbooks\\index.html",
+      "original": 81325,
+      "brotli": 14851,
+      "gzip": 19211
+    },
+    {
+      "file": "blogs\\cloud-courses\\cloud-certifications-\\index.html",
+      "original": 81313,
+      "brotli": 13633,
+      "gzip": 17418
+    },
+    {
+      "file": "blogs\\accounting-and-finance\\advanced-excel-mistakes\\index.html",
+      "original": 81286,
+      "brotli": 13918,
+      "gzip": 17907
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\data-science-machine-learning-training\\index.html",
+      "original": 81286,
+      "brotli": 14500,
+      "gzip": 18827
+    },
+    {
+      "file": "blogs\\cloud-courses\\trending-certification-courses\\index.html",
+      "original": 81271,
+      "brotli": 14856,
+      "gzip": 18913
+    },
+    {
+      "file": "blogs\\management-courses\\top-management-skills\\index.html",
+      "original": 81250,
+      "brotli": 14484,
+      "gzip": 18611
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-devops-ai-training\\index.html",
+      "original": 81091,
+      "brotli": 14621,
+      "gzip": 18708
+    },
+    {
+      "file": "courses\\cloud-courses\\snowflake-training\\index.html",
+      "original": 81064,
+      "brotli": 14595,
+      "gzip": 18978
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\become-a-data-analyst-in-three-months\\index.html",
+      "original": 81059,
+      "brotli": 13448,
+      "gzip": 17231
+    },
+    {
+      "file": "courses\\cloud-courses\\datadog-training\\index.html",
+      "original": 81018,
+      "brotli": 14594,
+      "gzip": 19013
+    },
+    {
+      "file": "courses\\crm-courses\\salesforce-development\\index.html",
+      "original": 81018,
+      "brotli": 14233,
+      "gzip": 18534
+    },
+    {
+      "file": "blogs\\machine-learning-with-ai\\iot-edge-computing\\index.html",
+      "original": 80956,
+      "brotli": 14166,
+      "gzip": 18190
+    },
+    {
+      "file": "blogs\\programming\\high-paying-jobs\\index.html",
+      "original": 80919,
+      "brotli": 13860,
+      "gzip": 17785
+    },
+    {
+      "file": "courses\\cloud-courses\\oracle-ebs-training\\index.html",
+      "original": 80891,
+      "brotli": 14500,
+      "gzip": 18792
+    },
+    {
+      "file": "courses\\programming\\java-full-stack-development-training\\index.html",
+      "original": 80858,
+      "brotli": 14494,
+      "gzip": 18895
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\data-science-with-python\\index.html",
+      "original": 80731,
+      "brotli": 14294,
+      "gzip": 18649
+    },
+    {
+      "file": "blogs\\cyber-security\\best-cybersecurity-tools\\index.html",
+      "original": 80726,
+      "brotli": 14640,
+      "gzip": 18650
+    },
+    {
+      "file": "courses\\business-intelligence\\tableau-desktop\\index.html",
+      "original": 80647,
+      "brotli": 14359,
+      "gzip": 18697
+    },
+    {
+      "file": "blogs\\cloud-courses\\devops-interview-answers\\index.html",
+      "original": 80605,
+      "brotli": 14014,
+      "gzip": 18040
+    },
+    {
+      "file": "courses\\qa-testing\\selenium-java-automation-training\\index.html",
+      "original": 80588,
+      "brotli": 14821,
+      "gzip": 18971
+    },
+    {
+      "file": "blogs\\cloud-courses\\aws-ai-services\\index.html",
+      "original": 80526,
+      "brotli": 14197,
+      "gzip": 18161
+    },
+    {
+      "file": "courses\\cloud-courses\\devops-training\\index.html",
+      "original": 80419,
+      "brotli": 14499,
+      "gzip": 18853
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-creativity-vs-human-creativity\\index.html",
+      "original": 80285,
+      "brotli": 14657,
+      "gzip": 18795
+    },
+    {
+      "file": "courses\\artificial-intelligence\\genai-with-python\\index.html",
+      "original": 80284,
+      "brotli": 14482,
+      "gzip": 18797
+    },
+    {
+      "file": "blogs\\accounting-and-finance\\financial-habits\\index.html",
+      "original": 80280,
+      "brotli": 13558,
+      "gzip": 17498
+    },
+    {
+      "file": "courses\\crm-courses\\salesforce-business-analyst\\index.html",
+      "original": 80274,
+      "brotli": 14354,
+      "gzip": 18658
+    },
+    {
+      "file": "blogs\\crm-courses\\github-portfolio\\index.html",
+      "original": 80267,
+      "brotli": 14719,
+      "gzip": 18762
+    },
+    {
+      "file": "courses\\cyber-security\\cyber-security\\index.html",
+      "original": 80236,
+      "brotli": 14305,
+      "gzip": 18709
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\iot-smart-homes\\index.html",
+      "original": 80181,
+      "brotli": 14654,
+      "gzip": 18716
+    },
+    {
+      "file": "blogs\\cloud-courses\\aws-vs-azure-vs-gcp\\index.html",
+      "original": 79991,
+      "brotli": 14128,
+      "gzip": 18206
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\agentic-ai-interview-q-and-a\\index.html",
+      "original": 79969,
+      "brotli": 14250,
+      "gzip": 18368
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\autonomous-agents\\index.html",
+      "original": 79939,
+      "brotli": 14189,
+      "gzip": 18281
+    },
+    {
+      "file": "courses\\management-courses\\certified-scrum-product-owner-certification\\index.html",
+      "original": 79931,
+      "brotli": 14171,
+      "gzip": 18206
+    },
+    {
+      "file": "blogs\\qa-testing\\automation-testing\\index.html",
+      "original": 79893,
+      "brotli": 13836,
+      "gzip": 17682
+    },
+    {
+      "file": "courses\\qa-testing\\playwright-python-automation-training\\index.html",
+      "original": 79892,
+      "brotli": 14424,
+      "gzip": 18332
+    },
+    {
+      "file": "courses\\qa-testing\\cucumber-automation\\index.html",
+      "original": 79813,
+      "brotli": 14393,
+      "gzip": 18395
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\instagram-reels-algorithm\\index.html",
+      "original": 79808,
+      "brotli": 14613,
+      "gzip": 18676
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-data-generation\\index.html",
+      "original": 79750,
+      "brotli": 14506,
+      "gzip": 18676
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\data-analyst-roadmap\\index.html",
+      "original": 79735,
+      "brotli": 13758,
+      "gzip": 17558
+    },
+    {
+      "file": "blogs\\cloud-courses\\snowflake-interview-q-and-a\\index.html",
+      "original": 79722,
+      "brotli": 13756,
+      "gzip": 17733
+    },
+    {
+      "file": "courses\\marketing-and-business\\digital-marketing\\index.html",
+      "original": 79669,
+      "brotli": 14183,
+      "gzip": 18276
+    },
+    {
+      "file": "blogs\\cloud-courses\\cloud-computing-and-security\\index.html",
+      "original": 79666,
+      "brotli": 14612,
+      "gzip": 18649
+    },
+    {
+      "file": "courses\\accounting-and-finance\\payroll-management\\index.html",
+      "original": 79659,
+      "brotli": 14281,
+      "gzip": 18263
+    },
+    {
+      "file": "blogs\\cloud-courses\\multi-cloud-strategy\\index.html",
+      "original": 79650,
+      "brotli": 14370,
+      "gzip": 18358
+    },
+    {
+      "file": "courses\\business-analyst\\business-analyst-healthcare\\index.html",
+      "original": 79631,
+      "brotli": 14144,
+      "gzip": 18253
+    },
+    {
+      "file": "courses\\management-courses\\advanced-certified-scrum-master-certification\\index.html",
+      "original": 79623,
+      "brotli": 14150,
+      "gzip": 18246
+    },
+    {
+      "file": "courses\\cloud-courses\\aws-devops-training\\index.html",
+      "original": 79621,
+      "brotli": 14200,
+      "gzip": 18487
+    },
+    {
+      "file": "blogs\\sat\\digital-sat-preparation\\index.html",
+      "original": 79592,
+      "brotli": 14596,
+      "gzip": 18655
+    },
+    {
+      "file": "courses\\microsoft\\azure-data-engineer-training\\index.html",
+      "original": 79532,
+      "brotli": 14251,
+      "gzip": 18365
+    },
+    {
+      "file": "blogs\\crm-courses\\servicenow-sla-management\\index.html",
+      "original": 79510,
+      "brotli": 13247,
+      "gzip": 16967
+    },
+    {
+      "file": "blogs\\cloud-courses\\top-ai-interview-questions\\index.html",
+      "original": 79489,
+      "brotli": 14134,
+      "gzip": 18035
+    },
+    {
+      "file": "courses\\crm-courses\\servicenow-admin\\index.html",
+      "original": 79442,
+      "brotli": 14446,
+      "gzip": 18654
+    },
+    {
+      "file": "courses\\summer-training\\python-programming-for-kids\\index.html",
+      "original": 79436,
+      "brotli": 14428,
+      "gzip": 18596
+    },
+    {
+      "file": "courses\\management-courses\\pmp-certification-training\\index.html",
+      "original": 79428,
+      "brotli": 14289,
+      "gzip": 18359
+    },
+    {
+      "file": "courses\\cloud-courses\\docker-kubernetes-certification-training\\index.html",
+      "original": 79382,
+      "brotli": 13967,
+      "gzip": 17952
+    },
+    {
+      "file": "courses\\qa-testing\\performance-testing\\index.html",
+      "original": 79380,
+      "brotli": 14123,
+      "gzip": 18245
+    },
+    {
+      "file": "courses\\artificial-intelligence\\artificial-intelligence-training\\index.html",
+      "original": 79330,
+      "brotli": 14344,
+      "gzip": 18528
+    },
+    {
+      "file": "courses\\programming\\dotnet-development-training\\index.html",
+      "original": 79296,
+      "brotli": 14276,
+      "gzip": 18499
+    },
+    {
+      "file": "courses\\business-intelligence\\big-data-training\\index.html",
+      "original": 79292,
+      "brotli": 14118,
+      "gzip": 18278
+    },
+    {
+      "file": "courses\\act\\act-english\\index.html",
+      "original": 79271,
+      "brotli": 14615,
+      "gzip": 19031
+    },
+    {
+      "file": "blogs\\workday\\workday-hcm-careers\\index.html",
+      "original": 79270,
+      "brotli": 14623,
+      "gzip": 18665
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\mlops-interview-q-and-a\\index.html",
+      "original": 79210,
+      "brotli": 13008,
+      "gzip": 16788
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\pl-sql\\index.html",
+      "original": 79181,
+      "brotli": 14242,
+      "gzip": 18355
+    },
+    {
+      "file": "courses\\qa-testing\\qa-combo-manual-automation\\index.html",
+      "original": 79163,
+      "brotli": 14305,
+      "gzip": 18615
+    },
+    {
+      "file": "courses\\cloud-courses\\aws-cloud-practitioner-certification\\index.html",
+      "original": 79082,
+      "brotli": 14091,
+      "gzip": 18145
+    },
+    {
+      "file": "blogs\\cloud-courses\\top-paying-cloud-certifications\\index.html",
+      "original": 79073,
+      "brotli": 13984,
+      "gzip": 17889
+    },
+    {
+      "file": "blogs\\crm-courses\\salesforce-admin-shortcuts\\index.html",
+      "original": 79046,
+      "brotli": 13811,
+      "gzip": 17617
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\future-of-ar-eyewear\\index.html",
+      "original": 79014,
+      "brotli": 14426,
+      "gzip": 18404
+    },
+    {
+      "file": "courses\\cloud-courses\\mulesoft-training\\index.html",
+      "original": 78953,
+      "brotli": 14072,
+      "gzip": 18204
+    },
+    {
+      "file": "blogs\\cloud-courses\\mulesoft-carrer-guide\\index.html",
+      "original": 78949,
+      "brotli": 14578,
+      "gzip": 18639
+    },
+    {
+      "file": "blogs\\qa-testing\\software-testing-trends-\\index.html",
+      "original": 78927,
+      "brotli": 13726,
+      "gzip": 17741
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\ai-in-healthcare\\index.html",
+      "original": 78875,
+      "brotli": 13550,
+      "gzip": 17494
+    },
+    {
+      "file": "courses\\web-development\\full-stack-web-development-training\\index.html",
+      "original": 78861,
+      "brotli": 14098,
+      "gzip": 18072
+    },
+    {
+      "file": "courses\\act\\act-math\\index.html",
+      "original": 78834,
+      "brotli": 14464,
+      "gzip": 18711
+    },
+    {
+      "file": "courses\\management-courses\\program-management-professional\\index.html",
+      "original": 78812,
+      "brotli": 14272,
+      "gzip": 18277
+    },
+    {
+      "file": "blogs\\mobile-app-development\\mobile-app-skills\\index.html",
+      "original": 78801,
+      "brotli": 14726,
+      "gzip": 18783
+    },
+    {
+      "file": "courses\\management-courses\\certified-scrum-master-certification\\index.html",
+      "original": 78772,
+      "brotli": 14131,
+      "gzip": 18121
+    },
+    {
+      "file": "courses\\cloud-courses\\docker-kubernetes-projects\\index.html",
+      "original": 78767,
+      "brotli": 14233,
+      "gzip": 18482
+    },
+    {
+      "file": "courses\\sap\\sap-hana\\index.html",
+      "original": 78721,
+      "brotli": 14219,
+      "gzip": 18357
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\hachion-it-trainings\\index.html",
+      "original": 78713,
+      "brotli": 14147,
+      "gzip": 18111
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\pyspark-certification-training\\index.html",
+      "original": 78700,
+      "brotli": 13984,
+      "gzip": 17985
+    },
+    {
+      "file": "courses\\artificial-intelligence\\large-language-models-training\\index.html",
+      "original": 78687,
+      "brotli": 14296,
+      "gzip": 18442
+    },
+    {
+      "file": "courses\\qa-testing\\tosca-automation\\index.html",
+      "original": 78590,
+      "brotli": 14286,
+      "gzip": 18201
+    },
+    {
+      "file": "courses\\web-development\\angular-frontend-development-training\\index.html",
+      "original": 78482,
+      "brotli": 14065,
+      "gzip": 18000
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\business-analytics\\index.html",
+      "original": 78441,
+      "brotli": 14159,
+      "gzip": 18190
+    },
+    {
+      "file": "courses\\business-analyst\\business-analyst-banking-domain\\index.html",
+      "original": 78427,
+      "brotli": 14104,
+      "gzip": 18101
+    },
+    {
+      "file": "courses\\artificial-intelligence\\agentic-ai-training\\index.html",
+      "original": 78384,
+      "brotli": 14027,
+      "gzip": 18107
+    },
+    {
+      "file": "courses\\microsoft\\microsoft-dynamics-365\\index.html",
+      "original": 78367,
+      "brotli": 13987,
+      "gzip": 17955
+    },
+    {
+      "file": "courses\\cyber-security\\accessibility-penetration-testing\\index.html",
+      "original": 78327,
+      "brotli": 13902,
+      "gzip": 17836
+    },
+    {
+      "file": "blogs\\cloud-courses\\cloud-computing-and-architecture\\index.html",
+      "original": 78274,
+      "brotli": 13546,
+      "gzip": 17502
+    },
+    {
+      "file": "courses\\mobile-app-development\\react-native-training\\index.html",
+      "original": 78258,
+      "brotli": 14099,
+      "gzip": 17996
+    },
+    {
+      "file": "blogs\\programming\\python-engineer-roadmap\\index.html",
+      "original": 78256,
+      "brotli": 13102,
+      "gzip": 16774
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\data-analytics-advance-python\\index.html",
+      "original": 78240,
+      "brotli": 13945,
+      "gzip": 17813
+    },
+    {
+      "file": "courses\\programming\\python-capstone-project\\index.html",
+      "original": 78096,
+      "brotli": 13999,
+      "gzip": 17931
+    },
+    {
+      "file": "courses\\workday\\workday-finance-training\\index.html",
+      "original": 78076,
+      "brotli": 14048,
+      "gzip": 18064
+    },
+    {
+      "file": "blogs\\sat\\sat-english-preparation-tips\\index.html",
+      "original": 78047,
+      "brotli": 14117,
+      "gzip": 18241
+    },
+    {
+      "file": "courses\\cyber-security\\security-operations-center-analyst-training\\index.html",
+      "original": 77939,
+      "brotli": 14168,
+      "gzip": 17968
+    },
+    {
+      "file": "courses\\linux-and-system-administration\\red-hat-administration-d0280\\index.html",
+      "original": 77883,
+      "brotli": 13881,
+      "gzip": 17903
+    },
+    {
+      "file": "courses\\sap\\sap-tosca-automation\\index.html",
+      "original": 77856,
+      "brotli": 14000,
+      "gzip": 17966
+    },
+    {
+      "file": "courses\\web-development\\ruby-on-rails-ror\\index.html",
+      "original": 77744,
+      "brotli": 14074,
+      "gzip": 18062
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\data-analytics-capstone-project\\index.html",
+      "original": 77683,
+      "brotli": 14126,
+      "gzip": 18172
+    },
+    {
+      "file": "courses\\artificial-intelligence\\machine-learning-operations-training\\index.html",
+      "original": 77659,
+      "brotli": 14000,
+      "gzip": 17826
+    },
+    {
+      "file": "courses\\crm-courses\\workflow-automation\\index.html",
+      "original": 77643,
+      "brotli": 14153,
+      "gzip": 18322
+    },
+    {
+      "file": "courses\\crm-courses\\salesforce-cpq\\index.html",
+      "original": 77622,
+      "brotli": 13906,
+      "gzip": 17788
+    },
+    {
+      "file": "courses\\workday\\workday-hcm-training\\index.html",
+      "original": 77618,
+      "brotli": 14034,
+      "gzip": 18043
+    },
+    {
+      "file": "courses\\career-development-and-professional-skills\\soft-skills-online-training-course\\index.html",
+      "original": 77394,
+      "brotli": 13874,
+      "gzip": 17631
+    },
+    {
+      "file": "courses\\cyber-security\\computer-hacking-forensic-investigator-certification\\index.html",
+      "original": 77283,
+      "brotli": 14017,
+      "gzip": 17835
+    },
+    {
+      "file": "courses\\networking-courses\\python-automation-network-engineer-training\\index.html",
+      "original": 77277,
+      "brotli": 13804,
+      "gzip": 17898
+    },
+    {
+      "file": "courses\\sat\\sat-english\\index.html",
+      "original": 77211,
+      "brotli": 14342,
+      "gzip": 18359
+    },
+    {
+      "file": "courses\\artificial-intelligence\\natural-language-processing-training\\index.html",
+      "original": 77206,
+      "brotli": 13751,
+      "gzip": 17752
+    },
+    {
+      "file": "courses\\crm-courses\\salesforce-advanced-admin\\index.html",
+      "original": 77090,
+      "brotli": 13873,
+      "gzip": 17787
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\future-of-ai\\index.html",
+      "original": 77030,
+      "brotli": 14238,
+      "gzip": 18415
+    },
+    {
+      "file": "courses\\crm-courses\\servicenow-development\\index.html",
+      "original": 76979,
+      "brotli": 13871,
+      "gzip": 17891
+    },
+    {
+      "file": "courses\\crm-courses\\salesforce-ai\\index.html",
+      "original": 76835,
+      "brotli": 13889,
+      "gzip": 17918
+    },
+    {
+      "file": "courses\\artificial-intelligence\\chatgpt-training\\index.html",
+      "original": 76785,
+      "brotli": 14071,
+      "gzip": 18083
+    },
+    {
+      "file": "blogs\\marketing-and-business\\it-skills-for-career-growth\\index.html",
+      "original": 76646,
+      "brotli": 13721,
+      "gzip": 17761
+    },
+    {
+      "file": "blogs\\workshops\\salesforce-certification\\index.html",
+      "original": 76515,
+      "brotli": 13074,
+      "gzip": 16943
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\sql-training-with-python\\index.html",
+      "original": 76487,
+      "brotli": 13776,
+      "gzip": 17669
+    },
+    {
+      "file": "courses\\cloud-courses\\oracle-cloud-scm-training\\index.html",
+      "original": 76435,
+      "brotli": 13871,
+      "gzip": 17587
+    },
+    {
+      "file": "courses\\cyber-security\\identity-access-management-training\\index.html",
+      "original": 76399,
+      "brotli": 13931,
+      "gzip": 17970
+    },
+    {
+      "file": "courses\\mobile-app-development\\android-app-development\\index.html",
+      "original": 76249,
+      "brotli": 13806,
+      "gzip": 17670
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\teradata\\index.html",
+      "original": 76178,
+      "brotli": 13848,
+      "gzip": 17663
+    },
+    {
+      "file": "courses\\artificial-intelligence\\generative-ai-training\\index.html",
+      "original": 76171,
+      "brotli": 13685,
+      "gzip": 17503
+    },
+    {
+      "file": "courses\\cloud-courses\\databricks-training\\index.html",
+      "original": 76110,
+      "brotli": 13752,
+      "gzip": 17721
+    },
+    {
+      "file": "courses\\data-science-and-business-analytics\\sql-training\\index.html",
+      "original": 76091,
+      "brotli": 14029,
+      "gzip": 18089
+    },
+    {
+      "file": "courses\\cyber-security\\certified-ethical-hacker-certification\\index.html",
+      "original": 76043,
+      "brotli": 13917,
+      "gzip": 17975
+    },
+    {
+      "file": "courses\\big-data-and-streaming-technologies\\apache-kafka\\index.html",
+      "original": 75957,
+      "brotli": 13797,
+      "gzip": 17685
+    },
+    {
+      "file": "courses\\linux-and-system-administration\\red-hat-administration-d0188\\index.html",
+      "original": 75848,
+      "brotli": 13598,
+      "gzip": 17492
+    },
+    {
+      "file": "static\\js\\6118.187efc93.chunk.js",
+      "original": 75636,
+      "brotli": 20979,
+      "gzip": 23216
+    },
+    {
+      "file": "blogs\\act\\act-math-exam-preparation\\index.html",
+      "original": 75437,
+      "brotli": 13734,
+      "gzip": 17801
+    },
+    {
+      "file": "courses\\programming\\java-with-python\\index.html",
+      "original": 75415,
+      "brotli": 13898,
+      "gzip": 17801
+    },
+    {
+      "file": "courses\\business-intelligence\\spss-training\\index.html",
+      "original": 75218,
+      "brotli": 13618,
+      "gzip": 17534
+    },
+    {
+      "file": "courses\\cloud-courses\\aws-solutions-architect-certification\\index.html",
+      "original": 75193,
+      "brotli": 13630,
+      "gzip": 17511
+    },
+    {
+      "file": "courses\\sat\\sat-math\\index.html",
+      "original": 75092,
+      "brotli": 13699,
+      "gzip": 17619
+    },
+    {
+      "file": "courses\\mobile-app-development\\ios-app-development\\index.html",
+      "original": 74813,
+      "brotli": 13854,
+      "gzip": 17891
+    },
+    {
+      "file": "courses\\web-development\\streamlit-training\\index.html",
+      "original": 74733,
+      "brotli": 13641,
+      "gzip": 17570
+    },
+    {
+      "file": "courses\\networking-courses\\ccna-certification-training\\index.html",
+      "original": 74723,
+      "brotli": 13593,
+      "gzip": 17404
+    },
+    {
+      "file": "courses\\artificial-intelligence\\gen-ai-agentic-ai-training\\index.html",
+      "original": 74625,
+      "brotli": 13706,
+      "gzip": 17485
+    },
+    {
+      "file": "courses\\cloud-courses\\aws-data-engineer-training\\index.html",
+      "original": 74321,
+      "brotli": 13647,
+      "gzip": 17563
+    },
+    {
+      "file": "courses\\networking-courses\\ccnp-certification-training\\index.html",
+      "original": 74050,
+      "brotli": 13602,
+      "gzip": 17465
+    },
+    {
+      "file": "courses\\web-development\\graphql-mern-training\\index.html",
+      "original": 73865,
+      "brotli": 13501,
+      "gzip": 17222
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\gemini-ai\\index.html",
+      "original": 73780,
+      "brotli": 12559,
+      "gzip": 16047
+    },
+    {
+      "file": "courses\\qa-testing\\python-automation-testing-training\\index.html",
+      "original": 73746,
+      "brotli": 13513,
+      "gzip": 17275
+    },
+    {
+      "file": "blogs\\summer-training\\summer-camp-for-kids\\index.html",
+      "original": 72893,
+      "brotli": 12625,
+      "gzip": 16241
+    },
+    {
+      "file": "static\\js\\2511.ae19eded.chunk.js",
+      "original": 72803,
+      "brotli": 19944,
+      "gzip": 23418
+    },
+    {
+      "file": "blogs\\data-science-and-business-analytics\\data-science-vs-ai\\index.html",
+      "original": 72673,
+      "brotli": 12525,
+      "gzip": 16025
+    },
+    {
+      "file": "index.html",
+      "original": 72663,
+      "brotli": 11336,
+      "gzip": 14754
+    },
+    {
+      "file": "hachion\\sitemap.xml",
+      "original": 70912,
+      "brotli": 3999,
+      "gzip": 4472
+    },
+    {
+      "file": "static\\js\\1259.925ea7bc.chunk.js",
+      "original": 70526,
+      "brotli": 14910,
+      "gzip": 17301
+    },
+    {
+      "file": "blogs\\artificial-intelligence\\prompt-engineering-\\index.html",
+      "original": 70301,
+      "brotli": 12050,
+      "gzip": 15441
+    },
+    {
+      "file": "courses\\crm-courses\\servicenow-combo\\index.html",
+      "original": 67973,
+      "brotli": 12803,
+      "gzip": 16033
+    },
+    {
+      "file": "static\\js\\3786.003343b4.chunk.js",
+      "original": 66326,
+      "brotli": 11556,
+      "gzip": 14725
+    },
+    {
+      "file": "static\\css\\6280.a2da260c.chunk.css",
+      "original": 61939,
+      "brotli": 9187,
+      "gzip": 10652
+    },
+    {
+      "file": "static\\js\\12.b7d5746b.chunk.js",
+      "original": 61467,
+      "brotli": 11295,
+      "gzip": 13448
+    },
+    {
+      "file": "courses\\abcd\\hello\\index.html",
+      "original": 58230,
+      "brotli": 11484,
+      "gzip": 14401
+    },
+    {
+      "file": "blogs\\index.html",
+      "original": 56368,
+      "brotli": 8431,
+      "gzip": 10986
+    },
+    {
+      "file": "instructor-profiles\\index.html",
+      "original": 56365,
+      "brotli": 10951,
+      "gzip": 14125
+    },
+    {
+      "file": "static\\js\\8038.9ad3de6c.chunk.js",
+      "original": 55431,
+      "brotli": 10644,
+      "gzip": 12370
+    },
+    {
+      "file": "aboutus\\index.html",
+      "original": 54095,
+      "brotli": 9225,
+      "gzip": 12079
+    },
+    {
+      "file": "static\\js\\8875.fa6ec921.chunk.js",
+      "original": 50022,
+      "brotli": 11723,
+      "gzip": 13377
+    },
+    {
+      "file": "static\\js\\5670.c2ad24b6.chunk.js",
+      "original": 47657,
+      "brotli": 12220,
+      "gzip": 14239
+    },
+    {
+      "file": "courses\\programming\\programming-with-c\\index.html",
+      "original": 47611,
+      "brotli": 9320,
+      "gzip": 11827
+    },
+    {
+      "file": "static\\js\\1285.9c096e98.chunk.js",
+      "original": 46187,
+      "brotli": 11108,
+      "gzip": 12755
+    },
+    {
+      "file": "corporate\\index.html",
+      "original": 44407,
+      "brotli": 8845,
+      "gzip": 10888
+    },
+    {
+      "file": "static\\js\\9082.a77ef120.chunk.js",
+      "original": 44322,
+      "brotli": 11007,
+      "gzip": 12386
+    },
+    {
+      "file": "asset-manifest.json",
+      "original": 42302,
+      "brotli": 5928,
+      "gzip": 7673
+    },
+    {
+      "file": "sitemap\\index.html",
+      "original": 41757,
+      "brotli": 6674,
+      "gzip": 8169
+    },
+    {
+      "file": "view-all-reviews\\index.html",
+      "original": 38674,
+      "brotli": 6965,
+      "gzip": 8627
+    },
+    {
+      "file": "static\\js\\4836.8ebf93f2.chunk.js",
+      "original": 38234,
+      "brotli": 9762,
+      "gzip": 11363
+    },
+    {
+      "file": "static\\js\\265.df3ea4eb.chunk.js",
+      "original": 38039,
+      "brotli": 4323,
+      "gzip": 5231
+    },
+    {
+      "file": "static\\js\\3276.b6ee5d38.chunk.js",
+      "original": 36688,
+      "brotli": 10788,
+      "gzip": 12253
+    },
+    {
+      "file": "static\\css\\1259.69f1c3d7.chunk.css",
+      "original": 34547,
+      "brotli": 5567,
+      "gzip": 6219
+    },
+    {
+      "file": "static\\js\\6112.c91f81c2.chunk.js",
+      "original": 34391,
+      "brotli": 9800,
+      "gzip": 10924
+    },
+    {
+      "file": "static\\js\\3706.186760bc.chunk.js",
+      "original": 34323,
+      "brotli": 6394,
+      "gzip": 7365
+    },
+    {
+      "file": "become-instructor\\index.html",
+      "original": 34216,
+      "brotli": 7683,
+      "gzip": 9411
+    },
+    {
+      "file": "privacy\\index.html",
+      "original": 33960,
+      "brotli": 8598,
+      "gzip": 10702
+    },
+    {
+      "file": "hire-from-us\\index.html",
+      "original": 33744,
+      "brotli": 7253,
+      "gzip": 8867
+    },
+    {
+      "file": "discountdeals\\index.html",
+      "original": 33318,
+      "brotli": 6763,
+      "gzip": 8365
+    },
+    {
+      "file": "static\\js\\8713.6fbdc88c.chunk.js",
+      "original": 31641,
+      "brotli": 9649,
+      "gzip": 10870
+    },
+    {
+      "file": "static\\js\\7401.e8b51a40.chunk.js",
+      "original": 31187,
+      "brotli": 10213,
+      "gzip": 11548
+    },
+    {
+      "file": "static\\js\\8559.6412a82b.chunk.js",
+      "original": 31090,
+      "brotli": 6248,
+      "gzip": 7224
+    },
+    {
+      "file": "terms\\index.html",
+      "original": 30772,
+      "brotli": 7422,
+      "gzip": 9284
+    },
+    {
+      "file": "static\\js\\1215.b2864de4.chunk.js",
+      "original": 30762,
+      "brotli": 6092,
+      "gzip": 6848
+    },
+    {
+      "file": "static\\js\\2732.012f6724.chunk.js",
+      "original": 29946,
+      "brotli": 9250,
+      "gzip": 10446
+    },
+    {
+      "file": "static\\js\\982.29efd11a.chunk.js",
+      "original": 29909,
+      "brotli": 8434,
+      "gzip": 9593
+    },
+    {
+      "file": "contactus\\index.html",
+      "original": 29784,
+      "brotli": 7035,
+      "gzip": 8545
+    },
+    {
+      "file": "static\\js\\9523.9f96cc49.chunk.js",
+      "original": 28988,
+      "brotli": 7189,
+      "gzip": 8216
+    },
+    {
+      "file": "static\\js\\6411.e28bb946.chunk.js",
+      "original": 28925,
+      "brotli": 8760,
+      "gzip": 10013
+    },
+    {
+      "file": "viewfaqs\\index.html",
+      "original": 28271,
+      "brotli": 6124,
+      "gzip": 7528
+    },
+    {
+      "file": "static\\js\\7050.019ada7d.chunk.js",
+      "original": 27864,
+      "brotli": 8564,
+      "gzip": 9698
+    },
+    {
+      "file": "static\\js\\7436.0e8117fb.chunk.js",
+      "original": 26755,
+      "brotli": 6330,
+      "gzip": 7589
+    },
+    {
+      "file": "static\\js\\2611.317dec12.chunk.js",
+      "original": 26576,
+      "brotli": 7365,
+      "gzip": 8403
+    },
+    {
+      "file": "static\\js\\6494.0edddc97.chunk.js",
+      "original": 26192,
+      "brotli": 4399,
+      "gzip": 5185
+    },
+    {
+      "file": "workshop\\index.html",
+      "original": 25872,
+      "brotli": 6194,
+      "gzip": 7523
+    },
+    {
+      "file": "static\\js\\6389.faf8151e.chunk.js",
+      "original": 24978,
+      "brotli": 4859,
+      "gzip": 5471
+    },
+    {
+      "file": "static\\js\\6057.c6de8d12.chunk.js",
+      "original": 24970,
+      "brotli": 6353,
+      "gzip": 7305
+    },
+    {
+      "file": "refundpolicy\\index.html",
+      "original": 24897,
+      "brotli": 6093,
+      "gzip": 7470
+    },
+    {
+      "file": "career\\index.html",
+      "original": 24694,
+      "brotli": 5924,
+      "gzip": 7232
+    },
+    {
+      "file": "static\\js\\5475.46b322c4.chunk.js",
+      "original": 23783,
+      "brotli": 6166,
+      "gzip": 6928
+    },
+    {
+      "file": "static\\js\\1086.e6f9f125.chunk.js",
+      "original": 23456,
+      "brotli": 5944,
+      "gzip": 6996
+    },
+    {
+      "file": "static\\js\\455.460cf4bb.chunk.js",
+      "original": 23331,
+      "brotli": 5619,
+      "gzip": 6473
+    },
+    {
+      "file": "static\\css\\8713.9c7c8bc7.chunk.css",
+      "original": 23018,
+      "brotli": 4419,
+      "gzip": 4982
+    },
+    {
+      "file": "static\\js\\2642.3ed0bc7f.chunk.js",
+      "original": 22068,
+      "brotli": 5766,
+      "gzip": 6498
+    },
+    {
+      "file": "static\\css\\2947.11b01132.chunk.css",
+      "original": 22065,
+      "brotli": 2959,
+      "gzip": 3498
+    },
+    {
+      "file": "static\\js\\7828.3e639b6b.chunk.js",
+      "original": 21994,
+      "brotli": 5051,
+      "gzip": 5896
+    },
+    {
+      "file": "static\\js\\3910.d93406a5.chunk.js",
+      "original": 21755,
+      "brotli": 6798,
+      "gzip": 7664
+    },
+    {
+      "file": "static\\css\\8688.9923b5b2.chunk.css",
+      "original": 21661,
+      "brotli": 2615,
+      "gzip": 3034
+    },
+    {
+      "file": "static\\js\\1872.d9ea933e.chunk.js",
+      "original": 21484,
+      "brotli": 5690,
+      "gzip": 6450
+    },
+    {
+      "file": "static\\js\\9491.e42b35c6.chunk.js",
+      "original": 21456,
+      "brotli": 5705,
+      "gzip": 6432
+    },
+    {
+      "file": "static\\js\\256.6509ea80.chunk.js",
+      "original": 21242,
+      "brotli": 4986,
+      "gzip": 5685
+    },
+    {
+      "file": "static\\js\\6288.07fb3c0c.chunk.js",
+      "original": 20882,
+      "brotli": 5490,
+      "gzip": 6249
+    },
+    {
+      "file": "static\\js\\5931.d135e159.chunk.js",
+      "original": 20580,
+      "brotli": 5999,
+      "gzip": 6882
+    },
+    {
+      "file": "static\\js\\759.8b2a0e32.chunk.js",
+      "original": 20504,
+      "brotli": 5511,
+      "gzip": 6438
+    },
+    {
+      "file": "static\\js\\5425.f5551263.chunk.js",
+      "original": 20348,
+      "brotli": 5794,
+      "gzip": 6804
+    },
+    {
+      "file": "static\\js\\9070.92a1cceb.chunk.js",
+      "original": 19881,
+      "brotli": 13759,
+      "gzip": 14294
+    },
+    {
+      "file": "static\\js\\85.97551aa4.chunk.js",
+      "original": 19419,
+      "brotli": 5247,
+      "gzip": 6008
+    },
+    {
+      "file": "static\\js\\4434.238595c4.chunk.js",
+      "original": 19357,
+      "brotli": 5596,
+      "gzip": 6540
+    },
+    {
+      "file": "static\\js\\4577.ef0c3f7f.chunk.js",
+      "original": 19031,
+      "brotli": 5252,
+      "gzip": 5928
+    },
+    {
+      "file": "static\\js\\6958.2e8a9364.chunk.js",
+      "original": 19003,
+      "brotli": 5215,
+      "gzip": 5909
+    },
+    {
+      "file": "static\\css\\9202.783c665e.chunk.css",
+      "original": 18687,
+      "brotli": 3794,
+      "gzip": 4343
+    },
+    {
+      "file": "static\\js\\282.60fb54bc.chunk.js",
+      "original": 18654,
+      "brotli": 3832,
+      "gzip": 4631
+    },
+    {
+      "file": "static\\js\\1078.a30b26df.chunk.js",
+      "original": 18072,
+      "brotli": 3907,
+      "gzip": 4455
+    },
+    {
+      "file": "static\\js\\3105.8d60fa4e.chunk.js",
+      "original": 17237,
+      "brotli": 4574,
+      "gzip": 5215
+    },
+    {
+      "file": "static\\js\\3953.3040df5c.chunk.js",
+      "original": 17160,
+      "brotli": 4695,
+      "gzip": 5347
+    },
+    {
+      "file": "static\\js\\7746.253223c9.chunk.js",
+      "original": 17126,
+      "brotli": 4178,
+      "gzip": 5459
+    },
+    {
+      "file": "static\\js\\6581.0ed8c4c8.chunk.js",
+      "original": 17062,
+      "brotli": 4855,
+      "gzip": 5746
+    },
+    {
+      "file": "static\\js\\4563.14b91622.chunk.js",
+      "original": 16754,
+      "brotli": 5650,
+      "gzip": 6371
+    },
+    {
+      "file": "static\\js\\1964.9dc6b0ed.chunk.js",
+      "original": 16607,
+      "brotli": 4335,
+      "gzip": 4973
+    },
+    {
+      "file": "static\\js\\1591.9f4a53cd.chunk.js",
+      "original": 16225,
+      "brotli": 5089,
+      "gzip": 5694
+    },
+    {
+      "file": "static\\css\\4205.649a54e5.chunk.css",
+      "original": 16173,
+      "brotli": 2625,
+      "gzip": 3091
+    },
+    {
+      "file": "static\\js\\8226.814b190f.chunk.js",
+      "original": 16136,
+      "brotli": 4776,
+      "gzip": 5706
+    },
+    {
+      "file": "static\\js\\8092.64c2e30f.chunk.js",
+      "original": 16015,
+      "brotli": 4192,
+      "gzip": 4757
+    },
+    {
+      "file": "static\\js\\7422.acd46ee9.chunk.js",
+      "original": 15863,
+      "brotli": 5693,
+      "gzip": 6322
+    },
+    {
+      "file": "static\\css\\4836.361b33e7.chunk.css",
+      "original": 15489,
+      "brotli": 3234,
+      "gzip": 3698
+    },
+    {
+      "file": "static\\js\\2040.3a33862f.chunk.js",
+      "original": 15371,
+      "brotli": 4541,
+      "gzip": 5130
+    },
+    {
+      "file": "static\\js\\7542.6337c788.chunk.js",
+      "original": 15299,
+      "brotli": 4095,
+      "gzip": 4609
+    },
+    {
+      "file": "static\\js\\9024.3cbee37e.chunk.js",
+      "original": 15298,
+      "brotli": 5678,
+      "gzip": 6303
+    },
+    {
+      "file": "static\\css\\7084.fa377547.chunk.css",
+      "original": 14953,
+      "brotli": 2897,
+      "gzip": 3288
+    },
+    {
+      "file": "static\\js\\2994.4ea28dee.chunk.js",
+      "original": 14827,
+      "brotli": 5511,
+      "gzip": 6110
+    },
+    {
+      "file": "static\\js\\5330.d0b65df5.chunk.js",
+      "original": 14786,
+      "brotli": 3895,
+      "gzip": 4463
+    },
+    {
+      "file": "static\\js\\1226.48504a03.chunk.js",
+      "original": 14568,
+      "brotli": 4791,
+      "gzip": 5385
+    },
+    {
+      "file": "static\\js\\4865.c3e64466.chunk.js",
+      "original": 14548,
+      "brotli": 4829,
+      "gzip": 5427
+    },
+    {
+      "file": "static\\js\\9581.6df6324f.chunk.js",
+      "original": 14443,
+      "brotli": 3791,
+      "gzip": 4837
+    },
+    {
+      "file": "static\\js\\2462.337ee328.chunk.js",
+      "original": 14419,
+      "brotli": 4205,
+      "gzip": 4865
+    },
+    {
+      "file": "static\\css\\7864.fc16d840.chunk.css",
+      "original": 14301,
+      "brotli": 2655,
+      "gzip": 3062
+    },
+    {
+      "file": "static\\css\\3126.faa1e1c7.chunk.css",
+      "original": 14148,
+      "brotli": 2169,
+      "gzip": 2514
+    },
+    {
+      "file": "static\\js\\4205.d1775f5a.chunk.js",
+      "original": 14077,
+      "brotli": 4235,
+      "gzip": 4977
+    },
+    {
+      "file": "static\\js\\4479.6c879b81.chunk.js",
+      "original": 14029,
+      "brotli": 4036,
+      "gzip": 4638
+    },
+    {
+      "file": "static\\css\\745.efceb098.chunk.css",
+      "original": 14022,
+      "brotli": 2831,
+      "gzip": 3248
+    },
+    {
+      "file": "static\\js\\7864.2b168afb.chunk.js",
+      "original": 13870,
+      "brotli": 4099,
+      "gzip": 4609
+    },
+    {
+      "file": "static\\js\\9940.406d6886.chunk.js",
+      "original": 13670,
+      "brotli": 3833,
+      "gzip": 4438
+    },
+    {
+      "file": "static\\js\\6189.2aca6854.chunk.js",
+      "original": 13371,
+      "brotli": 3529,
+      "gzip": 3997
+    },
+    {
+      "file": "static\\js\\6406.9b783765.chunk.js",
+      "original": 13202,
+      "brotli": 4659,
+      "gzip": 5233
+    },
+    {
+      "file": "static\\css\\7828.1279f674.chunk.css",
+      "original": 13158,
+      "brotli": 2524,
+      "gzip": 2930
+    },
+    {
+      "file": "static\\css\\9989.2ae1b3aa.chunk.css",
+      "original": 13112,
+      "brotli": 2631,
+      "gzip": 3079
+    },
+    {
+      "file": "static\\js\\3126.c0b0e526.chunk.js",
+      "original": 12898,
+      "brotli": 3898,
+      "gzip": 4599
+    },
+    {
+      "file": "static\\js\\2730.a93944c8.chunk.js",
+      "original": 12550,
+      "brotli": 3650,
+      "gzip": 4302
+    },
+    {
+      "file": "static\\css\\4479.c90a7b28.chunk.css",
+      "original": 12398,
+      "brotli": 3688,
+      "gzip": 4261
+    },
+    {
+      "file": "static\\js\\542.0211fd48.chunk.js",
+      "original": 12006,
+      "brotli": 4635,
+      "gzip": 5120
+    },
+    {
+      "file": "static\\js\\1375.1981e6aa.chunk.js",
+      "original": 11935,
+      "brotli": 3932,
+      "gzip": 4486
+    },
+    {
+      "file": "static\\js\\9659.648f2d3d.chunk.js",
+      "original": 11604,
+      "brotli": 3857,
+      "gzip": 4324
+    },
+    {
+      "file": "static\\css\\9916.ef2ba778.chunk.css",
+      "original": 11457,
+      "brotli": 2056,
+      "gzip": 2446
+    },
+    {
+      "file": "static\\css\\2462.ad9a410f.chunk.css",
+      "original": 11379,
+      "brotli": 2344,
+      "gzip": 2716
+    },
+    {
+      "file": "static\\css\\9565.ad9a410f.chunk.css",
+      "original": 11379,
+      "brotli": 2344,
+      "gzip": 2716
+    },
+    {
+      "file": "static\\js\\6376.023037eb.chunk.js",
+      "original": 11293,
+      "brotli": 2635,
+      "gzip": 3427
+    },
+    {
+      "file": "static\\js\\4432.c1b362c2.chunk.js",
+      "original": 11095,
+      "brotli": 3117,
+      "gzip": 3500
+    },
+    {
+      "file": "static\\js\\8482.14311dc0.chunk.js",
+      "original": 11087,
+      "brotli": 2722,
+      "gzip": 3077
+    },
+    {
+      "file": "static\\js\\7754.7e7728af.chunk.js",
+      "original": 10976,
+      "brotli": 2197,
+      "gzip": 2546
+    },
+    {
+      "file": "static\\js\\9053.bf8431f8.chunk.js",
+      "original": 10608,
+      "brotli": 3717,
+      "gzip": 4225
+    },
+    {
+      "file": "static\\js\\4200.262331c9.chunk.js",
+      "original": 10558,
+      "brotli": 3656,
+      "gzip": 4180
+    },
+    {
+      "file": "static\\js\\6154.00d95bb2.chunk.js",
+      "original": 9691,
+      "brotli": 3315,
+      "gzip": 3712
+    },
+    {
+      "file": "static\\js\\6243.7e69f820.chunk.js",
+      "original": 9630,
+      "brotli": 2558,
+      "gzip": 2984
+    },
+    {
+      "file": "static\\js\\4273.51ec7451.chunk.js",
+      "original": 9360,
+      "brotli": 2374,
+      "gzip": 2733
+    },
+    {
+      "file": "static\\js\\4669.adfacb5c.chunk.js",
+      "original": 9241,
+      "brotli": 2762,
+      "gzip": 3157
+    },
+    {
+      "file": "static\\js\\7468.064b7d89.chunk.js",
+      "original": 9204,
+      "brotli": 2788,
+      "gzip": 3226
+    },
+    {
+      "file": "static\\js\\2219.ecd18572.chunk.js",
+      "original": 8951,
+      "brotli": 3204,
+      "gzip": 3608
+    },
+    {
+      "file": "static\\js\\6179.600ad33e.chunk.js",
+      "original": 8836,
+      "brotli": 2719,
+      "gzip": 3153
+    },
+    {
+      "file": "static\\js\\7084.56ae404e.chunk.js",
+      "original": 8274,
+      "brotli": 2619,
+      "gzip": 2937
+    },
+    {
+      "file": "static\\js\\5511.77370aa8.chunk.js",
+      "original": 8175,
+      "brotli": 2194,
+      "gzip": 2547
+    },
+    {
+      "file": "static\\css\\982.e65e6979.chunk.css",
+      "original": 8113,
+      "brotli": 2864,
+      "gzip": 3249
+    },
+    {
+      "file": "static\\js\\6298.160c5df8.chunk.js",
+      "original": 7771,
+      "brotli": 2450,
+      "gzip": 2794
+    },
+    {
+      "file": "static\\css\\3276.a1129c9b.chunk.css",
+      "original": 7704,
+      "brotli": 1424,
+      "gzip": 1694
+    },
+    {
+      "file": "static\\js\\4867.94e5900a.chunk.js",
+      "original": 7560,
+      "brotli": 2593,
+      "gzip": 2859
+    },
+    {
+      "file": "static\\js\\1091.cbe13fb2.chunk.js",
+      "original": 7536,
+      "brotli": 2924,
+      "gzip": 3286
+    },
+    {
+      "file": "static\\css\\1679.0ec7e1f6.chunk.css",
+      "original": 7132,
+      "brotli": 1047,
+      "gzip": 1277
+    },
+    {
+      "file": "static\\css\\2249.417295d2.chunk.css",
+      "original": 7099,
+      "brotli": 1344,
+      "gzip": 1556
+    },
+    {
+      "file": "static\\js\\3334.1aa61750.chunk.js",
+      "original": 6955,
+      "brotli": 2511,
+      "gzip": 2825
+    },
+    {
+      "file": "static\\js\\4825.fb4fc6c8.chunk.js",
+      "original": 6812,
+      "brotli": 2133,
+      "gzip": 2453
+    },
+    {
+      "file": "static\\js\\4875.8d186e38.chunk.js",
+      "original": 6792,
+      "brotli": 2193,
+      "gzip": 2515
+    },
+    {
+      "file": "static\\js\\8316.a69b9b58.chunk.js",
+      "original": 6760,
+      "brotli": 2130,
+      "gzip": 2466
+    },
+    {
+      "file": "static\\css\\6411.b93748e5.chunk.css",
+      "original": 6734,
+      "brotli": 1615,
+      "gzip": 1876
+    },
+    {
+      "file": "static\\css\\4124.dc3f39ac.chunk.css",
+      "original": 6366,
+      "brotli": 1114,
+      "gzip": 1297
+    },
+    {
+      "file": "static\\js\\9294.a6bb4d38.chunk.js",
+      "original": 5898,
+      "brotli": 1805,
+      "gzip": 2078
+    },
+    {
+      "file": "static\\js\\1962.10f27aa8.chunk.js",
+      "original": 5757,
+      "brotli": 2085,
+      "gzip": 2360
+    },
+    {
+      "file": "static\\js\\3825.b9542c95.chunk.js",
+      "original": 5024,
+      "brotli": 1781,
+      "gzip": 1976
+    },
+    {
+      "file": "static\\js\\2249.efc4a570.chunk.js",
+      "original": 4968,
+      "brotli": 1643,
+      "gzip": 1859
+    },
+    {
+      "file": "static\\js\\4303.70665fc0.chunk.js",
+      "original": 4934,
+      "brotli": 1806,
+      "gzip": 2119
+    },
+    {
+      "file": "static\\js\\3449.540ec08a.chunk.js",
+      "original": 4892,
+      "brotli": 1279,
+      "gzip": 1543
+    },
+    {
+      "file": "static\\js\\4124.69b6e9a7.chunk.js",
+      "original": 4756,
+      "brotli": 1340,
+      "gzip": 1559
+    },
+    {
+      "file": "static\\css\\5425.fde75e9f.chunk.css",
+      "original": 4741,
+      "brotli": 1287,
+      "gzip": 1545
+    },
+    {
+      "file": "static\\js\\8883.9a6c4564.chunk.js",
+      "original": 4729,
+      "brotli": 1693,
+      "gzip": 1921
+    },
+    {
+      "file": "static\\css\\7473.e1afa138.chunk.css",
+      "original": 4522,
+      "brotli": 939,
+      "gzip": 1118
+    },
+    {
+      "file": "static\\js\\6453.8e124758.chunk.js",
+      "original": 4481,
+      "brotli": 1596,
+      "gzip": 1765
+    },
+    {
+      "file": "static\\js\\2789.bd41c2c2.chunk.js",
+      "original": 4469,
+      "brotli": 1600,
+      "gzip": 1848
+    },
+    {
+      "file": "static\\js\\7473.36f7a7e6.chunk.js",
+      "original": 4418,
+      "brotli": 1747,
+      "gzip": 1959
+    },
+    {
+      "file": "static\\js\\8877.fc0b5d9e.chunk.js",
+      "original": 4285,
+      "brotli": 1516,
+      "gzip": 1614
+    },
+    {
+      "file": "static\\js\\9550.08cbd7b6.chunk.js",
+      "original": 3953,
+      "brotli": 1461,
+      "gzip": 1701
+    },
+    {
+      "file": "static\\js\\7169.d92ee8ca.chunk.js",
+      "original": 3935,
+      "brotli": 1448,
+      "gzip": 1689
+    },
+    {
+      "file": "static\\css\\6189.4e55bf55.chunk.css",
+      "original": 3910,
+      "brotli": 903,
+      "gzip": 1109
+    },
+    {
+      "file": "static\\js\\2098.7f33bf7e.chunk.js",
+      "original": 3730,
+      "brotli": 1345,
+      "gzip": 1555
+    },
+    {
+      "file": "static\\js\\9157.f1e861ae.chunk.js",
+      "original": 3642,
+      "brotli": 1485,
+      "gzip": 1697
+    },
+    {
+      "file": "static\\js\\4447.ae53a9a1.chunk.js",
+      "original": 3534,
+      "brotli": 1329,
+      "gzip": 1548
+    },
+    {
+      "file": "static\\js\\2295.b4d099c3.chunk.js",
+      "original": 3488,
+      "brotli": 1378,
+      "gzip": 1566
+    },
+    {
+      "file": "static\\css\\2295.86a9b758.chunk.css",
+      "original": 3426,
+      "brotli": 862,
+      "gzip": 1061
+    },
+    {
+      "file": "static\\js\\1679.e2fca469.chunk.js",
+      "original": 3389,
+      "brotli": 1280,
+      "gzip": 1490
+    },
+    {
+      "file": "static\\media\\medal.ef2ad64c0b7d3eb96815b6b20b358b41.svg",
+      "original": 3325,
+      "brotli": 1454,
+      "gzip": 1600
+    },
+    {
+      "file": "static\\js\\397.ce2b92c8.chunk.js",
+      "original": 3227,
+      "brotli": 837,
+      "gzip": 931
+    },
+    {
+      "file": "static\\js\\6193.761a42ce.chunk.js",
+      "original": 3226,
+      "brotli": 950,
+      "gzip": 1160
+    },
+    {
+      "file": "static\\js\\9354.8b6d40cd.chunk.js",
+      "original": 3214,
+      "brotli": 1146,
+      "gzip": 1340
+    },
+    {
+      "file": "static\\js\\6307.c21a1d18.chunk.js",
+      "original": 3048,
+      "brotli": 1018,
+      "gzip": 1178
+    },
+    {
+      "file": "static\\js\\6444.1b9a4042.chunk.js",
+      "original": 3025,
+      "brotli": 1150,
+      "gzip": 1339
+    },
+    {
+      "file": "static\\js\\8509.c7aac543.chunk.js",
+      "original": 2893,
+      "brotli": 975,
+      "gzip": 1155
+    },
+    {
+      "file": "static\\css\\5931.b7245a12.chunk.css",
+      "original": 2885,
+      "brotli": 674,
+      "gzip": 820
+    },
+    {
+      "file": "static\\js\\1465.3f08c6c2.chunk.js",
+      "original": 2764,
+      "brotli": 1054,
+      "gzip": 1179
+    },
+    {
+      "file": "static\\js\\7591.2f02e82c.chunk.js",
+      "original": 2755,
+      "brotli": 1007,
+      "gzip": 1171
+    },
+    {
+      "file": "static\\js\\9556.e1a7f165.chunk.js",
+      "original": 2742,
+      "brotli": 910,
+      "gzip": 1064
+    },
+    {
+      "file": "static\\css\\6581.43bf0057.chunk.css",
+      "original": 2704,
+      "brotli": 664,
+      "gzip": 816
+    },
+    {
+      "file": "static\\js\\7196.7002fb85.chunk.js",
+      "original": 2546,
+      "brotli": 939,
+      "gzip": 1019
+    },
+    {
+      "file": "static\\js\\7335.df6dfbd5.chunk.js",
+      "original": 2114,
+      "brotli": 737,
+      "gzip": 859
+    },
+    {
+      "file": "static\\js\\main.abdc8905.js.LICENSE.txt",
+      "original": 2074,
+      "brotli": 274,
+      "gzip": 331
+    },
+    {
+      "file": "static\\js\\5200.fcdcf192.chunk.js",
+      "original": 1979,
+      "brotli": 497,
+      "gzip": 562
+    },
+    {
+      "file": "static\\js\\9804.31bb76e3.chunk.js",
+      "original": 1875,
+      "brotli": 721,
+      "gzip": 762
+    },
+    {
+      "file": "static\\js\\8499.23838a4e.chunk.js",
+      "original": 1848,
+      "brotli": 705,
+      "gzip": 811
+    },
+    {
+      "file": "static\\js\\2114.c83eca98.chunk.js",
+      "original": 1788,
+      "brotli": 719,
+      "gzip": 832
+    },
+    {
+      "file": "static\\js\\783.66557636.chunk.js",
+      "original": 1621,
+      "brotli": 735,
+      "gzip": 869
+    },
+    {
+      "file": "static\\css\\8424.440751bb.chunk.css",
+      "original": 1585,
+      "brotli": 433,
+      "gzip": 585
+    },
+    {
+      "file": "schedules.html",
+      "original": 1578,
+      "brotli": 501,
+      "gzip": 688
+    },
+    {
+      "file": "vite.svg",
+      "original": 1497,
+      "brotli": 672,
+      "gzip": 775
+    },
+    {
+      "file": "static\\js\\9698.a272cb5c.chunk.js",
+      "original": 1441,
+      "brotli": 504,
+      "gzip": 548
+    },
+    {
+      "file": "static\\js\\638.1e36d3ec.chunk.js",
+      "original": 1402,
+      "brotli": 591,
+      "gzip": 750
+    },
+    {
+      "file": "static\\js\\1168.0fd0b5e9.chunk.js",
+      "original": 1399,
+      "brotli": 608,
+      "gzip": 746
+    },
+    {
+      "file": "robots.txt",
+      "original": 1346,
+      "brotli": 512,
+      "gzip": 659
+    },
+    {
+      "file": "static\\js\\3538.9e4c848c.chunk.js",
+      "original": 1140,
+      "brotli": 439,
+      "gzip": 487
+    },
+    {
+      "file": "static\\js\\7962.a4c6caa7.chunk.js",
+      "original": 1140,
+      "brotli": 554,
+      "gzip": 609
+    }
+  ]
+}

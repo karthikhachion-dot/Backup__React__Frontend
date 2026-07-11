@@ -1,0 +1,2191 @@
+[
+  {
+    "route": "/aboutus",
+    "issues": [
+      "missing JSON-LD",
+      "1/38 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/become-instructor",
+    "issues": [
+      "missing/generic <title>",
+      "missing meta description",
+      "missing canonical",
+      "missing JSON-LD",
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/accounting-and-finance/advanced-excel-interview-questions",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/accounting-and-finance/advanced-excel-mistakes",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/accounting-and-finance/financial-habits",
+    "issues": [
+      "1/17 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/accounting-and-finance/high-paying-finance-jobs",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/accounting-and-finance/payroll-interview-questions",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/accounting-and-finance/quickbooks-interview-questions",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/act/act-english-exam-preparation",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/act/act-english-new-pattern",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/act/act-math-exam-preparation",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/act/sat-vs-act",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/agentic-ai-explained",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/agentic-ai-interview-q-and-a",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/agentic-ai-vs-traditional-ai",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-agents-are-replacing-apps",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-and-ml-career-roadmap",
+    "issues": [
+      "1/20 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-and-ml-in-enterprise-architecture",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-applications",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-automation",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-bot-governance",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-chatgpt-course",
+    "issues": [
+      "3/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-creativity-vs-human-creativity",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-data-generation",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-governance",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-in-e-commerce",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-in-healthcare",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-in-healthcare-",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-interview-questions-",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-music-generators",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-vs-creators",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ai-wars",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/autonomous-agents",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/autonomous-ai-agents",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/best-ai-productivity-tools",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/chatgpt-interview-questions",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/future-of-ai",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/future-of-ar-eyewear",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/gemini-ai",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/generative-ai-q-and-a-",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/generative-ai-roadmap",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/generative-ai-with-python",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/google-gemini-pro",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/instagram-reels-algorithm",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/iot-smart-homes",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/it-certifications",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/llm-in-ai",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/llm-interview-questions",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/machine-learning-interview-questions-",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/machine-learning-roadmap",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/ml-model-deployment",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/mlops-interview-q-and-a",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/mlops-strategies",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/natural-language-processing-nlp",
+    "issues": [
+      "3/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/nlp-in-finance-and-healthcare",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/nlp-interview-q-and-a",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/openai-and-chatgpt-work",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/power-bi-dax-guide",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/prompt-engineering-",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/python-nlp-tutorial",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/seo-generative-search",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/silicon-valley",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/top-trending-tech-news",
+    "issues": [
+      "1/15 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/usa-cloud-and-ai-infrastructure",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/white-collar-jobs",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/artificial-intelligence/wireless-communication",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/big-data-and-streaming-technologies/apache-kafka-architecture",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/big-data-and-streaming-technologies/apache-kafka-interview-questions",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/big-data-and-streaming-technologies/real-time-data-pipelines",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-analyst/-top-ba-career-opportunities",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-analyst/ai-in-business-analysis",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-analyst/business-analyst-carrer-guide",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-analyst/business-analysts-",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-analyst/healthcare-business-analyst-",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-analyst/it-business-analyst-interview-q-and-a",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-analyst/tech-job-market",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-intelligence/big-data-interview-questions-and-answers",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-intelligence/power-bi-roadmap",
+    "issues": [
+      "3/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/business-intelligence/tableau-desktop-interview-questions",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/career-development-and-professional-skills/highest-paying-jobs",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/career-development-and-professional-skills/it-interview-questions-and-answers",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/career-development-and-professional-skills/soft-skills",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/career-development-and-professional-skills/soft-skills-ai",
+    "issues": [
+      "1/17 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/career-development-and-professional-skills/soft-skills-training-in-usa",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/ai-driven-cloud",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/aws-ai-services",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/aws-interview-questions",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/aws-vs-azure-vs-gcp",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/cloud-certifications-",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/cloud-computing-and-architecture",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/cloud-computing-and-security",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/cloud-computing-salary-guide",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/cloud-deployment-mistakes",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/cloud-engineer-interview-questions",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/cybersecurity-and-cloud-careers",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/databricks-interview-q-and-a",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/databricks-interview-questions-and-answers",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/datadog-interview-questions-and-answers",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/datadog-roadmap",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/devops-engineers",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/devops-interview-answers",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/devops-tools",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/high-paying-remote-jobs",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/kubernetes-tools",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/modern-cloud-architecture",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/mulesoft-carrer-guide",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/multi-cloud-strategy",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/snowflake-data-cloud",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/snowflake-interview-q-and-a",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/top-ai-interview-questions",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/top-devops-tools",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/top-highest-paying-it-certificate",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/top-paying-cloud-certifications",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cloud-courses/trending-certification-courses",
+    "issues": [
+      "3/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/github-portfolio",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-admin-interview-questions",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-admin-roadmap",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-admin-shortcuts",
+    "issues": [
+      "6/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-admin-vs-ba",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-admin-vs-dev",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-architecture",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-cpq-interview-q-and-a",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-developer",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-devops-ai-training",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-interview-questions",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/salesforce-skills",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/servicenow-admin",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/crm-courses/servicenow-sla-management",
+    "issues": [
+      "1/27 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cyber-security/agentic-ai-in-soc",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cyber-security/azure-ad",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cyber-security/best-cybersecurity-tools",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cyber-security/complete-tech-roadmap",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cyber-security/cybersecurity-ai-threats",
+    "issues": [
+      "2/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cyber-security/ethical-hacking-vs-cybersecurity",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cyber-security/online-safety-tips",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/cyber-security/soc-analyst-",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/become-a-data-analyst-in-three-months",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/capstone-project-benefits-for-data-analysts",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/data-analyst-job-interview-q-and-a",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/data-analyst-roadmap",
+    "issues": [
+      "4/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/data-analytics",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/data-analytics-with-capstone-project",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/data-engineering-vs-data-science",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/data-science-vs-ai",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/data-science-with-python",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/hachion-black-friday-offers",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/hachion-it-trainings",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/power-bi-dashboard",
+    "issues": [
+      "3/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/power-bi-interview-q-and-a",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/python-for-data-science",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/sql-interview-questions",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/sql-vs-power-bi",
+    "issues": [
+      "3/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/top-data-analytics-tools",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/top-data-science-questions-and-answers",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/data-science-and-business-analytics/top-software-engineering-updates",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs",
+    "issues": [
+      "missing JSON-LD",
+      "1/41 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/machine-learning-with-ai/aiops-vs-llmops-vs-mlops",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/machine-learning-with-ai/iot-edge-computing",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/machine-learning-with-ai/machine-learning-in-ott-platforms",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/machine-learning-with-ai/machine-learning-interview-questions",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/machine-learning-with-ai/ml-trends",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/machine-learning-with-ai/social-media-ai-algorithm",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/machine-learning-with-ai/top-tech-gadgets",
+    "issues": [
+      "1/19 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/management-courses/fresher-interview-questions-and-answers",
+    "issues": [
+      "1/15 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/management-courses/project-management-tools",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/management-courses/top-management-skills",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/marketing-and-business/it-skills-for-career-growth",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/marketing-and-business/new-year-it-course-offers",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/microsoft/azure-devops-roadmap",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/microsoft/azure-interview-q-and-a",
+    "issues": [
+      "5/27 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/mobile-app-development/mobile-app-skills",
+    "issues": [
+      "2/11 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/networking-courses/network-security-guide",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/networking-courses/network-training-usa",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/programming/-python-interview-questions-and-answers",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/programming/high-paying-jobs",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/programming/python-engineer-roadmap",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/programming/python-projects-for-data-science",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/programming/python-vs-javascript",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/programming/vibe-coding-us",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/qa-testing/ai-in-software-testing",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/qa-testing/automated-testing",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/qa-testing/automation-testing",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/qa-testing/performance-testing",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/qa-testing/qa-automation-engineer",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/qa-testing/software-testing-trends-",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/sat/digital-sat-preparation",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/sat/sat-english-preparation-tips",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/sat/sat-grammar",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/sat/sat-math",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/sat/sat-quadratic-equations",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/sat/sat-study-tips-and-strategies",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/sat/sat-vocabulary-words",
+    "issues": [
+      "1/19 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/summer-training/summer-camp-for-kids",
+    "issues": [
+      "2/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/web-development/full-stack-developer-jobs-in-the-us-salary-skills-203",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/workday/workday-hcm-careers",
+    "issues": [
+      "3/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/workday/workday-hcm-q-and-a",
+    "issues": [
+      "1/24 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/workday/workday-jobs",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/blogs/workshops/salesforce-certification",
+    "issues": [
+      "1/23 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/career",
+    "issues": [
+      "missing/generic <title>",
+      "missing meta description",
+      "missing canonical",
+      "missing JSON-LD",
+      "missing H1",
+      "1/10 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/contactus",
+    "issues": [
+      "missing JSON-LD",
+      "2/14 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/corporate",
+    "issues": [
+      "missing JSON-LD",
+      "2/51 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/accounting-and-finance",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/11 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/accounting-and-finance/payroll-management",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/accounting-and-finance/quickbooks",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/act/act-english",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/act/act-math",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/act",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/11 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/agentic-ai-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/ai-in-healthcare",
+    "issues": [
+      "1/31 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/artificial-intelligence-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/chatgpt-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/gen-ai-agentic-ai-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/genai-with-python",
+    "issues": [
+      "1/31 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/generative-ai-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/18 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/large-language-models-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/machine-learning-operations-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/machine-learning-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/artificial-intelligence/natural-language-processing-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/big-data-and-streaming-technologies/apache-kafka",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/big-data-and-streaming-technologies",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/10 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/business-analyst/business-analyst-banking-domain",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/business-analyst/business-analyst-healthcare",
+    "issues": [
+      "1/31 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/business-analyst",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/12 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/business-analyst/it-business-analyst",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/business-intelligence/big-data-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/business-intelligence",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/12 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/business-intelligence/spss-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/business-intelligence/tableau-desktop",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/career-development-and-professional-skills",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/10 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/career-development-and-professional-skills/soft-skills-online-training-course",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/aws-cloud-practitioner-certification",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/aws-data-engineer-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/aws-devops-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/aws-solutions-architect-certification",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/azure-devops-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/databricks-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/datadog-training",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/devops-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/docker-kubernetes-certification-training",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/docker-kubernetes-projects",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/18 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/microsoft-azure-administrator-certification",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/mulesoft-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/oracle-cloud-scm-training",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/oracle-ebs-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cloud-courses/snowflake-training",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/18 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/salesforce-admin",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/salesforce-admin-development",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/salesforce-advanced-admin",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/salesforce-ai",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/salesforce-business-analyst",
+    "issues": [
+      "1/31 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/salesforce-cpq",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/salesforce-development",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/servicenow-admin",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/servicenow-combo",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/servicenow-development",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/crm-courses/workflow-automation",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cyber-security/accessibility-penetration-testing",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cyber-security/certified-ethical-hacker-certification",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cyber-security/computer-hacking-forensic-investigator-certification",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cyber-security/cyber-security",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cyber-security/identity-access-management-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cyber-security",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/15 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/cyber-security/security-operations-center-analyst-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/business-analytics",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/data-analytics",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/data-analytics-advance-python",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/data-analytics-capstone-project",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/data-science-machine-learning-training",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/data-science-with-python",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/18 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/pl-sql",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/power-bi-training",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/pyspark-certification-training",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/sql-training",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/sql-training-with-python",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/data-science-and-business-analytics/teradata",
+    "issues": [
+      "1/27 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/18 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/linux-and-system-administration",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/11 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/linux-and-system-administration/red-hat-administration-d0188",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/linux-and-system-administration/red-hat-administration-d0280",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/management-courses/advanced-certified-scrum-master-certification",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/management-courses/certified-scrum-master-certification",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/management-courses/certified-scrum-product-owner-certification",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/management-courses",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/15 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/management-courses/pmp-certification-training",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/management-courses/professional-scrum-master-certification",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/management-courses/program-management-professional",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/marketing-and-business/digital-marketing",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/marketing-and-business",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/10 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/microsoft/azure-data-engineer-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/microsoft",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/11 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/microsoft/microsoft-dynamics-365",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/mobile-app-development/android-app-development",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/mobile-app-development",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/12 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/mobile-app-development/ios-app-development",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/mobile-app-development/react-native-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/networking-courses/ccna-certification-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/networking-courses/ccnp-certification-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/networking-courses",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/12 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/networking-courses/python-automation-network-engineer-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/programming/dotnet-development-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/programming",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/15 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/programming/java-full-stack-development-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/programming/java-with-python",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/programming/programming-with-c",
+    "issues": [
+      "missing/generic <title>",
+      "missing meta description",
+      "missing JSON-LD",
+      "missing H1",
+      "1/19 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/programming/python-capstone-project",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/programming/python-programming-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/qa-testing/cucumber-automation",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/qa-testing",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/17 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/qa-testing/performance-testing",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/qa-testing/playwright-python-automation-training",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/qa-testing/python-automation-testing-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/qa-testing/qa-combo-manual-automation",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/qa-testing/qa-manual-testing",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/qa-testing/selenium-java-automation-training",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/qa-testing/tosca-automation",
+    "issues": [
+      "1/26 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/sap",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/11 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/sap/sap-hana",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/sap/sap-tosca-automation",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/sat",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/11 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/sat/sat-english",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/sat/sat-math",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/summer-training",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/10 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/summer-training/python-programming-for-kids",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/web-development/angular-frontend-development-training",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/web-development/full-stack-web-development-training",
+    "issues": [
+      "1/30 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/web-development/graphql-mern-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/web-development",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/14 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/web-development/ruby-on-rails-ror",
+    "issues": [
+      "1/29 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/web-development/streamlit-training",
+    "issues": [
+      "1/25 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/workday",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/11 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/workday/workday-finance-training",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/courses/workday/workday-hcm-training",
+    "issues": [
+      "1/28 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/discountdeals",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/10 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/hire-from-us",
+    "issues": [
+      "missing/generic <title>",
+      "missing meta description",
+      "missing canonical",
+      "missing JSON-LD",
+      "2/14 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/",
+    "issues": [
+      "1/72 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/instructor-profiles",
+    "issues": [
+      "missing JSON-LD",
+      "1/13 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/privacy",
+    "issues": [
+      "missing JSON-LD",
+      "1/9 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/refundpolicy",
+    "issues": [
+      "missing JSON-LD",
+      "1/9 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/sitemap",
+    "issues": [
+      "missing/generic <title>",
+      "missing meta description",
+      "missing canonical",
+      "missing JSON-LD",
+      "1/9 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/summer-tech-bootcamp-for-teens",
+    "issues": [
+      "2/41 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/terms",
+    "issues": [
+      "missing JSON-LD",
+      "1/9 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/view-all-reviews",
+    "issues": [
+      "missing/generic <title>",
+      "missing meta description",
+      "missing canonical",
+      "missing JSON-LD",
+      "1/36 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/viewfaqs",
+    "issues": [
+      "missing JSON-LD",
+      "missing H1",
+      "1/13 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/workshop",
+    "issues": [
+      "1/11 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/workshop/qa-testing-workshop",
+    "issues": [
+      "missing JSON-LD",
+      "2/35 <img> missing alt"
+    ]
+  },
+  {
+    "route": "/workshop/salesforce-workshop",
+    "issues": [
+      "missing JSON-LD",
+      "2/35 <img> missing alt"
+    ]
+  }
+]

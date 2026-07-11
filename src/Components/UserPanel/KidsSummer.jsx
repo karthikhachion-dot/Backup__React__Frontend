@@ -18,6 +18,7 @@ import { ImLocation2 } from "react-icons/im";
 import { IoCalendarNumberSharp } from "react-icons/io5";
 import { MdAccessTime } from "react-icons/md";
 import { Helmet } from 'react-helmet-async';
+import Canonical from '../Common/Canonical';
 
 const KidsSummer = () => {
       const footerRef = useRef(null);
@@ -45,6 +46,7 @@ const KidsSummer = () => {
         }, []);
   return (
     <div>
+      <Canonical path="/summer-tech-bootcamp-for-teens" />
       <Helmet>
                 <title>STEM Summer Tech Bootcamp: Hands-On Python, Coding & More</title>
                 <meta name="description" content=" Join our Summer Tech Bootcamp! Kids and teens learn Python, Java, robotics, and AI through fun projects. 1:1 mentoring, certificates & flexible schedules." />
@@ -66,7 +68,6 @@ const KidsSummer = () => {
                 <meta property="og:title" content="Online IT Training: Get Certified, Find Your Dream Job" />
                 <meta property="og:description" content="Learn online with the best courses at Hachion." />
                 <meta property="og:image" content="/Hachion-logo.webp" />
-                <link rel="canonical" href=" https://hachion.co/summer-tech-bootcamp-for-teens" />
                 <script type="application/ld+json">
                   {`
                     {

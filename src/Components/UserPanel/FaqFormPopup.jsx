@@ -1,48 +1,43 @@
+import { API_BASE_URL } from "../../config/api";
 import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import "./Home.css";
 import { IoCloseSharp } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
-
-const FaqFormPopup = ({ onClose }) => {
+const FaqFormPopup = ({
+  onClose
+}) => {
   const navigate = useNavigate();
   const popupRef = useRef();
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
   const [errors, setErrors] = useState({});
-
   const validateForm = () => {
     const newErrors = {};
     if (!name.trim()) newErrors.name = "Name is required.";
-
     if (!email.trim()) {
       newErrors.email = "Email is required.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       newErrors.email = "Please enter a valid email address.";
     }
-
     if (!message.trim()) {
       newErrors.message = "Message is required.";
     } else if (message.trim().length < 10) {
       newErrors.message = "Message must be at least 10 characters.";
     }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-
   const handleSubmit = async () => {
     if (!validateForm()) return;
-
     const payload = {
       name: name,
-      emailId: email, 
+      emailId: email,
       message: message
     };
-
     try {
-      await axios.post("https://api.hachion.co/faq-queries", payload);
+      await axios.post(`${API_BASE_URL}/faq-queries`, payload);
       alert("Thanks! Your question has been submitted.");
       setName("");
       setEmail("");
@@ -53,8 +48,6 @@ const FaqFormPopup = ({ onClose }) => {
       alert("Failed to submit. Please try again in a moment.");
     }
   };
-
-  
   useEffect(() => {
     let parsed = {};
     try {
@@ -63,44 +56,30 @@ const FaqFormPopup = ({ onClose }) => {
       parsed = {};
     }
     const userEmail = parsed?.email || "";
-
-    
     if (userEmail) {
-      
-      setEmail((prev) => (prev?.trim() ? prev : userEmail));
-
-      
-      fetch(`https://api.hachion.co/api/v1/user/myprofile?email=${encodeURIComponent(userEmail)}`)
-        .then((res) => {
-          if (!res.ok) throw new Error("Failed to fetch profile data");
-          return res.json();
-        })
-        .then((data) => {
-          if (data?.name) {
-            setName((prev) => (prev?.trim() ? prev : data.name));
-          }
-        })
-        .catch((err) => {
-          console.error("Error fetching profile:", err);
-        });
+      setEmail(prev => prev?.trim() ? prev : userEmail);
+      fetch(`${API_BASE_URL}/api/v1/user/myprofile?email=${encodeURIComponent(userEmail)}`).then(res => {
+        if (!res.ok) throw new Error("Failed to fetch profile data");
+        return res.json();
+      }).then(data => {
+        if (data?.name) {
+          setName(prev => prev?.trim() ? prev : data.name);
+        }
+      }).catch(err => {
+        console.error("Error fetching profile:", err);
+      });
     }
-    
   }, []);
-
-  
   useEffect(() => {
-    const handleClickOutside = (event) => {
+    const handleClickOutside = event => {
       if (popupRef.current && !popupRef.current.contains(event.target)) {
         onClose();
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [onClose]);
-
-  return (
-    <div className="popup-overlay">
+  return <div className="popup-overlay">
       <div className="faq-popup-container" ref={popupRef}>
         {/* Header */}
         <div className="faq-popup-header">
@@ -119,13 +98,7 @@ const FaqFormPopup = ({ onClose }) => {
         </label>
         <div className="register-field">
           <div className="form-field">
-            <input
-              type="text"
-              className="form-control"
-              placeholder="Enter your Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
+            <input type="text" className="form-control" placeholder="Enter your Name" value={name} onChange={e => setName(e.target.value)} />
           </div>
           {errors.name && <p className="error-field-message">{errors.name}</p>}
         </div>
@@ -135,13 +108,7 @@ const FaqFormPopup = ({ onClose }) => {
         </label>
         <div className="register-field">
           <div className="form-field">
-            <input
-              type="email"
-              className="form-control"
-              placeholder="Enter your Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+            <input type="email" className="form-control" placeholder="Enter your Email" value={email} onChange={e => setEmail(e.target.value)} />
           </div>
           {errors.email && <p className="error-field-message">{errors.email}</p>}
         </div>
@@ -151,13 +118,7 @@ const FaqFormPopup = ({ onClose }) => {
         </label>
         <div className="register-field">
           <div className="form-field">
-            <textarea
-              className="form-control"
-              placeholder="Type your question or message here..."
-              rows={4}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-            />
+            <textarea className="form-control" placeholder="Type your question or message here..." rows={4} value={message} onChange={e => setMessage(e.target.value)} />
           </div>
           {errors.message && <p className="error-field-message">{errors.message}</p>}
         </div>
@@ -166,8 +127,6 @@ const FaqFormPopup = ({ onClose }) => {
           Send
         </button>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default FaqFormPopup;

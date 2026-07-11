@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config/api";
 import React, { useState } from 'react';
 import './Admin.css';
 // import logo from '../../Assets/logo.webp';
@@ -5,22 +6,19 @@ import './Admin.css';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { AiFillEye, AiFillEyeInvisible } from 'react-icons/ai';
-
 const AdminLogin = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordType, setPasswordType] = useState('password');
   const [errorMessage, setErrorMessage] = useState('');
-
-  const handleFormSubmit = async (e) => {
+  const handleFormSubmit = async e => {
     e.preventDefault();
     try {
-      const response = await axios.post('https://api.hachion.co/api/v1/user/adminlogin', {
+      const response = await axios.post(`${API_BASE_URL}/api/v1/user/adminlogin`, {
         email,
-        password,
+        password
       });
-
       if (response.status === 200 && response.data.status) {
         sessionStorage.setItem('isAdminLoggedIn', 'true');
         sessionStorage.setItem('adminEmail', email);
@@ -34,13 +32,10 @@ const AdminLogin = () => {
       setErrorMessage(error.response?.data?.message || 'Invalid credentials');
     }
   };
-
   const togglePasswordVisibility = () => {
     setPasswordType(passwordType === 'password' ? 'text' : 'password');
   };
-
-  return (
-    <div className="login">
+  return <div className="login">
       <div className="login-left">
         <div className="login-top">
           {/* <img src={logo} alt="logo" className="logo" /> */}
@@ -52,34 +47,15 @@ const AdminLogin = () => {
                 Email ID<span className="star">*</span>
               </label>
               <div className="input-group mb-2">
-                <input
-                  type="email"
-                  className="form-control"
-                  placeholder="abc@gmail.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
+                <input type="email" className="form-control" placeholder="abc@gmail.com" value={email} onChange={e => setEmail(e.target.value)} required />
               </div>
 
               <label className="login-label">
                 Password<span className="star">*</span>
               </label>
               <div className="input-group mb-2">
-                <input
-                  type={passwordType}
-                  className="form-control"
-                  placeholder="Enter your password"
-                  name="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-                <button
-                  className="input-group-text"
-                  type="button"
-                  onClick={togglePasswordVisibility}
-                >
+                <input type={passwordType} className="form-control" placeholder="Enter your password" name="password" value={password} onChange={e => setPassword(e.target.value)} required />
+                <button className="input-group-text" type="button" onClick={togglePasswordVisibility}>
                   {passwordType === 'password' ? <AiFillEyeInvisible /> : <AiFillEye />}
                 </button>
               </div>
@@ -110,8 +86,6 @@ const AdminLogin = () => {
         </div>
       
       {/* <LoginSide /> */}
-    </div>
-  );
+    </div>;
 };
-
 export default AdminLogin;

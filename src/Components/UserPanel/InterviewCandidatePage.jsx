@@ -1,9 +1,7 @@
 // src/InterviewCandidatePage.jsx
 import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
-
-const API_BASE_URL =
-  process.env.REACT_APP_API_BASE_URL || "https://api.hachion.co";
+import { API_BASE_URL } from "../../config/api";
 
 const GET_ASSIGNMENT = (id, token) =>
   `${API_BASE_URL}/api/interviews/assignments/${id}?token=${encodeURIComponent(

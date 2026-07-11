@@ -1,12 +1,11 @@
 import React, { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import RecentEntriesCard from "./components/RecentEntriesCard";
 import { useRecentBlogs } from '../../../../Api/hooks/HomePageApi/TrendingBlogApi/useRecentBlogs';
 import "../../Blogs.css";
 
 const RecentEntries = () => {
-  const navigate = useNavigate();
-  
+
   // Fetch blogs using TanStack Query
   const { data: blogs = [], isLoading, isError, error } = useRecentBlogs();
 
@@ -25,7 +24,7 @@ const RecentEntries = () => {
     .replace(/\s+/g, "-")
     .replace(/[^\w-]+/g, "")
     .toLowerCase();
-const handleBlogClick = (blog) => {
+const getBlogUrl = (blog) => {
   const categorySlug = toSlug(blog.category_name);
   const titleSlug = toSlug(blog.title);
 
@@ -34,13 +33,9 @@ const handleBlogClick = (blog) => {
       ? blog.short_title.replace(/\s+/g, "-").toLowerCase()
       : null;
 
-  if (shortTitleSlug) {
-    navigate(`/blogs/${categorySlug}/${shortTitleSlug}`);
-  } else {
-    navigate(`/blogs/${categorySlug}/${titleSlug}-${blog.id}`);
-  }
-
-  window.scrollTo(0, 0);
+  return shortTitleSlug
+    ? `/blogs/${categorySlug}/${shortTitleSlug}`
+    : `/blogs/${categorySlug}/${titleSlug}-${blog.id}`;
 };
   
   return (
@@ -82,7 +77,8 @@ const handleBlogClick = (blog) => {
                     author={blog.author}
                     avatarSrc={blog.avatar}
                     date={formatDate(blog.date)}
-                    onClick={() => handleBlogClick(blog)}
+                    to={getBlogUrl(blog)}
+                    onClick={() => window.scrollTo(0, 0)}
                   />
                 ))
               ) : (
@@ -92,14 +88,15 @@ const handleBlogClick = (blog) => {
           )}
         </div>
 
-        {/* View More Button */}
+        {/* View More Button — wrapped in Link (not converted) so it renders
+            a real crawlable <a href="/blogs">, while the button itself is
+            untouched, guaranteeing the exact same visual appearance */}
         {!isLoading && blogs.length > 0 && (
-          <button
-            className="home-start-button"
-            onClick={() => navigate("/blogs")}
-          >
-            View More Blogs
-          </button>
+          <Link to="/blogs" style={{ textDecoration: "none" }}>
+            <button className="home-start-button">
+              View More Blogs
+            </button>
+          </Link>
         )}
       </div>
     </div>

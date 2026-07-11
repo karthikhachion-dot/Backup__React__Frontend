@@ -1,18 +1,15 @@
+import { API_BASE_URL } from "../../../config/api";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-
-const API_BASE = "https://api.hachion.co";
-
+const API_BASE = `${API_BASE_URL}`;
 export function useCourseByName(courseName) {
   return useQuery({
     queryKey: ["courseByName", courseName],
     queryFn: async () => {
-      const res = await axios.get(
-        `${API_BASE}/courses/getByCourseName/${encodeURIComponent(courseName)}`
-      );
+      const res = await axios.get(`${API_BASE}/courses/getByCourseName/${encodeURIComponent(courseName)}`);
       return Array.isArray(res.data) ? res.data[0] : null;
     },
     enabled: !!courseName,
-    staleTime: 5 * 60 * 1000,
+    staleTime: 5 * 60 * 1000
   });
 }

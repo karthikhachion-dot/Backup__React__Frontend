@@ -59,7 +59,7 @@ export default function NotFound() {
   "/coursedetails/spss": "/courses/business-intelligence/spss-training",
 
   // Career Development
-  "/coursedetails/soft-skills": "/courses/career-development-and-professional-skills/soft-skills",
+  "/coursedetails/soft-skills": "/courses/career-development-and-professional-skills/soft-skills-online-training-course",
 
   // Cloud Courses
   "/coursedetails/snowflake": "/courses/cloud-courses/snowflake-training",
@@ -67,7 +67,7 @@ export default function NotFound() {
   "/coursedetails/aws-with-devops": "/courses/cloud-courses/aws-devops-training",
   "/coursedetails/aws-solutions-architect-associate": "/courses/cloud-courses/aws-solutions-architect-certification",
   "/coursedetails/microsoft-azure-administrator-(az-104)": "/courses/cloud-courses/microsoft-azure-administrator-certification",
-  "/coursedetails/az-400-designing-and-implementing-microsoft-devops-solutions": "/courses/cloud-courses/azure-devops-engineer-certification",
+  "/coursedetails/az-400-designing-and-implementing-microsoft-devops-solutions": "/courses/cloud-courses/azure-devops-training",
   "/coursedetails/aws-cloud-practitioner": "/courses/cloud-courses/aws-cloud-practitioner-certification",
   "/coursedetails/devops": "/courses/cloud-courses/devops-training",
   "/coursedetails/docker-and-kubernetes-certification-training": "/courses/cloud-courses/docker-kubernetes-certification-training",
@@ -141,7 +141,7 @@ export default function NotFound() {
 
 // Microsoft
 "/coursedetails/azure-data-engineer": "/courses/microsoft/azure-data-engineer-training",
-"/coursedetails/azure-devops": "/courses/microsoft/azure-devops-training",
+"/coursedetails/azure-devops": "/courses/cloud-courses/azure-devops-training",
 "/coursedetails/microsoft-dynamics-365": "/courses/microsoft/microsoft-dynamics-365",
 
 // Mobile App Development
@@ -257,23 +257,27 @@ export default function NotFound() {
   ];
 useEffect(() => {
 
-  const meta = document.createElement("meta");
-  meta.name = "robots";
-  meta.content = "noindex,follow";
-  document.head.appendChild(meta);
-
   // let cleanPath = pathname.split("?")[0].replace(/\/$/, "");
   let cleanPath = decodeURIComponent(
   pathname.split("?")[0].replace(/\/$/, "")
 ).toLowerCase();
 
-  // ✅ Case 1: Redirect immediately (NO UI)
+  // ✅ Case 1: Known legacy URL — hand off to the real, live page it maps
+  // to. No UI, and deliberately no noindex tag: this URL exists to pass
+  // the visitor (and any indexing signal) through to a real page, so
+  // marking it noindex would work against the redirect's whole purpose.
   if (urlRedirectMap[cleanPath]) {
     navigate(urlRedirectMap[cleanPath], { replace: true });
     return;
   }
 
-  // ✅ Case 2: Not redirect → show UI
+  // ✅ Case 2: Not a known redirect → genuinely invalid/unknown URL, show
+  // the UI and keep it out of the index.
+  const meta = document.createElement("meta");
+  meta.name = "robots";
+  meta.content = "noindex,follow";
+  document.head.appendChild(meta);
+
   setShouldRender(true);
 
   const timer = setTimeout(() => {
